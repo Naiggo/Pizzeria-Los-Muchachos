@@ -2,13 +2,13 @@
 <script type="module">
 import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const q=new URLSearchParams(location.search); const W=900,H=900;
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.outputColorSpace=THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.NoToneMapping; document.body.appendChild(r.domElement);
 const s=new THREE.Scene(); s.background=new THREE.Color(0xdddddd);
-s.add(new THREE.AmbientLight(0xffffff,2.2)); const d=new THREE.DirectionalLight(0xffffff,1.2); s.add(d);
+s.add(new THREE.HemisphereLight(0xffffff,0x8888aa,3.0)); const d=new THREE.DirectionalLight(0xffffff,1.2); s.add(d);
 new GLTFLoader().load(q.get('f'),g=>{const o=g.scene; if(q.get('zup'))o.rotation.x=-Math.PI/2; s.add(o); o.updateMatrixWorld(true);
  const b=new THREE.Box3().setFromObject(o), c=b.getCenter(new THREE.Vector3()), sz=b.getSize(new THREE.Vector3());
- const cam=new THREE.PerspectiveCamera(30,1,0.01,1e5); const ang=parseFloat(q.get('a')||0)*Math.PI/180; const zoom=parseFloat(q.get('z')||1); const ty=parseFloat(q.get('ty')||0);
+ const cam=new THREE.PerspectiveCamera(30,1,0.01,1e5); const ang=parseFloat(q.get('a')||0)*Math.PI/180; const el=parseFloat(q.get('el')||5)*Math.PI/180; const zoom=parseFloat(q.get('z')||1); const ty=parseFloat(q.get('ty')||0);
  const R=Math.max(sz.x,sz.y,sz.z)*2.1/zoom; const tgt=c.clone(); tgt.y+=ty*sz.y;
- cam.position.set(tgt.x+R*Math.sin(ang),tgt.y+sz.y*0.05,tgt.z+R*Math.cos(ang)); cam.lookAt(tgt); d.position.copy(cam.position).add(new THREE.Vector3(0,R,0));
+ cam.position.set(tgt.x+R*Math.cos(el)*Math.sin(ang),tgt.y+R*Math.sin(el),tgt.z+R*Math.cos(el)*Math.cos(ang)); cam.lookAt(tgt); d.position.copy(cam.position).add(new THREE.Vector3(R*0.3,R,0)); const d2=new THREE.DirectionalLight(0xffffff,0.6); d2.position.set(-cam.position.x,R,-cam.position.z); s.add(d2);
  r.render(s,cam); document.title='done';});
 </script></body></html>

@@ -1,0 +1,57 @@
+{
+  "id": "01a25243-706a-75b4-a86c-cf5a506d9fc2",
+  "type": "text-to-3d-refine",
+  "mode": "refine",
+  "name": "",
+  "model_type": "standard",
+  "seed": 991223833,
+  "prompt": "Chibi collectible figure designed as a can holder beer mug, Son Goku from Dragon Ball style character with big spiky black hair, confident smirk, stern eyebrows. Body is a short stout cylinder shape, wearing a blue puffer zip-up tracksuit jacket of Boca Juniors with yellow zipper, yellow shoulder stripes and club shield on chest, hands in pockets, short legs with blue sneakers with yellow soles. Perfectly flat circular top opening, wide cylindrical torso, stable flat base, smooth vinyl toy, front facing, symmetrical",
+  "texture_prompt": "Glossy vinyl toy colors. Jet black spiky hair, light peach skin, black eyes and eyebrows. Jacket royal blue with bright golden yellow zipper and yellow stripes on sleeves, yellow shield emblem with blue CABJ on chest. Blue sneakers with yellow soles and white laces. Flat solid colors, no gradients",
+  "texture_image_url": "",
+  "status": "SUCCEEDED",
+  "created_at": 1796676483359,
+  "progress": 100,
+  "started_at": 1796676483419,
+  "finished_at": 1796676542326,
+  "model_urls": {
+    "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25243-706a-75b4-a86c-cf5a506d9fc2/output/model.glb?Expires=4950201600&Signature=GNoSQ1zvoYCaeFiVKmBH0ymx7mq-qilaqDy83f874pKcPcuAbilxEIhnagXIAXb~yuB2su8CcqGGJRQ2oouq60w0ErRayo3zxYiRZKc~hTBJEB1By20xb46IwOVYTUBhtxig~uYNiPGWZ6RPWzNtBZbAAAr4KhJizVVABSU~QwSYrlhoQUgIw653c9P5K-JuWM3hd75xOIp~DEj6htNE-OkszD6rePkgk8q6X-MNnAUdKiGNUFDkfsD63CDsuTrZ3O~3~m1FZmFQ6nX3clJqXdB0cct3NS8DOiTfAqm8zRwWSH9cbXJ05vo01wm~4jL~GJq-TAeUXzbpPQ4PNyNw9g__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25243-706a-75b4-a86c-cf5a506d9fc2/output/preview.png?Expires=4950201600&Signature=WEpPGeAliWYexYtrP6ZzNOv5R8pvT4dBF2rUWArU94DAO1FsdKu7FGnxtnRSKuY55nh8PmZJQ5NnuTRgyuyW9AFny-17~QLaFS2dt0NdsnZQlKPuVNZw2UsO8HpCzZSM3-lZOdCexjrG9oSkxfEW1evqF0xSSB4IFDfkK0WXs~vyTMrr5oNaCO8lbU-Yvo1XXcPBcQ4cM3K8MiHqwCCsdd1Q0sO-2~AScw8DsBOIjzfYJXzd0hJgr7wbyie~m4MMHt-a3bh-Efb3CBqO5s0J4k3lUvhCD3QU9QtKVivjCPHo89JZimODh1IlSb6n1Qc9Uhkz28QfYuJItpdvraXv0A__&Key-Pair-Id=K1VGYTHIYLM9UM",
+  "texture_urls": [
+    {
+      "base_color": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25243-706a-75b4-a86c-cf5a506d9fc2/output/texture_0.png?Expires=4950201600&Signature=qK~SRVQZfBWm0fe-RQVbyuwnqV1kH2bbY7fekrgv69o0SdVgpPvWgTq2yittPqFAq1oIqstRbThbf3cGvBmk0UEtuFp6D602QXLJdHo-GrXbI7bV0X1A9eVqmOS6WeakefqmSjLbGBd9rhIUzuSxNiOVcIe5nYJQGFFRzX6CIIxIic71iOwIuKlkGt3fw93pFz2uKddkiP-MAmsFWnDQmFGrEYCQ30WFCF4VYEjZ-K6w~v-XCupudSOrL1VV6berYcmyy8Y-kZwkEzBvu34eg8DfzKlGP4wJDBurgG3nZhfev-NSTwz-IuwHo5-AOtJwLIPk2zpoYOcRIFo6NTLRgw__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    }
+  ],
+  "consumed_credits": 10,
+  "task_error": null,
+  "expires_at": null,
+  "input": {
+    "enable_pbr": false,
+    "mode": "refine",
+    "preview_task_id": "01a25242-2c50-7386-a688-722c4efde014",
+    "remove_lighting": true,
+    "target_formats": [
+      "glb"
+    ],
+    "texture_prompt": "Glossy vinyl toy colors. Jet black spiky hair, light peach skin, black eyes and eyebrows. Jacket royal blue with bright golden yellow zipper and yellow stripes on sleeves, yellow shield emblem with blue CABJ on chest. Blue sneakers with yellow soles and white laces. Flat solid colors, no gradients",
+    "texture_resolution": "2k"
+  },
+  "output": {
+    "seed": 991223833,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25243-706a-75b4-a86c-cf5a506d9fc2/output/model.glb?Expires=4950201600&Signature=GNoSQ1zvoYCaeFiVKmBH0ymx7mq-qilaqDy83f874pKcPcuAbilxEIhnagXIAXb~yuB2su8CcqGGJRQ2oouq60w0ErRayo3zxYiRZKc~hTBJEB1By20xb46IwOVYTUBhtxig~uYNiPGWZ6RPWzNtBZbAAAr4KhJizVVABSU~QwSYrlhoQUgIw653c9P5K-JuWM3hd75xOIp~DEj6htNE-OkszD6rePkgk8q6X-MNnAUdKiGNUFDkfsD63CDsuTrZ3O~3~m1FZmFQ6nX3clJqXdB0cct3NS8DOiTfAqm8zRwWSH9cbXJ05vo01wm~4jL~GJq-TAeUXzbpPQ4PNyNw9g__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25243-706a-75b4-a86c-cf5a506d9fc2/output/preview.png?Expires=4950201600&Signature=WEpPGeAliWYexYtrP6ZzNOv5R8pvT4dBF2rUWArU94DAO1FsdKu7FGnxtnRSKuY55nh8PmZJQ5NnuTRgyuyW9AFny-17~QLaFS2dt0NdsnZQlKPuVNZw2UsO8HpCzZSM3-lZOdCexjrG9oSkxfEW1evqF0xSSB4IFDfkK0WXs~vyTMrr5oNaCO8lbU-Yvo1XXcPBcQ4cM3K8MiHqwCCsdd1Q0sO-2~AScw8DsBOIjzfYJXzd0hJgr7wbyie~m4MMHt-a3bh-Efb3CBqO5s0J4k3lUvhCD3QU9QtKVivjCPHo89JZimODh1IlSb6n1Qc9Uhkz28QfYuJItpdvraXv0A__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "alpha_thumbnail_url": null,
+    "texture_urls": [
+      {
+        "base_color": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25243-706a-75b4-a86c-cf5a506d9fc2/output/texture_0.png?Expires=4950201600&Signature=qK~SRVQZfBWm0fe-RQVbyuwnqV1kH2bbY7fekrgv69o0SdVgpPvWgTq2yittPqFAq1oIqstRbThbf3cGvBmk0UEtuFp6D602QXLJdHo-GrXbI7bV0X1A9eVqmOS6WeakefqmSjLbGBd9rhIUzuSxNiOVcIe5nYJQGFFRzX6CIIxIic71iOwIuKlkGt3fw93pFz2uKddkiP-MAmsFWnDQmFGrEYCQ30WFCF4VYEjZ-K6w~v-XCupudSOrL1VV6berYcmyy8Y-kZwkEzBvu34eg8DfzKlGP4wJDBurgG3nZhfev-NSTwz-IuwHo5-AOtJwLIPk2zpoYOcRIFo6NTLRgw__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "metallic": null,
+        "roughness": null,
+        "normal": null,
+        "metallic_roughness": null,
+        "emission": null
+      }
+    ]
+  }
+}

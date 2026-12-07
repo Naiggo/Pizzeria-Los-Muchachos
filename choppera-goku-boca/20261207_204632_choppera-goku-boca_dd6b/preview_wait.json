@@ -1,0 +1,62 @@
+{
+  "schema_version": "meshy.cli/v1",
+  "command": "text-to-3d.wait",
+  "ok": true,
+  "result": {
+    "task": {
+      "task_id": "01a25242-2c50-7386-a688-722c4efde014",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "type": "text-to-3d-preview",
+      "name": "",
+      "status": "SUCCEEDED",
+      "progress": 100,
+      "preceding_tasks": null,
+      "created_at": 1796676400144,
+      "started_at": 1796676400229,
+      "finished_at": 1796676452278,
+      "expires_at": null,
+      "face_count": null,
+      "consumed_credits": 20,
+      "model_urls": {
+        "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25242-2c50-7386-a688-722c4efde014/output/model.glb?Expires=4950201600&Signature=na3fNZHEDarh~rm5ebKoWXkn0tV7f7BL0ry5oKyY2d4JFJ1UpPVh052iS9VbeUdRlyxb85Sdp7hu8kqPXULg64EMWcOi7EWDxS0lO12~ZCnaCTMTgea7xIe2~N~fi8r3DxGPYXcVuBG3Jm832LwNup9beUdQA2P7bFb6udS46CfHDARPZT4qjV0uhr78-po27Hh7Ppa4cXJDg1rdU9vM08TkkrFgxdp-zR2DOnTlMCoBc-3oNp3mO11puBcHJ~aajBL~MoHr4bfZXT1hxbILswt1NMk5f2IAhZB5p~-1D5YUl3Lwy~e9HcujI0nOWRXRw1NKNTT9SI03n5w53W8ZfA__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "obj": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25242-2c50-7386-a688-722c4efde014/output/model.obj?Expires=4950201600&Signature=KTq6FB20RdQ~XdtUSO7NtYr6Fjwi6rL-PfdqKVLV4yOvA~Xe8WYK5UEeeG9hkMCo-wabIAlqY70ZS25kKGOCqDnqaL5s9DTG~gn8K0lPciYlUMbS8GPXJd9IPF30-64y07KZbCypc~uIwZL580l0zx-3dVMTvHTgidWWKDTAIYrsWh9SHOq9saGaKvrtxpKYuvblz4x6QQvaL3vl0gZNSqV4UNINcALt5KRpxwoatpHkjHLRvYwfWCeun8FsEci4GQN7shA6LVtNc1RjcSLPWPJaLv-rr4RpHO4SxrOGuuFw6TDRR1NmsNNbDkDcV0PPm5P9vnO0jpU--pBn318XZA__&Key-Pair-Id=K1VGYTHIYLM9UM"
+      },
+      "image_urls": [],
+      "texture_urls": [],
+      "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25242-2c50-7386-a688-722c4efde014/output/preview.png?Expires=4950201600&Signature=XM2iNdsV0SX1M91ZuwPk5031vBEGP5aG4sG2SUG-aZItxQON0poPUWxYAFoykQFHx98xpWgYiXAACxjMkNtfPVX3aa0lllUGMF6GP0OV30pmAU~pA74SkAt98nsf06SANPJdMkK5-fTSLJjNtCHh3tZh2B48wcgve~1qEN3W2CF2rxsKckHC9HClmkFIMcN8vOKJWWZhD94SzrpruW84U3w06rZ7WWgQM0orkLM9J45qHLRLbXVPltBQ1gPeLeVNBCgB20qq~ZscPUdaZkI88GaB8~893TLnpweGPSEkonM2MXCQBAz~ueUpyaOKQdxj0GnrvanSMwCML4K5ahG3rQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "thumbnail_urls": null,
+      "alpha_thumbnail_url": null,
+      "result": null,
+      "printability": null,
+      "task_error": null
+    },
+    "submission": {
+      "state": "accepted",
+      "operation_id": null
+    },
+    "downloads": {
+      "state": "not_requested",
+      "files": [],
+      "metadata_path": null
+    },
+    "saved_json": null,
+    "wait": {
+      "timed_out": false,
+      "elapsed_seconds": 62.33,
+      "polls": 7
+    },
+    "project": {
+      "project_dir": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261207_204632_choppera-goku-boca_dd6b",
+      "snapshot": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261207_204632_choppera-goku-boca_dd6b/task_01a25242-2c50-7386-a688-722c4efde014.json",
+      "stage": "geometry",
+      "action": "merged",
+      "index": {
+        "updated": true,
+        "error": null
+      }
+    }
+  },
+  "error": null,
+  "warnings": []
+}

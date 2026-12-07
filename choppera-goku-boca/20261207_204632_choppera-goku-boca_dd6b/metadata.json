@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "project_name": "choppera goku boca",
+  "folder": "20261207_204632_choppera-goku-boca_dd6b",
+  "root_task_id": "01a25242-2c50-7386-a688-722c4efde014",
+  "created_at": "2026-12-07T20:46:32.318Z",
+  "updated_at": "2026-12-07T20:49:45.367Z",
+  "tasks": [
+    {
+      "task_id": "01a25242-2c50-7386-a688-722c4efde014",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "geometry",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [],
+      "task_json": "task_01a25242-2c50-7386-a688-722c4efde014.json",
+      "operation_id": "9638c5f0-1e7d-4db2-b807-a80718ab8cc0",
+      "created_at": "2026-12-07T20:46:40.292Z",
+      "updated_at": "2026-12-07T20:47:46.640Z"
+    },
+    {
+      "task_id": "01a25243-706a-75b4-a86c-cf5a506d9fc2",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "textured",
+      "parent_task_id": "01a25242-2c50-7386-a688-722c4efde014",
+      "status": "SUCCEEDED",
+      "files": [
+        "textured/model.glb"
+      ],
+      "task_json": "task_01a25243-706a-75b4-a86c-cf5a506d9fc2.json",
+      "operation_id": "4b1ce88a-1129-4282-9002-cf5db737ac5a",
+      "created_at": "2026-12-07T20:48:03.540Z",
+      "updated_at": "2026-12-07T20:49:45.367Z"
+    },
+    {
+      "task_id": "01a25244-a9a6-717e-a75f-846c50037002",
+      "task_type": "print-multi-color",
+      "resource": "multi-color-print",
+      "endpoint": "/openapi/v1/print/multi-color",
+      "stage": "multicolor",
+      "parent_task_id": "01a25243-706a-75b4-a86c-cf5a506d9fc2",
+      "status": "SUCCEEDED",
+      "files": [
+        "multicolor/model.3mf"
+      ],
+      "task_json": "task_01a25244-a9a6-717e-a75f-846c50037002.json",
+      "operation_id": "b04c509e-f049-4b1e-9027-8d5c5617dc9b",
+      "created_at": "2026-12-07T20:49:21.515Z",
+      "updated_at": "2026-12-07T20:49:40.813Z"
+    }
+  ]
+}

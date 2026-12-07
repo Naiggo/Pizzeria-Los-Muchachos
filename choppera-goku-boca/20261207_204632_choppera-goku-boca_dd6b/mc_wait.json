@@ -1,0 +1,61 @@
+{
+  "schema_version": "meshy.cli/v1",
+  "command": "multi-color-print.wait",
+  "ok": true,
+  "result": {
+    "task": {
+      "task_id": "01a25244-a9a6-717e-a75f-846c50037002",
+      "resource": "multi-color-print",
+      "endpoint": "/openapi/v1/print/multi-color",
+      "type": "print-multi-color",
+      "name": "",
+      "status": "SUCCEEDED",
+      "progress": 100,
+      "preceding_tasks": null,
+      "created_at": 1796676561428,
+      "started_at": 1796676561463,
+      "finished_at": 1796676573399,
+      "expires_at": 1796935773399,
+      "face_count": null,
+      "consumed_credits": 10,
+      "model_urls": {
+        "3mf": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25244-a9a6-717e-a75f-846c50037002/output/model.3mf?Expires=1796935773&Signature=S7OGCSKUrxxAdnIY4D5H52irNSg5kgEl02fgviQ480N3PIsaQT6NU-15TSNAuTH7levAHkaxEylRxAjeczM9uTn8sYeWV7~YyQBcyeUGl4dEDOPjbkzIhjKuGZNxgKwvVfktLW73D0C4jNqGgc4i6417r8uYbvOOGaKhxGqa7I8XWsBTg8pKayJrohXHpaYeRO6r1ijmtsWUwUeKsI~6m9roTRICgYHSMhnDAnT5YQzvLH8q5Ar0Wd5m8mBwrspM2kks2EPaUjsdWPnP3JL768eWO5wc~O6onCLV3RX1zEoiwPLyR2ZgKgbS6DmUOMW3b~Z7Wj6BprPoMFnj3RRggw__&Key-Pair-Id=K1VGYTHIYLM9UM"
+      },
+      "image_urls": [],
+      "texture_urls": [],
+      "thumbnail_url": "",
+      "thumbnail_urls": null,
+      "alpha_thumbnail_url": null,
+      "result": null,
+      "printability": null,
+      "task_error": null
+    },
+    "submission": {
+      "state": "accepted",
+      "operation_id": null
+    },
+    "downloads": {
+      "state": "not_requested",
+      "files": [],
+      "metadata_path": null
+    },
+    "saved_json": null,
+    "wait": {
+      "timed_out": false,
+      "elapsed_seconds": 15.86,
+      "polls": 4
+    },
+    "project": {
+      "project_dir": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261207_204632_choppera-goku-boca_dd6b",
+      "snapshot": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261207_204632_choppera-goku-boca_dd6b/task_01a25244-a9a6-717e-a75f-846c50037002.json",
+      "stage": "multicolor",
+      "action": "merged",
+      "index": {
+        "updated": true,
+        "error": null
+      }
+    }
+  },
+  "error": null,
+  "warnings": []
+}

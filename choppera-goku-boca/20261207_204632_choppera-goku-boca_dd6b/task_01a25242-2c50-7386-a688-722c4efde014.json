@@ -1,0 +1,43 @@
+{
+  "id": "01a25242-2c50-7386-a688-722c4efde014",
+  "type": "text-to-3d-preview",
+  "mode": "preview",
+  "name": "",
+  "model_type": "standard",
+  "seed": 1076705648,
+  "prompt": "Chibi collectible figure designed as a can holder beer mug, Son Goku from Dragon Ball style character with big spiky black hair, confident smirk, stern eyebrows. Body is a short stout cylinder shape, wearing a blue puffer zip-up tracksuit jacket of Boca Juniors with yellow zipper, yellow shoulder stripes and club shield on chest, hands in pockets, short legs with blue sneakers with yellow soles. Perfectly flat circular top opening, wide cylindrical torso, stable flat base, smooth vinyl toy, front facing, symmetrical",
+  "texture_prompt": "",
+  "texture_image_url": "",
+  "status": "SUCCEEDED",
+  "created_at": 1796676400144,
+  "progress": 100,
+  "started_at": 1796676400229,
+  "finished_at": 1796676452278,
+  "model_urls": {
+    "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25242-2c50-7386-a688-722c4efde014/output/model.glb?Expires=4950201600&Signature=na3fNZHEDarh~rm5ebKoWXkn0tV7f7BL0ry5oKyY2d4JFJ1UpPVh052iS9VbeUdRlyxb85Sdp7hu8kqPXULg64EMWcOi7EWDxS0lO12~ZCnaCTMTgea7xIe2~N~fi8r3DxGPYXcVuBG3Jm832LwNup9beUdQA2P7bFb6udS46CfHDARPZT4qjV0uhr78-po27Hh7Ppa4cXJDg1rdU9vM08TkkrFgxdp-zR2DOnTlMCoBc-3oNp3mO11puBcHJ~aajBL~MoHr4bfZXT1hxbILswt1NMk5f2IAhZB5p~-1D5YUl3Lwy~e9HcujI0nOWRXRw1NKNTT9SI03n5w53W8ZfA__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "obj": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25242-2c50-7386-a688-722c4efde014/output/model.obj?Expires=4950201600&Signature=KTq6FB20RdQ~XdtUSO7NtYr6Fjwi6rL-PfdqKVLV4yOvA~Xe8WYK5UEeeG9hkMCo-wabIAlqY70ZS25kKGOCqDnqaL5s9DTG~gn8K0lPciYlUMbS8GPXJd9IPF30-64y07KZbCypc~uIwZL580l0zx-3dVMTvHTgidWWKDTAIYrsWh9SHOq9saGaKvrtxpKYuvblz4x6QQvaL3vl0gZNSqV4UNINcALt5KRpxwoatpHkjHLRvYwfWCeun8FsEci4GQN7shA6LVtNc1RjcSLPWPJaLv-rr4RpHO4SxrOGuuFw6TDRR1NmsNNbDkDcV0PPm5P9vnO0jpU--pBn318XZA__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25242-2c50-7386-a688-722c4efde014/output/preview.png?Expires=4950201600&Signature=XM2iNdsV0SX1M91ZuwPk5031vBEGP5aG4sG2SUG-aZItxQON0poPUWxYAFoykQFHx98xpWgYiXAACxjMkNtfPVX3aa0lllUGMF6GP0OV30pmAU~pA74SkAt98nsf06SANPJdMkK5-fTSLJjNtCHh3tZh2B48wcgve~1qEN3W2CF2rxsKckHC9HClmkFIMcN8vOKJWWZhD94SzrpruW84U3w06rZ7WWgQM0orkLM9J45qHLRLbXVPltBQ1gPeLeVNBCgB20qq~ZscPUdaZkI88GaB8~893TLnpweGPSEkonM2MXCQBAz~ueUpyaOKQdxj0GnrvanSMwCML4K5ahG3rQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+  "texture_urls": [],
+  "consumed_credits": 20,
+  "task_error": null,
+  "expires_at": null,
+  "input": {
+    "mode": "preview",
+    "prompt": "Chibi collectible figure designed as a can holder beer mug, Son Goku from Dragon Ball style character with big spiky black hair, confident smirk, stern eyebrows. Body is a short stout cylinder shape, wearing a blue puffer zip-up tracksuit jacket of Boca Juniors with yellow zipper, yellow shoulder stripes and club shield on chest, hands in pockets, short legs with blue sneakers with yellow soles. Perfectly flat circular top opening, wide cylindrical torso, stable flat base, smooth vinyl toy, front facing, symmetrical",
+    "target_formats": [
+      "glb",
+      "obj"
+    ]
+  },
+  "output": {
+    "seed": 1076705648,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25242-2c50-7386-a688-722c4efde014/output/model.glb?Expires=4950201600&Signature=na3fNZHEDarh~rm5ebKoWXkn0tV7f7BL0ry5oKyY2d4JFJ1UpPVh052iS9VbeUdRlyxb85Sdp7hu8kqPXULg64EMWcOi7EWDxS0lO12~ZCnaCTMTgea7xIe2~N~fi8r3DxGPYXcVuBG3Jm832LwNup9beUdQA2P7bFb6udS46CfHDARPZT4qjV0uhr78-po27Hh7Ppa4cXJDg1rdU9vM08TkkrFgxdp-zR2DOnTlMCoBc-3oNp3mO11puBcHJ~aajBL~MoHr4bfZXT1hxbILswt1NMk5f2IAhZB5p~-1D5YUl3Lwy~e9HcujI0nOWRXRw1NKNTT9SI03n5w53W8ZfA__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "obj": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25242-2c50-7386-a688-722c4efde014/output/model.obj?Expires=4950201600&Signature=KTq6FB20RdQ~XdtUSO7NtYr6Fjwi6rL-PfdqKVLV4yOvA~Xe8WYK5UEeeG9hkMCo-wabIAlqY70ZS25kKGOCqDnqaL5s9DTG~gn8K0lPciYlUMbS8GPXJd9IPF30-64y07KZbCypc~uIwZL580l0zx-3dVMTvHTgidWWKDTAIYrsWh9SHOq9saGaKvrtxpKYuvblz4x6QQvaL3vl0gZNSqV4UNINcALt5KRpxwoatpHkjHLRvYwfWCeun8FsEci4GQN7shA6LVtNc1RjcSLPWPJaLv-rr4RpHO4SxrOGuuFw6TDRR1NmsNNbDkDcV0PPm5P9vnO0jpU--pBn318XZA__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a25242-2c50-7386-a688-722c4efde014/output/preview.png?Expires=4950201600&Signature=XM2iNdsV0SX1M91ZuwPk5031vBEGP5aG4sG2SUG-aZItxQON0poPUWxYAFoykQFHx98xpWgYiXAACxjMkNtfPVX3aa0lllUGMF6GP0OV30pmAU~pA74SkAt98nsf06SANPJdMkK5-fTSLJjNtCHh3tZh2B48wcgve~1qEN3W2CF2rxsKckHC9HClmkFIMcN8vOKJWWZhD94SzrpruW84U3w06rZ7WWgQM0orkLM9J45qHLRLbXVPltBQ1gPeLeVNBCgB20qq~ZscPUdaZkI88GaB8~893TLnpweGPSEkonM2MXCQBAz~ueUpyaOKQdxj0GnrvanSMwCML4K5ahG3rQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "alpha_thumbnail_url": null,
+    "texture_urls": []
+  }
+}

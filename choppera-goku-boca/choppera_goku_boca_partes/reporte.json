@@ -1,0 +1,98 @@
+{
+ "escala": [
+  3.2666666666666666,
+  3.2666666666666666
+ ],
+ "cortes_mm": [
+  47.36666666666667,
+  119.23333333333333
+ ],
+ "encastre": {
+  "alto": 4.0,
+  "holgura": 0.2,
+  "pollera": 1.8
+ },
+ "juego_real": {
+  "base/torso": 0.199,
+  "torso/cabeza": 0.198
+ },
+ "juntas": [
+  {
+   "c": 47.36666666666667,
+   "pared_anillo_min": null,
+   "macho_area": 5587.045258635505
+  },
+  {
+   "c": 119.23333333333333,
+   "pared_anillo_min": 4.016990715903452,
+   "macho_area": 2395.143431136081
+  }
+ ],
+ "piezas": {
+  "base": {
+   "medidas_mm": [
+    119.7,
+    79.5,
+    47.4
+   ],
+   "estanca": true,
+   "cuerpos": 1,
+   "volumen_cm3": 171.9,
+   "colores": [
+    "blanco",
+    "azul",
+    "amarillo"
+   ],
+   "entra_en_cama": true,
+   "caras_por_color": {
+    "blanco": 42584,
+    "azul": 216402,
+    "amarillo": 138780
+   }
+  },
+  "torso": {
+   "medidas_mm": [
+    139.6,
+    101.3,
+    75.9
+   ],
+   "estanca": true,
+   "cuerpos": 1,
+   "volumen_cm3": 449.0,
+   "colores": [
+    "piel",
+    "azul",
+    "amarillo"
+   ],
+   "entra_en_cama": true,
+   "caras_por_color": {
+    "piel": 10992,
+    "azul": 391941,
+    "amarillo": 187495
+   }
+  },
+  "cabeza": {
+   "medidas_mm": [
+    222.9,
+    121.9,
+    129.8
+   ],
+   "estanca": true,
+   "cuerpos": 1,
+   "volumen_cm3": 648.8,
+   "colores": [
+    "blanco",
+    "piel",
+    "azul",
+    "negro"
+   ],
+   "entra_en_cama": true,
+   "caras_por_color": {
+    "blanco": 8182,
+    "piel": 163413,
+    "azul": 80416,
+    "negro": 569509
+   }
+  }
+ }
+}

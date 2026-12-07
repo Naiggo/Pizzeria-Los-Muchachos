@@ -33,6 +33,12 @@ ap.add_argument('--smax', type=float, default=4.5)
 ap.add_argument('--proporcion', choices=['uniforme', 'ancha'], default='uniforme',
                 help='uniforme: misma escala en X/Y/Z. ancha: Z minima por profundidad y X/Y minima por pared (figura mas petisa)')
 ap.add_argument('--alto-max', type=float, help='fija la escala para este alto total (mm) e infla el cuerpo donde falte pared')
+ap.add_argument('--partes', action='store_true', help='separa en base / torso / cabeza con encastres')
+ap.add_argument('--cortes', default='14.5,36.5', help='alturas de corte en unidades del modelo original (0-75): base/torso, torso/cabeza')
+ap.add_argument('--encastre-alto', type=float, default=4.0)
+ap.add_argument('--encastre-holgura', type=float, default=0.2)
+ap.add_argument('--encastre-pollera', type=float, default=2.0, help='espesor de la pared externa de la pieza de abajo en el encastre (incluye holgura)')
+ap.add_argument('--pared-encastre', type=float, default=5.0, help='pared minima alrededor del vaso en la zona de cada corte')
 ap.add_argument('--solo-calculo', action='store_true', help='solo calcula escala y medidas, no arma el 3MF')
 ap.add_argument('--cama', type=float, default=256, help='lado de la cama en mm (X1/P1/A1: 256)')
 A = ap.parse_args()
@@ -140,10 +146,16 @@ if A.solo_calculo:
 
 # ---------- solidos ----------
 V = v * np.array([sxy, sxy, sz]); ax, ay = cx * sxy, cy * sxy
-if A.alto_max and margin < 0:
+CUTS = [float(c) * sz for c in A.cortes.split(',')] if A.partes else []
+def wall_req(z):
+    w = np.full(np.shape(z), A.pared, float)
+    for c in CUTS:
+        w = np.where(np.abs(np.asarray(z) - c) <= A.encastre_alto + 6, np.maximum(w, A.pared_encastre), w)
+    return w
+if (A.alto_max and margin < 0) or A.partes:
     from scipy import ndimage
     d = profiles[(cx, cy)]; zr = zs * sz
-    Rz = lambda z: r_base + taper * np.maximum(z - z_bot, 0) + A.pared
+    Rz = lambda z: r_base + taper * np.maximum(z - z_bot, 0) + wall_req(z)
     act = (d > 0) & (zr >= z_bot - A.piso - 1) & (zr <= z_top + 0.5)
     delta = np.where(act, np.maximum(0, Rz(zr) + 0.4 - d * sxy), 0)
     step = zs[1] - zs[0]
@@ -156,7 +168,7 @@ if A.alto_max and margin < 0:
     push = dz * w
     ux = (V[:, 0] - ax) / np.maximum(rho, 1e-9); uy = (V[:, 1] - ay) / np.maximum(rho, 1e-9)
     V[:, 0] += ux * push; V[:, 1] += uy * push
-    print('inflado del cuerpo: maximo %.1f mm (z=%.0f mm), %d vertices movidos' % (delta.max(), zr[delta.argmax()], int((push > 0.05).sum())))
+    if delta.max() > 0: print('inflado del cuerpo: maximo %.1f mm (z=%.0f mm), %d vertices movidos' % (delta.max(), zr[delta.argmax()], int((push > 0.05).sum())))
 fig = M.Manifold(M.Mesh(vert_properties=V.astype(np.float32), tri_verts=f.astype(np.uint32),
                         face_id=np.arange(len(f), dtype=np.uint32)))
 assert fig.status() == M.Error.NoError, fig.status()
@@ -178,6 +190,15 @@ if A.chaflan > 0:   # chaflan a 45 grados en el borde superior
     ch = M.Manifold.cylinder(c + 0.01 + 20, r_at(z_top - c), r_at(z_top - c) + c + 20 + 0.01, SEG).translate((ax, ay, z_top - c)).as_original()
     TOOL_IDS.add(ch.original_id()); solid = solid - ch
 assert solid.status() == M.Error.NoError
+if A.partes:
+    if os.environ.get('CHOPPERA_DUMP'):   # para depurar partes.py sin rehacer todo
+        mm_ = solid.to_mesh()
+        pickle.dump(dict(V=np.asarray(mm_.vert_properties), F=np.asarray(mm_.tri_verts), fid=np.asarray(mm_.face_id),
+                         ri=np.asarray(mm_.run_index), rid=np.asarray(mm_.run_original_id), TOOL=list(TOOL_IDS),
+                         col=col, ax=ax, ay=ay, z_top=z_top, z_bot=z_bot, r_base=r_base, taper=taper, CUTS=CUTS, sxy=sxy, sz=sz),
+                    open(os.environ['CHOPPERA_DUMP'], 'wb'))
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'partes.py')).read())
+    sys.exit(0)
 parts = solid.decompose()
 if len(parts) > 1:   # descartar astillas sueltas
     vols = [p.volume() for p in parts]; solid = parts[int(np.argmax(vols))]

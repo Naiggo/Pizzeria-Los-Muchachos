@@ -39,6 +39,19 @@ ap.add_argument('--encastre-alto', type=float, default=4.0)
 ap.add_argument('--encastre-holgura', type=float, default=0.2)
 ap.add_argument('--encastre-pollera', type=float, default=2.0, help='espesor de la pared externa de la pieza de abajo en el encastre (incluye holgura)')
 ap.add_argument('--pared-encastre', type=float, default=5.0, help='pared minima alrededor del vaso en la zona de cada corte')
+ap.add_argument('--por-color', action='store_true', help='cada color es una pieza aparte (estructurales + incrustaciones + escudo)')
+ap.add_argument('--pared-color', type=float, default=4.0, help='pared minima alrededor del vaso en modo por color (rebaje de incrustacion + 1.6 + juego)')
+ap.add_argument('--voxel', type=float, default=0.5, help='por color: lado del voxel para separar piezas estructurales (mm)')
+ap.add_argument('--suavizado', type=float, default=0.8, help='por color: sigma del suavizado de las interfaces (en voxeles)')
+ap.add_argument('--inlay-prof', type=float, default=2.0, help='por color: profundidad del rebaje de las incrustaciones (mm)')
+ap.add_argument('--juego', type=float, default=0.12, help='por color: holgura por lado entre piezas (mm)')
+ap.add_argument('--ancho-min', type=float, default=2.0, help='por color: ancho minimo imprimible de una incrustacion (mm); lo mas fino se engrosa')
+ap.add_argument('--area-min', type=float, default=3.0, help='por color: incrustaciones de menos area (mm2) se descartan (quedan del color de la pieza vecina)')
+ap.add_argument('--perno-d', type=float, default=3.5, help='por color: diametro de los pernos de encastre (mm)')
+ap.add_argument('--perno-holgura', type=float, default=0.2, help='por color: holgura radial perno/agujero (mm)')
+ap.add_argument('--perno-largo', type=float, default=4.0, help='por color: largo del perno que entra en la otra pieza (mm)')
+ap.add_argument('--parche-prof', type=float, default=2.5, help='por color: espesor del parche del escudo (mm)')
+ap.add_argument('--parche-relieve', type=float, default=0.6, help='por color: relieve amarillo del escudo sobre la base azul (mm)')
 ap.add_argument('--solo-calculo', action='store_true', help='solo calcula escala y medidas, no arma el 3MF')
 ap.add_argument('--cama', type=float, default=256, help='lado de la cama en mm (X1/P1/A1: 256)')
 A = ap.parse_args()
@@ -151,8 +164,9 @@ def wall_req(z):
     w = np.full(np.shape(z), A.pared, float)
     for c in CUTS:
         w = np.where(np.abs(np.asarray(z) - c) <= A.encastre_alto + 6, np.maximum(w, A.pared_encastre), w)
+    if A.por_color: w = np.maximum(w, A.pared_color)
     return w
-if (A.alto_max and margin < 0) or A.partes:
+if (A.alto_max and margin < 0) or A.partes or A.por_color:
     from scipy import ndimage
     d = profiles[(cx, cy)]; zr = zs * sz
     Rz = lambda z: r_base + taper * np.maximum(z - z_bot, 0) + wall_req(z)
@@ -190,6 +204,12 @@ if A.chaflan > 0:   # chaflan a 45 grados en el borde superior
     ch = M.Manifold.cylinder(c + 0.01 + 20, r_at(z_top - c), r_at(z_top - c) + c + 20 + 0.01, SEG).translate((ax, ay, z_top - c)).as_original()
     TOOL_IDS.add(ch.original_id()); solid = solid - ch
 assert solid.status() == M.Error.NoError
+if A.por_color:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import piezas_color
+    piezas_color.run(dict(solid=solid, TOOL_IDS=TOOL_IDS, col=col, v=v, f=f, ax=ax, ay=ay, z_top=z_top, z_bot=z_bot,
+                          r_base=r_base, taper=taper, sxy=sxy, sz=sz), A)
+    sys.exit(0)
 if A.partes:
     if os.environ.get('CHOPPERA_DUMP'):   # para depurar partes.py sin rehacer todo
         mm_ = solid.to_mesh()

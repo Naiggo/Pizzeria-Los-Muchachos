@@ -398,34 +398,53 @@ def prism(cs, u, w, a, e0, e1):
 
 
 def build_inlays(S, SC, Smf, I, L, lo, h, A):
+    """Incrustaciones: grupos de un color (fragmentos a menos de A.unir_mm se unen), partidos solo por orientacion
+    (cada pieza entra en una direccion). Letras o partes separadas de una pieza se unen con puentes ocultos bajo la superficie."""
+    import manifold3d as M
     from scipy import ndimage, sparse
-    from scipy.sparse.csgraph import connected_components
+    from scipy.sparse.csgraph import connected_components, minimum_spanning_tree
     from scipy.spatial import cKDTree
     from skimage.morphology import skeletonize
     V, F = S['V'], S['F']; N, area, C, adj = SC['N'], SC['area'], SC['C'], SC['adj']
-    inl = SC['inl']; nF = len(F)
-    # 1) componentes por color, partidas por orientacion (cada parte entra en una sola direccion)
-    cosmax = np.cos(np.radians(50))
-    key = np.full(nF, -1, np.int64)
+    inl = SC['inl'].copy(); nF = len(F)
+    # 0) color de la pieza estructural debajo de cada cara; si coincide con el de la incrustacion, no hace falta
+    q = np.clip(((C - lo) / h).astype(int), 0, np.array(L.shape) - 1)
+    under = L[q[:, 0], q[:, 1], q[:, 2]]
     m = inl > 0
+    same = m & (np.vectorize(lambda k: ST_COL.get(int(k), 0))(under) == inl)
+    dropped = {'mismo color que la pieza debajo': float(area[same].sum())}; inl[same] = 0; m = inl > 0
+    # 1) grupos: componentes conexas del mismo color + union de las que quedan a menos de unir_mm
     a_ = adj[m[adj[:, 0]] & m[adj[:, 1]] & (inl[adj[:, 0]] == inl[adj[:, 1]])]
-    G = sparse.coo_matrix((np.ones(len(a_)), (a_[:, 0], a_[:, 1])), shape=(nF, nF))
-    _, lab = connected_components(G, directed=False)
-    fi = np.nonzero(m)[0]; order = fi[np.argsort(lab[fi], kind='stable')]
-    splits = np.split(order, np.nonzero(np.diff(lab[order]))[0] + 1)
-    nk = 0
-    for fk in splits:
+    fi = np.nonzero(m)[0]
+    pairs = [a_]
+    for colr in np.unique(inl[fi]):
+        fc = fi[inl[fi] == colr]
+        pp = cKDTree(C[fc]).query_pairs(A.unir_mm, output_type='ndarray')
+        if len(pp): pairs.append(fc[pp])
+    pairs = np.concatenate(pairs)
+    G = sparse.coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(nF, nF))
+    _, grp = connected_components(G, directed=False)
+    grp = np.where(m, grp, -1)
+    ga = np.bincount(grp[m], weights=area[m])
+    small = m & (ga[np.maximum(grp, 0)] < A.isla_min)
+    dropped['islas < %.0f mm2 (ruido)' % A.isla_min] = float(area[small].sum())
+    inl[small] = 0; grp[small] = -1; m = inl > 0; fi = np.nonzero(m)[0]
+    # 2) cada grupo se parte solo si sus normales no entran en un cono de A.cono grados (p. ej. anillos)
+    cosmax = np.cos(np.radians(A.cono))
+    key = np.full(nF, -1, np.int64); nk = 0
+    order = fi[np.argsort(grp[fi], kind='stable')]
+    for fk in np.split(order, np.nonzero(np.diff(grp[order]))[0] + 1):
         n_, w_ = N[fk], area[fk]
         axes = [(n_ * w_[:, None]).sum(0)]; axes[0] /= np.linalg.norm(axes[0]) + 1e-12
-        for it in range(10):
+        for it in range(12):
             Ax = np.array(axes); asg = (n_ @ Ax.T).argmax(1)
             axes = [(n_[asg == i] * w_[asg == i, None]).sum(0) for i in range(len(Ax)) if (asg == i).any()]
             axes = [x / (np.linalg.norm(x) + 1e-12) for x in axes]
             Ax = np.array(axes); dots = n_ @ Ax.T; asg = dots.argmax(1); bad = dots.max(1) < cosmax
-            if w_[bad].sum() <= 0.03 * w_.sum() or len(axes) >= 8: break
+            if w_[bad].sum() <= 0.05 * w_.sum() or len(axes) >= 6: break
             nb = (n_[bad] * w_[bad, None]).sum(0); axes.append(nb / (np.linalg.norm(nb) + 1e-12))
         key[fk] = nk + asg; nk += len(axes)
-    # suavizado de la particion: una cara cuyos vecinos coinciden en otra orientacion se pasa a esa
+    # suavizado de la particion (una cara cuyos vecinos coinciden en otra parte del mismo grupo se pasa)
     nb = np.full((nF, 3), -1, np.int64); cntn = np.zeros(nF, np.int64)
     for e0_, e1_ in ((0, 1), (1, 0)):
         ff = adj[:, e0_]; gg = adj[:, e1_]
@@ -433,76 +452,58 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
         first = np.searchsorted(ff, ff); rank = np.arange(len(ff)) - first + cntn[ff]
         okr = rank < 3; nb[ff[okr], rank[okr]] = gg[okr]
         np.add.at(cntn, ff, 1)
-    for it in range(4):
+    for it in range(6):
         K = np.where(nb >= 0, key[np.maximum(nb, 0)], -2)
         for a0, b0 in ((0, 1), (0, 2), (1, 2)):
-            ch = (key >= 0) & (K[:, a0] == K[:, b0]) & (K[:, a0] >= 0) & (K[:, a0] != key) & (inl[np.maximum(nb[:, a0], 0)] == inl)
+            ch = (key >= 0) & (K[:, a0] == K[:, b0]) & (K[:, a0] >= 0) & (K[:, a0] != key) & (grp[np.maximum(nb[:, a0], 0)] == grp)
             key[ch] = K[ch, a0]
-    # componentes conexas dentro de cada (componente, orientacion)
-    a_ = adj[(key[adj[:, 0]] >= 0) & (key[adj[:, 0]] == key[adj[:, 1]])]
-    G = sparse.coo_matrix((np.ones(len(a_)), (a_[:, 0], a_[:, 1])), shape=(nF, nF))
-    _, lab = connected_components(G, directed=False)
-    order = fi[np.argsort(lab[fi], kind='stable')]
-    patches = np.split(order, np.nonzero(np.diff(lab[order]))[0] + 1)
-    # parches chicos (bordes de la particion) se suman al parche vecino del mismo color con el que comparten mas aristas
-    pid = np.full(nF, -1, np.int64)
-    for i_, p_ in enumerate(patches): pid[p_] = i_
-    par = np.array([area[p_].sum() for p_ in patches])
-    for it in range(3):
-        small = np.nonzero(par < 2 * A.area_min)[0]
-        if not len(small): break
-        e_ = adj[(pid[adj[:, 0]] >= 0) & (pid[adj[:, 1]] >= 0) & (pid[adj[:, 0]] != pid[adj[:, 1]]) & (inl[adj[:, 0]] == inl[adj[:, 1]])]
-        e_ = np.concatenate([e_, e_[:, ::-1]])
+    # partes chicas de un grupo se suman a la parte vecina mas grande del mismo grupo
+    ka = np.bincount(key[m], weights=area[m], minlength=nk)
+    for it in range(4):
         moved_ = 0
-        for sp in small:
-            if par[sp] <= 0: continue
-            sel = e_[pid[e_[:, 0]] == sp]
-            if not len(sel): continue
-            tgt = np.bincount(pid[sel[:, 1]]).argmax()
-            if par[tgt] <= par[sp]: continue
-            pid[pid == sp] = tgt; par[tgt] += par[sp]; par[sp] = 0; moved_ += 1
+        for k_ in np.nonzero((ka > 0) & (ka < A.isla_min * 2))[0]:
+            fk = np.nonzero(key == k_)[0]; g_ = grp[fk[0]]
+            others = np.unique(key[(grp == g_) & (key != k_) & (key >= 0)])
+            if not len(others): continue
+            # la parte del grupo mas cercana (por centroides)
+            cc = C[fk].mean(0)
+            best = min(others, key=lambda o: np.linalg.norm(C[key == o].mean(0) - cc) - 0.01 * ka[o])
+            key[fk] = best; ka[best] += ka[k_]; ka[k_] = 0; moved_ += 1
         if not moved_: break
-    fi2 = np.nonzero(pid >= 0)[0]; o_ = fi2[np.argsort(pid[fi2], kind='stable')]
-    patches = np.split(o_, np.nonzero(np.diff(pid[o_]))[0] + 1)
-    patches = [p_ for p_ in patches if area[p_].sum() >= 0.5]
-    log('incrustaciones: %d parches de superficie (por color y orientacion)' % len(patches))
+    fi = np.nonzero(key >= 0)[0]; o_ = fi[np.argsort(key[fi], kind='stable')]
+    patches = np.split(o_, np.nonzero(np.diff(key[o_]))[0] + 1)
+    log('incrustaciones: %d grupos de color, %d piezas candidatas (partidas por orientacion)' % (len(np.unique(grp[grp >= 0])), len(patches)))
     treeS = cKDTree(C); crest = SC['crest']
-    e_all = None
-    r = 0.1; R = A.ancho_min / 2; D = A.inlay_prof; j = A.juego
-    pieces = []; dropped = {}; widened = 0; occl = 0.0
+    r = 0.1; R = A.ancho_min / 2; D = A.inlay_prof; j = A.juego; Bt = A.puente_alto; Bw = A.puente_ancho
+    pieces = []; widened = 0; occl = 0.0; nbridges = 0
+    def add_drop(k_, v_): dropped[k_] = dropped.get(k_, 0) + float(v_)
     for p_ in patches:
         colr = int(inl[p_[0]]); ar = float(area[p_].sum())
-        # color de la pieza estructural debajo: si es el mismo, no hace falta incrustacion
-        q = np.clip(((C[p_] - lo) / h).astype(int), 0, np.array(L.shape) - 1)
-        under = L[q[:, 0], q[:, 1], q[:, 2]]; under = under[under > 0]
-        host = int(np.bincount(under).argmax()) if len(under) else CUERPO
-        if ST_COL.get(host) == colr:
-            dropped['mismo color que la pieza (%s)' % FIL[colr]] = dropped.get('mismo color que la pieza (%s)' % FIL[colr], 0) + ar; continue
+        qq = np.clip(((C[p_] - lo) / h).astype(int), 0, np.array(L.shape) - 1)
+        und = L[qq[:, 0], qq[:, 1], qq[:, 2]]; und = und[und > 0]
+        host = int(np.bincount(und).argmax()) if len(und) else CUERPO
         a = (N[p_] * area[p_, None]).sum(0); u, w, a = _basis(a)
         T = V[F[p_]]; T2 = np.stack([T @ u, T @ w], -1); E = T @ a
-        mg = R + 1.5
+        mg = R + Bw + 1.5
         o2 = T2.reshape(-1, 2).min(0) - mg; sh = np.ceil((T2.reshape(-1, 2).max(0) + mg - o2) / r).astype(int) + 1
         Mr = raster_tris(T2, o2, r, sh)
-        # visibilidad en grilla gruesa (0.3 mm): el primer punto del solido mirando desde afuera tiene que ser este parche
         rc = 3
         gs = np.stack(np.meshgrid(np.arange(0, sh[0], rc), np.arange(0, sh[1], rc), indexing='ij'), -1).reshape(-1, 2)
         st2 = o2 + (gs + 0.5) * r
         base = st2[:, :1] * u + st2[:, 1:] * w
-        if e_all is None: e_all = V @ a
         e_hi = (V @ a).max() + 1; e0 = march_entry(I, lo, h, base, a, e_hi, E.min() - D - 4)
         ok = np.isfinite(e0)
-        dP = np.full(len(gs), np.inf); dS = np.full(len(gs), np.inf); nS = np.zeros(len(gs), int)
+        dP = np.full(len(gs), np.inf); nS = np.zeros(len(gs), int)
         pe = base[ok] + e0[ok, None] * a
         dP[ok] = cKDTree(C[p_]).query(pe)[0]
-        dS[ok], nS[ok] = treeS.query(pe)
+        nS[ok] = treeS.query(pe)[1]
         vis = (dP <= 0.9); wok = (dP <= R + 1.0) & ~crest[nS] & ok
+        gsh = ((sh[0] + rc - 1) // rc, (sh[1] + rc - 1) // rc)
         def up(b):
-            g = np.zeros(((sh[0] + rc - 1) // rc, (sh[1] + rc - 1) // rc), bool); g[gs[:, 0] // rc, gs[:, 1] // rc] = b
+            g = np.zeros(gsh, bool); g[gs[:, 0] // rc, gs[:, 1] // rc] = b
             return np.repeat(np.repeat(g, rc, 0), rc, 1)[:sh[0], :sh[1]]
         Mv = Mr & up(vis)
         occl += max(0, Mr.sum() - Mv.sum()) * r * r
-        if Mv.sum() * r * r < A.area_min:
-            dropped['chicas (< %.0f mm2)' % A.area_min] = dropped.get('chicas (< %.0f mm2)' % A.area_min, 0) + ar; continue
         # ancho minimo: los trazos mas finos que ancho_min se engrosan desde su eje
         ed = ndimage.distance_transform_edt(Mv) * r
         sk = skeletonize(Mv) & (ed < R - 0.05)
@@ -510,30 +511,62 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
         if sk.any():
             Mf |= (ndimage.distance_transform_edt(~sk) * r <= R) & up(wok); widened += 1
         lb, nl = ndimage.label(Mf, np.ones((3, 3)))
+        keep = np.zeros_like(Mf)
         for k in range(1, nl + 1):
             comp = lb == k
-            if (comp & Mv).sum() * r * r < A.area_min:
-                dropped['chicas (< %.0f mm2)' % A.area_min] = dropped.get('chicas (< %.0f mm2)' % A.area_min, 0) + (comp & Mv).sum() * r * r; continue
-            cs = mask_to_cs(comp, o2, r)
-            if cs is None or cs.area() < 0.5: continue
-            inc = comp[gs[:, 0], gs[:, 1]] & np.isfinite(e0)
-            emin = float(e0[inc].min()) if inc.any() else float(E.min())
-            pr = prism(cs, u, w, a, emin - D - 1.0, e_hi + 2)
-            Sc = Smf ^ pr
-            piece = Sc - Sc.translate(tuple(-D * a))
-            csp = cs.offset(j, M_JT())
-            prp = prism(csp, u, w, a, emin - D - j - 1.0, e_hi + 2)
-            # rebaje = prisma menos el solido corrido (D+j) hacia adentro: sin caras coincidentes con la figura (booleanas rapidas)
-            Scp = Smf ^ prism(csp.offset(0.3, M_JT()), u, w, a, emin - 2.0, e_hi + 3 + D + j)
-            rec = prp - Scp.translate(tuple(-(D + j) * a))
-            piece = keep_big(piece)
-            if piece is None or piece.volume() < 1.0: continue
-            pieces.append(dict(color=colr, mf=piece, rebaje=rec, eje=a, area=float(cs.area()), anfitrion=host,
-                               ensanchada=bool(sk.any())))
-    log('incrustaciones: %d piezas; descartadas (mm2) %s; engrosadas %d parches; tapado por otra parte de la figura %.0f mm2'
-        % (len(pieces), {k_: round(v_, 1) for k_, v_ in dropped.items()}, widened, occl))
-    return pieces, dict(descartadas_mm2={k_: round(v_, 1) for k_, v_ in dropped.items()}, parches_engrosados=widened,
-                        area_tapada_mm2=round(occl, 1))
+            if (comp & Mv).sum() * r * r < A.area_min: add_drop('restos < %.0f mm2' % A.area_min, (comp & Mv).sum() * r * r); continue
+            keep |= comp
+        if keep.sum() * r * r < A.isla_min: add_drop('islas < %.0f mm2 (ruido)' % A.isla_min, ar); continue
+        cs = mask_to_cs(keep, o2, r)
+        if cs is None: continue
+        bb2 = cs.bounds()
+        if min(bb2[2] - bb2[0], bb2[3] - bb2[1]) < A.lado_min:
+            add_drop('menor lado < %.0f mm' % A.lado_min, ar); continue
+        inc = keep[gs[:, 0], gs[:, 1]] & np.isfinite(e0)
+        emin = float(e0[inc].min()) if inc.any() else float(E.min())
+        pr = prism(cs, u, w, a, emin - D - 1.0, e_hi + 2)
+        Sc = Smf ^ pr
+        piece = Sc - Sc.translate(tuple(-D * a))
+        csp = cs.offset(j, M_JT())
+        prp = prism(csp, u, w, a, emin - D - j - 1.0, e_hi + 2)
+        Scp = Smf ^ prism(csp.offset(0.3, M_JT()), u, w, a, emin - 2.0, e_hi + 3 + D + j)
+        rec = prp - Scp.translate(tuple(-(D + j) * a))
+        # puentes ocultos entre partes separadas (letras): barras bajo la superficie, de D a D+Bt de profundidad
+        lb2, n2 = ndimage.label(keep, np.ones((3, 3)))
+        bars = None
+        if n2 > 1:
+            pts = [np.argwhere(lb2 == k)[::7] for k in range(1, n2 + 1)]
+            Dm = np.full((n2, n2), np.inf); best = {}
+            for i_ in range(n2):
+                ti = cKDTree(pts[i_])
+                for j_ in range(i_ + 1, n2):
+                    dd, ii = ti.query(pts[j_]); kk = int(dd.argmin())
+                    Dm[i_, j_] = dd[kk] + 1e-3; best[(i_, j_)] = (pts[i_][ii[kk]], pts[j_][kk])
+            mst = minimum_spanning_tree(np.where(np.isfinite(Dm), Dm, 0)).tocoo()
+            rects = []
+            for i_, j_ in zip(mst.row, mst.col):
+                pa, pb = best[(min(i_, j_), max(i_, j_))]
+                pa = o2 + (pa + 0.5) * r; pb = o2 + (pb + 0.5) * r
+                dv = pb - pa; L_ = np.linalg.norm(dv) + 1e-9; dv /= L_; nv = np.array([-dv[1], dv[0]])
+                pa = pa - dv * 1.5; pb = pb + dv * 1.5
+                rects.append(np.array([pa + nv * Bw / 2, pb + nv * Bw / 2, pb - nv * Bw / 2, pa - nv * Bw / 2]))
+            nbridges += len(rects)
+            bcs = M.CrossSection(rects, M.FillRule.Positive)
+            Sb = Smf ^ prism(bcs.offset(0.3, M_JT()), u, w, a, emin - D - Bt - 3, e_hi + 3 + D + Bt)
+            bars = (Sb.translate(tuple(-D * a)) - Sb.translate(tuple(-(D + Bt) * a))) ^ prism(bcs, u, w, a, emin - D - Bt - 2, e_hi + 2)
+            bcp = bcs.offset(j, M_JT())
+            Sbp = Smf ^ prism(bcp.offset(0.3, M_JT()), u, w, a, emin - D - Bt - j - 3, e_hi + 3 + D + Bt + j)
+            rec_b = (Sbp.translate(tuple(-(D - 0.5) * a)) - Sbp.translate(tuple(-(D + Bt + j) * a))) ^ prism(bcp, u, w, a, emin - D - Bt - j - 2, e_hi + 2)
+            piece = piece + bars; rec = rec + rec_b
+        piece = keep_big(piece)
+        if piece is None or piece.volume() < 1.0: continue
+        pieces.append(dict(color=colr, mf=piece, rebaje=rec, eje=a, area=float(cs.area()), anfitrion=host,
+                           ensanchada=bool(sk.any()), partes=int(n2), puentes=int(max(0, n2 - 1)),
+                           huella_mm=[round(bb2[2] - bb2[0], 1), round(bb2[3] - bb2[1], 1)]))
+    log('incrustaciones: %d piezas; descartadas (mm2) %s; engrosadas %d; puentes ocultos %d; tapado por otra parte %.0f mm2'
+        % (len(pieces), {k_: round(v_, 1) for k_, v_ in dropped.items()}, widened, nbridges, occl))
+    return pieces, dict(descartadas_mm2={k_: round(v_, 1) for k_, v_ in dropped.items()}, piezas_engrosadas=widened,
+                        puentes_ocultos=nbridges, area_tapada_mm2=round(occl, 1))
 
 
 def M_JT():
@@ -757,9 +790,11 @@ def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
         b = np.array(d_['mf'].bounding_box()); cen = (b[:3] + b[3:]) / 2
         nm = '%s_%s' % (FIL[d_['color']], zona(cen, S)); cnt[nm] = cnt.get(nm, 0) + 1
         piezas.append(dict(nombre='%s_%02d' % (nm, cnt[nm]), tipo='incrustacion', color=d_['color'], mf=d_['mf'], salida=d_['eje'],
-                           explota=22, anfitrion=ST_NAME.get(d_['anfitrion']), ensanchada=d_['ensanchada']))
+                           explota=22, anfitrion=ST_NAME.get(d_['anfitrion']), ensanchada=d_['ensanchada'], partes_unidas=d_['partes'], huella_mm=d_['huella_mm']))
     for i, p_ in enumerate(piezas): p_['num'] = i + 1
     log('piezas: %d (%s)' % (len(piezas), {FIL[c]: sum(1 for p_ in piezas if p_['color'] == c) for c in FIL}))
+    for p_ in piezas:
+        b = np.array(p_['mf'].bounding_box()); log('   %2d %-28s %-9s %5.1f x %5.1f x %5.1f mm' % (p_['num'], p_['nombre'], FIL[p_['color']], *(b[3:] - b[:3])))
     # ---- validacion
     val = dict(piezas_no_estancas=[], interferencias=[], juego_min_mm={}, astillas_estructurales_mm3=lost,
                voxeles_finos_residuales=thin)
@@ -822,7 +857,7 @@ def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
             next(q for q in piezas if q['nombre'] == nm_)['placa'] = pnm
     write_bambu(A.out, plates, A, cambios)
     log('escrito', A.out, 'con', len(plates), 'placas')
-    rep = dict(escala=[S['sxy'], S['sz']], parametros={k_: getattr(A, k_) for k_ in ('voxel', 'suavizado', 'inlay_prof', 'juego', 'ancho_min', 'area_min', 'perno_d', 'perno_holgura', 'perno_largo', 'parche_prof', 'parche_relieve', 'pared_color')},
+    rep = dict(escala=[S['sxy'], S['sz']], parametros={k_: getattr(A, k_) for k_ in ('voxel', 'suavizado', 'inlay_prof', 'juego', 'ancho_min', 'area_min', 'perno_d', 'perno_holgura', 'perno_largo', 'parche_prof', 'parche_relieve', 'pared_color', 'isla_min', 'unir_mm', 'cono', 'lado_min', 'puente_alto', 'puente_ancho')},
                clases_superficie=info, desarme=steps, incrustaciones=inl_info, escudo=cr['info'],
                pernos=[dict(de=ST_NAME[pn['de']], a=ST_NAME[pn['a']], diametro=pn['diam'], punto=[round(float(x), 1) for x in pn['p']], direccion=[int(x) for x in pn['d']]) for pn in pins],
                validacion=val, placas=[(pnm, len(its)) for pnm, its in plates],

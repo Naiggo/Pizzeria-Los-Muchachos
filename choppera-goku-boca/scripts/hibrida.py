@@ -25,8 +25,8 @@ log('solido liso: %d caras, %.0f cm3' % (len(F), Smf.volume() / 1000))
 L, I, lo, h, steps, pins = d['L'], d['I'], d['lo'], d['h'], d['steps'], d['pins']
 nid = {v: k for k, v in pc.ST_NAME.items()}
 order = [pc.CUERPO] + [nid[s_['pieza']] for s_ in steps[::-1]]
-JUEGO = float(os.environ.get('HIB_JUEGO', 0.1))       # holgura total en las interfaces internas
-BANDA = float(os.environ.get('HIB_BANDA', 6.0))       # el cortador sale esto (mm) por afuera de la superficie
+JUEGO = float(os.environ.get('HIB_JUEGO', 0.13))      # holgura de diseno en las juntas: el desfase del SDF suavizado no es exacto, con 0.13 la real queda >= 0.1
+BANDA = float(os.environ.get('HIB_BANDA', 20.0))       # el cortador sale esto (mm) por afuera de la superficie
 
 # ---- cortadores: region de voxeles de cada pieza, extendida BANDA mm hacia afuera (aire y hueco del vaso),
 # suavizada (SDF con filtro gaussiano, sin encoger). El exterior lo define el solido liso; el cortador solo las juntas.
@@ -131,6 +131,17 @@ for i in range(len(piezas)):
         g = piezas[i]['mf'].min_gap(piezas[j]['mf'], 1.0)
         if g < 1.0: gaps.append((round(g, 3), piezas[i]['nombre'], piezas[j]['nombre']))
 gaps.sort(); val['juego_min_mm'] = gaps[:3]
+# juego real cerca de cada junta, por vertices: minimo y cuantos quedan bajo 0.1 mm (con su altura)
+tS = cKDTree(V); jv = []
+for i in range(len(piezas)):
+    for j in range(i + 1, len(piezas)):
+        A_ = piezas[i]; B_ = trimesh.Trimesh(piezas[j]['V'], piezas[j]['F'], process=False)
+        dd, _ = cKDTree(B_.vertices).query(A_['V'], distance_upper_bound=0.6); cand = np.nonzero(dd < 0.6)[0]
+        if not len(cand): continue
+        _, dist, _ = trimesh.proximity.closest_point(B_, A_['V'][cand])
+        low = cand[dist < 0.0995]; ext_ = int((tS.query(A_['V'][low])[0] < 0.02).sum()) if len(low) else 0
+        jv.append(dict(par=[A_['nombre'], piezas[j]['nombre']], juego_min_mm=round(float(dist.min()), 3), vertices_bajo_0_1=int(len(low)), en_exterior=ext_))
+val['juego_por_junta'] = jv
 val['pernos'] = dict(cantidad=len(pins), diametro_mm=A.perno_d, holgura_radial_mm=A.perno_holgura, largo_mm=A.perno_largo)
 union = M.Manifold.batch_boolean([p['mf'] for p in piezas], M.OpType.Add)
 val['volumen_figura_cm3'] = round(Smf.volume() / 1000, 1); val['volumen_piezas_cm3'] = round(union.volume() / 1000, 1)

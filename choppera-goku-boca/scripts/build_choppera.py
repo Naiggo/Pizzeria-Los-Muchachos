@@ -49,6 +49,7 @@ ap.add_argument('--ancho-min', type=float, default=2.0, help='por color: ancho m
 ap.add_argument('--area-min', type=float, default=3.0, help='por color: restos sueltos de menos area (mm2) dentro de una pieza se descartan')
 ap.add_argument('--isla-min', type=float, default=15.0, help='por color: islas de color de menos area (mm2) no son pieza: toman el color de alrededor')
 ap.add_argument('--unir-mm', type=float, default=5.0, help='por color: fragmentos del mismo color a menos de esta distancia forman una sola pieza')
+ap.add_argument('--doblar-pelo', type=float, default=2.0, help='por color/hibrida: los mechones que suben por encima del borde y cruzarian el chaflan se doblan hacia afuera con este margen (mm); 0 = no doblar (queda un corte recto)')
 ap.add_argument('--cono', type=float, default=50.0, help='por color: una incrustacion se parte solo si sus normales superan este angulo (grados) respecto de su eje')
 ap.add_argument('--cono-zapa', type=float, default=60.0, help='por color: cono (grados) para los detalles de zapatilla; de cada detalle queda solo la parte de una orientacion')
 ap.add_argument('--unir-zapa', type=float, default=20.0, help='por color: en las zapatillas, fragmentos del mismo color a menos de esto (mm) son una sola pieza')
@@ -191,6 +192,29 @@ if (A.alto_max and margin < 0) or A.partes or A.por_color:
     ux = (V[:, 0] - ax) / np.maximum(rho, 1e-9); uy = (V[:, 1] - ay) / np.maximum(rho, 1e-9)
     V[:, 0] += ux * push; V[:, 1] += uy * push
     if delta.max() > 0: print('inflado del cuerpo: maximo %.1f mm (z=%.0f mm), %d vertices movidos' % (delta.max(), zr[delta.argmax()], int((push > 0.05).sum())))
+if A.por_color and A.doblar_pelo > 0 and A.chaflan > 0:
+    # mechones por encima del borde: en vez de que el chaflan (cono a 45 grados) los corte en recto, se doblan hacia
+    # afuera lo justo para librarlo (+ margen). El corrimiento crece con la altura (la punta se curva, no se aplasta)
+    # y es suave alrededor del eje (bins de angulo y altura, maximo acumulado hacia arriba, filtro gaussiano).
+    from scipy import ndimage as _nd
+    c_ = A.chaflan; zc_ = z_top - c_; r_c = r_base + taper * (zc_ - z_bot)
+    Rc = lambda z: r_c + np.maximum(z - zc_, 0) + A.doblar_pelo
+    rho = np.hypot(V[:, 0] - ax, V[:, 1] - ay); th = np.arctan2(V[:, 1] - ay, V[:, 0] - ax)
+    up = V[:, 2] > z_top + 1.5                                       # solo lo que sobresale (no la tapa de la cabeza)
+    need = np.where(up, np.maximum(0, Rc(V[:, 2]) - rho), 0)
+    if need.max() > 0:
+        nb_t, dzb = 180, 0.5
+        zb0 = z_top + 0.5; nz_ = int(np.ceil((V[:, 2].max() - zb0) / dzb)) + 2
+        ti = ((th + np.pi) / (2 * np.pi) * nb_t).astype(int) % nb_t; zi = np.clip(((V[:, 2] - zb0) / dzb).astype(int), 0, nz_ - 1)
+        G = np.zeros((nb_t, nz_)); np.maximum.at(G, (ti[up], zi[up]), need[up])
+        G = np.maximum.accumulate(G, axis=1)                         # lo de mas arriba se corre al menos lo de abajo
+        G = _nd.maximum_filter(G, size=(5, 1), mode='wrap')
+        G = _nd.gaussian_filter(G, sigma=(3, 4), mode=('wrap', 'nearest')) * 1.15
+        ramp = np.clip((V[:, 2] - zb0) / 4.0, 0, 1); ramp = ramp * ramp * (3 - 2 * ramp)
+        push = np.where(V[:, 2] > zb0, G[ti, zi] * ramp, 0)
+        ux = (V[:, 0] - ax) / np.maximum(rho, 1e-9); uy = (V[:, 1] - ay) / np.maximum(rho, 1e-9)
+        V[:, 0] += ux * push; V[:, 1] += uy * push
+        print('mechones doblados hacia afuera: maximo %.1f mm, %d vertices' % (push.max(), int((push > 0.05).sum())))
 fig = M.Manifold(M.Mesh(vert_properties=V.astype(np.float32), tri_verts=f.astype(np.uint32),
                         face_id=np.arange(len(f), dtype=np.uint32)))
 assert fig.status() == M.Error.NoError, fig.status()

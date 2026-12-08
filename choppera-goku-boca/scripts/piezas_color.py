@@ -368,10 +368,14 @@ def core(S, A):
     L = np.where(I, seed[ind[0], ind[1], ind[2]], 0).astype(np.int8); del ind, seed
     # exterior "visible" = afuera y no dentro del hueco del vaso (para no dejar laminas finas pegadas al hueco)
     X, Y = np.meshgrid(lo[0] + (np.arange(n[0]) + 0.5) * h - S['ax'], lo[1] + (np.arange(n[1]) + 0.5) * h - S['ay'], indexing='ij')
-    rho = np.hypot(X, Y)[..., None]; Z = (lo[2] + (np.arange(n[2]) + 0.5) * h)[None, None, :]
+    rho = np.hypot(X, Y).astype(np.float32); del X, Y
     r_base = A.base / 2 + A.holgura; taper = (A.boca / 2 + A.holgura - r_base) / A.alto
-    CAV = (Z > S['z_bot'] - h) & (rho < r_base + taper * np.maximum(Z - S['z_bot'], 0) + 2 * h)
-    EXT = ~I & ~CAV; del rho, CAV
+    EXT = ~I
+    for kz in range(n[2]):
+        z = lo[2] + (kz + 0.5) * h
+        if z > S['z_bot'] - h:
+            EXT[:, :, kz] &= ~(rho < r_base + taper * max(z - S['z_bot'], 0) + 2 * h)
+    del rho
     for it in range(3):                      # filtro de mayoria: interfaces menos ruidosas
         cnt = np.stack([ndimage.uniform_filter((L == k).astype(np.float32), 5) for k in ST_NAME])
         L = np.where(I, np.array(list(ST_NAME), np.int8)[cnt.argmax(0)], 0).astype(np.int8); del cnt

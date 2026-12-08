@@ -521,9 +521,11 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
             pr = prism(cs, u, w, a, emin - D - 1.0, e_hi + 2)
             Sc = Smf ^ pr
             piece = Sc - Sc.translate(tuple(-D * a))
-            prp = prism(cs.offset(j, M_JT()), u, w, a, emin - D - j - 1.0, e_hi + 2)
-            Scp = Smf ^ prp
-            rec = Scp - Scp.translate(tuple(-(D + j) * a))
+            csp = cs.offset(j, M_JT())
+            prp = prism(csp, u, w, a, emin - D - j - 1.0, e_hi + 2)
+            # rebaje = prisma menos el solido corrido (D+j) hacia adentro: sin caras coincidentes con la figura (booleanas rapidas)
+            Scp = Smf ^ prism(csp.offset(0.3, M_JT()), u, w, a, emin - 2.0, e_hi + 3 + D + j)
+            rec = prp - Scp.translate(tuple(-(D + j) * a))
             piece = keep_big(piece)
             if piece is None or piece.volume() < 1.0: continue
             pieces.append(dict(color=colr, mf=piece, rebaje=rec, eje=a, area=float(cs.area()), anfitrion=host,

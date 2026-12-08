@@ -16,17 +16,23 @@ def glb(parts, name, cut=None):
             keep = np.all((cc >= lo) & (cc <= hi), axis=1)
             if not keep.any(): continue
             m = trimesh.Trimesh(V, F[keep], process=False)
-        m.visual = trimesh.visual.ColorVisuals(m, face_colors=np.tile(PAL[k] + [255], (len(m.faces), 1)).astype(np.uint8))
+            if np.ndim(k): k = np.asarray(k)[keep]
+        if np.ndim(k):                            # color por cara (version hibrida, pintada)
+            fc = np.array([PAL.get(int(x), [128, 128, 128]) + [255] for x in k], np.uint8)
+        else:
+            fc = np.tile(PAL[k] + [255], (len(m.faces), 1)).astype(np.uint8)
+        m.visual = trimesh.visual.ColorVisuals(m, face_colors=fc)
         m.unmerge_vertices(); ms.append(m)
     trimesh.util.concatenate(ms).export(os.path.join(here, name))
 
 
 P = D['piezas']
+LUZ = float(os.environ.get('RENDER_LUZ', D.get('luz', 1.0)))
 jobs, files = [], []
 def job(fname, parts, views, cut=None):
     glb(parts, fname, cut); files.append(fname)
     for nm, (a, el, z, ty) in views.items():
-        jobs.append([pre + '_' + nm + '.png', f'f={fname}&zup=1&a={a}&el={el}&z={z}&ty={ty}'])
+        jobs.append([pre + '_' + nm + '.png', f'f={fname}&zup=1&a={a}&el={el}&z={z}&ty={ty}&luz={LUZ}'])
 
 # desplazamiento al explotar: el propio mas el de la pieza estructural que lo aloja (ojos con la cara, etc.)
 byname = {p['nombre']: p for p in P}
@@ -45,7 +51,7 @@ st = [(p['V'] + off(p), p['F'], p['color']) for p in P if p['tipo'] == 'estructu
 job('_s.glb', st, {'estructurales_explotado': (30, 20, 1, 0), 'estructurales_explotado_atras': (210, 25, 1, 0)})
 # detalles: incrustaciones y pernos de cerca (recorte sobre la posicion armada)
 det = dict(D.get('detalles', {}))
-if not det and 'cuerpo' in byname:
+if not det and 'cuerpo' in byname and any(p['tipo'] != 'estructural' for p in P):
     Vb = np.asarray(byname['cuerpo']['V']); bl, bh = Vb.min(0), Vb.max(0); cx, cy = (bl[:2] + bh[:2]) / 2; zb = bl[2]
     inl = [p['nombre'] for p in P if p['tipo'] != 'estructural']
     det['detalle_incrustaciones_pecho'] = ((cx - 60, bl[1] - 20, zb + 35), (cx + 60, cy, zb + 128), inl, (20, 10, 1, 0))

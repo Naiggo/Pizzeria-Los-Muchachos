@@ -1,0 +1,1445 @@
+{
+ "escala": [
+  3.2665445522342575,
+  3.2665445522342575
+ ],
+ "parametros": {
+  "voxel": 0.5,
+  "suavizado": 1.0,
+  "inlay_prof": 2.0,
+  "juego": 0.12,
+  "ancho_min": 2.0,
+  "area_min": 3.0,
+  "perno_d": 3.5,
+  "perno_holgura": 0.2,
+  "perno_largo": 4.0,
+  "parche_prof": 2.5,
+  "parche_relieve": 0.6,
+  "pared_color": 4.8,
+  "isla_min": 15.0,
+  "unir_mm": 5.0,
+  "cono": 50.0,
+  "cono_zapa": 60.0,
+  "unir_zapa": 20.0,
+  "lado_min": 4.0,
+  "puente_alto": 0.8,
+  "puente_ancho": 2.5
+ },
+ "clases_superficie": {
+  "ignorado_mm2": {
+   "blanco": 1780.1,
+   "piel": 3.0,
+   "azul": 5798.1,
+   "amarillo": 0.0,
+   "negro": 621.3
+  }
+ },
+ "desarme": [
+  {
+   "pieza": "suela_izquierda",
+   "sale_hacia": "-Z",
+   "eje": [
+    2,
+    -1
+   ],
+   "voxeles_a_pieza": 0,
+   "voxeles_a_otras": 0,
+   "superficie_recoloreada_mm2": 16.5,
+   "trabados_finales": 0
+  },
+  {
+   "pieza": "suela_derecha",
+   "sale_hacia": "-Z",
+   "eje": [
+    2,
+    -1
+   ],
+   "voxeles_a_pieza": 0,
+   "voxeles_a_otras": 0,
+   "superficie_recoloreada_mm2": 15.8,
+   "trabados_finales": 0
+  },
+  {
+   "pieza": "mano_izquierda",
+   "sale_hacia": "-Y",
+   "eje": [
+    1,
+    -1
+   ],
+   "voxeles_a_pieza": 2660,
+   "voxeles_a_otras": 34094,
+   "superficie_recoloreada_mm2": 61.0,
+   "trabados_finales": 0
+  },
+  {
+   "pieza": "pelo",
+   "sale_hacia": "+Z",
+   "eje": [
+    2,
+    1
+   ],
+   "voxeles_a_pieza": 29559,
+   "voxeles_a_otras": 15712,
+   "superficie_recoloreada_mm2": 41.5,
+   "trabados_finales": 0
+  },
+  {
+   "pieza": "cara",
+   "sale_hacia": "+Z",
+   "eje": [
+    2,
+    1
+   ],
+   "voxeles_a_pieza": 55,
+   "voxeles_a_otras": 21,
+   "superficie_recoloreada_mm2": 3.2,
+   "trabados_finales": 0
+  },
+  {
+   "pieza": "mano_derecha",
+   "sale_hacia": "-Y",
+   "eje": [
+    1,
+    -1
+   ],
+   "voxeles_a_pieza": 4411,
+   "voxeles_a_otras": 56816,
+   "superficie_recoloreada_mm2": 89.8,
+   "trabados_finales": 0
+  }
+ ],
+ "incrustaciones": {
+  "descartadas_mm2": {
+   "mismo color que la pieza debajo": 0.0,
+   "islas < 15 mm2 (ruido)": 109.3,
+   "zapatilla: otras caras del detalle (quedan azul)": 1461.3,
+   "restos < 3 mm2": 22.8,
+   "menor lado < 4 mm": 26.2
+  },
+  "piezas_engrosadas": 29,
+  "puentes_ocultos": 32,
+  "area_tapada_mm2": 2117.7
+ },
+ "escudo": {
+  "eje": [
+   0.469,
+   -0.877,
+   0.101
+  ],
+  "ancho_mm": 27.9,
+  "alto_mm": 25.1,
+  "espesor_base_mm": 2.5,
+  "relieve_mm": 0.6,
+  "sobresale_max_mm": 1.5,
+  "embutido_max_mm": 1.25,
+  "cambio_color_altura_mm": 2.5
+ },
+ "pernos": [
+  {
+   "de": "cuerpo",
+   "a": "suela_izquierda",
+   "diametro": 3.5,
+   "punto": [
+    -26.2,
+    -2.4,
+    15.0
+   ],
+   "direccion": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "suela_izquierda",
+   "diametro": 3.5,
+   "punto": [
+    -40.2,
+    -30.9,
+    10.0
+   ],
+   "direccion": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "suela_derecha",
+   "diametro": 3.5,
+   "punto": [
+    30.8,
+    0.1,
+    15.0
+   ],
+   "direccion": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "suela_derecha",
+   "diametro": 3.5,
+   "punto": [
+    46.8,
+    -30.4,
+    10.0
+   ],
+   "direccion": [
+    0,
+    0,
+    -1
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "mano_izquierda",
+   "diametro": 3.5,
+   "punto": [
+    -36.2,
+    -9.6,
+    67.3
+   ],
+   "direccion": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "mano_izquierda",
+   "diametro": 3.5,
+   "punto": [
+    -44.7,
+    -11.6,
+    67.8
+   ],
+   "direccion": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "pelo",
+   "diametro": 3.5,
+   "punto": [
+    -29.2,
+    37.1,
+    130.5
+   ],
+   "direccion": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "pelo",
+   "diametro": 3.5,
+   "punto": [
+    34.8,
+    37.1,
+    129.5
+   ],
+   "direccion": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "de": "cara",
+   "a": "pelo",
+   "diametro": 3.5,
+   "punto": [
+    9.3,
+    -47.9,
+    198.0
+   ],
+   "direccion": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "de": "cara",
+   "a": "pelo",
+   "diametro": 3.5,
+   "punto": [
+    44.3,
+    -25.9,
+    198.0
+   ],
+   "direccion": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "cara",
+   "diametro": 3.5,
+   "punto": [
+    37.8,
+    -29.4,
+    131.0
+   ],
+   "direccion": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "cara",
+   "diametro": 3.5,
+   "punto": [
+    -21.2,
+    -36.9,
+    128.5
+   ],
+   "direccion": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "mano_derecha",
+   "diametro": 3.5,
+   "punto": [
+    42.3,
+    -7.1,
+    68.8
+   ],
+   "direccion": [
+    0,
+    -1,
+    0
+   ]
+  },
+  {
+   "de": "cuerpo",
+   "a": "mano_derecha",
+   "diametro": 3.5,
+   "punto": [
+    51.8,
+    -11.6,
+    67.8
+   ],
+   "direccion": [
+    0,
+    -1,
+    0
+   ]
+  }
+ ],
+ "validacion": {
+  "piezas_no_estancas": [],
+  "interferencias": [
+   [
+    "cuerpo",
+    "amarillo_torso_der_01",
+    0.144
+   ],
+   [
+    "cara",
+    "negro_cabeza_frente_01",
+    0.277
+   ]
+  ],
+  "juego_min_mm": {
+   "minimo": 0.0,
+   "entre": [
+    "amarillo_pierna_espalda_01",
+    "amarillo_pierna_der_01"
+   ],
+   "pares_en_contacto_cercano": 62,
+   "percentil_5": 0.0
+  },
+  "astillas_estructurales_mm3": {
+   "cuerpo": 1.44,
+   "cara": 0.18,
+   "mano_izquierda": 0.16,
+   "mano_derecha": 0.17
+  },
+  "voxeles_finos_residuales": {
+   "cuerpo": 288,
+   "cara": 560,
+   "pelo": 547
+  },
+  "volumen_figura_cm3": 1316.0,
+  "volumen_piezas_cm3": 1306.2,
+  "material_fuera_de_la_figura_cm3": 0.48,
+  "huecos_de_juego_cm3": 10.27
+ },
+ "placas": [
+  [
+   "azul 1",
+   1
+  ],
+  [
+   "negro 1",
+   5
+  ],
+  [
+   "piel 1",
+   3
+  ],
+  [
+   "amarillo 1",
+   21
+  ],
+  [
+   "blanco 1",
+   4
+  ],
+  [
+   "escudo (azul + cambio a amarillo)",
+   1
+  ]
+ ],
+ "piezas": [
+  {
+   "nombre": "cuerpo",
+   "tipo": "estructural",
+   "color": 3,
+   "salida": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "explota": 0,
+   "num": 1,
+   "estanca": true,
+   "volumen_cm3": 605.31,
+   "orientacion": "+X",
+   "voladizo_mm2": 12016.3,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    101.8,
+    132.8,
+    139.7
+   ],
+   "entra_en_cama": true,
+   "placa": "azul 1"
+  },
+  {
+   "nombre": "mano_derecha",
+   "tipo": "estructural",
+   "color": 2,
+   "salida": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "explota": 45,
+   "num": 2,
+   "estanca": true,
+   "volumen_cm3": 5.39,
+   "orientacion": "-Z",
+   "voladizo_mm2": 209.7,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    27.6,
+    20.1,
+    31.9
+   ],
+   "entra_en_cama": true,
+   "placa": "piel 1"
+  },
+  {
+   "nombre": "cara",
+   "tipo": "estructural",
+   "color": 2,
+   "salida": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "explota": 70,
+   "num": 3,
+   "estanca": true,
+   "volumen_cm3": 100.88,
+   "orientacion": "-Z",
+   "voladizo_mm2": 1710.1,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    81.8,
+    122.8,
+    98.2
+   ],
+   "entra_en_cama": true,
+   "placa": "piel 1"
+  },
+  {
+   "nombre": "pelo",
+   "tipo": "estructural",
+   "color": 5,
+   "salida": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "explota": 140,
+   "num": 4,
+   "estanca": true,
+   "volumen_cm3": 531.79,
+   "orientacion": "+Z",
+   "voladizo_mm2": 6565.6,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    126.2,
+    222.9,
+    130.9
+   ],
+   "entra_en_cama": true,
+   "placa": "negro 1"
+  },
+  {
+   "nombre": "mano_izquierda",
+   "tipo": "estructural",
+   "color": 2,
+   "salida": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "explota": 45,
+   "num": 5,
+   "estanca": true,
+   "volumen_cm3": 4.77,
+   "orientacion": "-Z",
+   "voladizo_mm2": 173.8,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    24.8,
+    19.0,
+    25.8
+   ],
+   "entra_en_cama": true,
+   "placa": "piel 1"
+  },
+  {
+   "nombre": "suela_derecha",
+   "tipo": "estructural",
+   "color": 4,
+   "salida": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "explota": 45,
+   "num": 6,
+   "estanca": true,
+   "volumen_cm3": 18.71,
+   "orientacion": "+Y",
+   "voladizo_mm2": 216.7,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    51.8,
+    14.9,
+    65.7
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "suela_izquierda",
+   "tipo": "estructural",
+   "color": 4,
+   "salida": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "explota": 45,
+   "num": 7,
+   "estanca": true,
+   "volumen_cm3": 18.7,
+   "orientacion": "+Y",
+   "voladizo_mm2": 174.4,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    52.2,
+    14.8,
+    65.5
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "escudo_parche",
+   "tipo": "parche",
+   "color": 3,
+   "salida": [
+    0.4692867967410148,
+    -0.8772077758492133,
+    0.1013726807095183
+   ],
+   "explota": 35,
+   "num": 8,
+   "estanca": true,
+   "volumen_cm3": 1.39,
+   "orientacion": "base apoyada (relieve arriba)",
+   "voladizo_mm2": 0.0,
+   "soportes": "no",
+   "medidas_mm": [
+    27.9,
+    25.1,
+    3.1
+   ],
+   "entra_en_cama": true,
+   "placa": "escudo (azul + cambio a amarillo)"
+  },
+  {
+   "nombre": "amarillo_torso_frente_01",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    -0.26599545892268595,
+    -0.9639664833693511,
+    -0.0038774699272133596
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 5,
+   "huella_mm": [
+    114.5,
+    90.9
+   ],
+   "num": 9,
+   "estanca": true,
+   "volumen_cm3": 3.55,
+   "orientacion": "-X",
+   "voladizo_mm2": 596.7,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    38.6,
+    85.7,
+    87.3
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_frente_02",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.7419163177160584,
+    -0.6544386401505147,
+    0.14584321645037193
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 3,
+   "huella_mm": [
+    92.7,
+    84.4
+   ],
+   "num": 10,
+   "estanca": true,
+   "volumen_cm3": 1.64,
+   "orientacion": "+Z",
+   "voladizo_mm2": 162.3,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    31.5,
+    86.3,
+    74.7
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_frente_03",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.26695897440172733,
+    -0.3874992735277253,
+    -0.8823702278532878
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 9,
+   "huella_mm": [
+    110.5,
+    108.3
+   ],
+   "num": 11,
+   "estanca": true,
+   "volumen_cm3": 1.37,
+   "orientacion": "+Z",
+   "voladizo_mm2": 319.9,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    53.9,
+    69.2,
+    69.8
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_izq_01",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    -0.9783924164099903,
+    0.031242344758930184,
+    -0.20438247333219234
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 3,
+   "huella_mm": [
+    83.0,
+    83.0
+   ],
+   "num": 12,
+   "estanca": true,
+   "volumen_cm3": 1.46,
+   "orientacion": "-Y",
+   "voladizo_mm2": 161.4,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    66.4,
+    39.7,
+    67.9
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_pierna_espalda_01",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    -0.05185222778374704,
+    0.9939247865654323,
+    -0.09708174454923166
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 5,
+   "huella_mm": [
+    119.9,
+    27.8
+   ],
+   "num": 13,
+   "estanca": true,
+   "volumen_cm3": 1.56,
+   "orientacion": "-X",
+   "voladizo_mm2": 87.2,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    40.9,
+    16.2,
+    95.0
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_espalda_01",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    -0.027351944643512812,
+    0.9837935723908572,
+    0.17720631491753774
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    64.4,
+    12.4
+   ],
+   "num": 14,
+   "estanca": true,
+   "volumen_cm3": 1.01,
+   "orientacion": "-X",
+   "voladizo_mm2": 120.5,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    10.0,
+    12.2,
+    64.5
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_pierna_der_01",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.7424459161893866,
+    0.5304209425964913,
+    0.4091792824530001
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 2,
+   "huella_mm": [
+    95.3,
+    46.8
+   ],
+   "num": 15,
+   "estanca": true,
+   "volumen_cm3": 0.9,
+   "orientacion": "+Z",
+   "voladizo_mm2": 224.2,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    71.4,
+    80.6,
+    15.6
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_izq_02",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    -0.9668597198308128,
+    0.214552157849197,
+    0.13838227390433938
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    31.0,
+    28.0
+   ],
+   "num": 16,
+   "estanca": true,
+   "volumen_cm3": 0.59,
+   "orientacion": "+Z",
+   "voladizo_mm2": 45.7,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    25.0,
+    10.6,
+    27.7
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_espalda_02",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    -0.1525599877240336,
+    0.977216749933157,
+    -0.14755634108949892
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    22.6,
+    33.3
+   ],
+   "num": 17,
+   "estanca": true,
+   "volumen_cm3": 0.81,
+   "orientacion": "+Z",
+   "voladizo_mm2": 105.7,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    16.7,
+    24.2,
+    33.3
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "negro_cabeza_frente_01",
+   "tipo": "incrustacion",
+   "color": 5,
+   "salida": [
+    -0.44028620763064197,
+    -0.8978389749070811,
+    -0.005764590881330507
+   ],
+   "explota": 22,
+   "anfitrion": "cara",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    39.3,
+    29.2
+   ],
+   "num": 18,
+   "estanca": true,
+   "volumen_cm3": 0.51,
+   "orientacion": "-X",
+   "voladizo_mm2": 111.9,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    22.5,
+    29.2,
+    37.5
+   ],
+   "entra_en_cama": true,
+   "placa": "negro 1"
+  },
+  {
+   "nombre": "amarillo_torso_der_01",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.9656021017273377,
+    0.1973194792732203,
+    0.16934463156266116
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    30.4,
+    23.4
+   ],
+   "num": 19,
+   "estanca": true,
+   "volumen_cm3": 0.41,
+   "orientacion": "-Z",
+   "voladizo_mm2": 88.1,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    31.6,
+    18.9,
+    25.2
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "negro_cabeza_frente_02",
+   "tipo": "incrustacion",
+   "color": 5,
+   "salida": [
+    0.4305781813929302,
+    -0.9025529649743416,
+    0.0007583695550694042
+   ],
+   "explota": 22,
+   "anfitrion": "cara",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    38.3,
+    27.6
+   ],
+   "num": 20,
+   "estanca": true,
+   "volumen_cm3": 0.54,
+   "orientacion": "+X",
+   "voladizo_mm2": 56.4,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    19.4,
+    26.7,
+    35.4
+   ],
+   "entra_en_cama": true,
+   "placa": "negro 1"
+  },
+  {
+   "nombre": "blanco_cabeza_frente_01",
+   "tipo": "incrustacion",
+   "color": 1,
+   "salida": [
+    -0.4349073982174751,
+    -0.8999071450830608,
+    -0.031979449716365814
+   ],
+   "explota": 22,
+   "anfitrion": "cara",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    26.7,
+    20.6
+   ],
+   "num": 21,
+   "estanca": true,
+   "volumen_cm3": 0.64,
+   "orientacion": "-X",
+   "voladizo_mm2": 86.0,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    16.9,
+    20.8,
+    26.6
+   ],
+   "entra_en_cama": true,
+   "placa": "blanco 1"
+  },
+  {
+   "nombre": "blanco_cabeza_frente_02",
+   "tipo": "incrustacion",
+   "color": 1,
+   "salida": [
+    0.4349124123666583,
+    -0.8997955099798131,
+    -0.034917528400245736
+   ],
+   "explota": 22,
+   "anfitrion": "cara",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    26.4,
+    20.6
+   ],
+   "num": 22,
+   "estanca": true,
+   "volumen_cm3": 0.62,
+   "orientacion": "+X",
+   "voladizo_mm2": 79.7,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    17.0,
+    20.8,
+    26.4
+   ],
+   "entra_en_cama": true,
+   "placa": "blanco 1"
+  },
+  {
+   "nombre": "amarillo_torso_espalda_03",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.07239086224260242,
+    0.9902607357826856,
+    -0.1189253473020232
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    17.3,
+    32.9
+   ],
+   "num": 23,
+   "estanca": true,
+   "volumen_cm3": 0.55,
+   "orientacion": "+Z",
+   "voladizo_mm2": 67.9,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    15.2,
+    18.1,
+    32.7
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_zapatilla_izq_01",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.5098811763984603,
+    0.4101767279225893,
+    -0.7561588707574888
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    35.6,
+    20.0
+   ],
+   "num": 24,
+   "estanca": true,
+   "volumen_cm3": 0.42,
+   "orientacion": "+X",
+   "voladizo_mm2": 80.5,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    33.2,
+    12.2,
+    32.9
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_izq_03",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    -0.5583796075286638,
+    -0.7906175564351243,
+    0.25126896615517086
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 2,
+   "huella_mm": [
+    20.3,
+    15.9
+   ],
+   "num": 25,
+   "estanca": true,
+   "volumen_cm3": 0.4,
+   "orientacion": "-Z",
+   "voladizo_mm2": 45.3,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    17.7,
+    19.0,
+    16.5
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_der_02",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.5907445866587703,
+    -0.787714812918539,
+    0.1747175058260333
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    20.1,
+    16.2
+   ],
+   "num": 26,
+   "estanca": true,
+   "volumen_cm3": 0.37,
+   "orientacion": "-Z",
+   "voladizo_mm2": 41.6,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    17.9,
+    18.7,
+    16.6
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_der_03",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    -0.10003072059442666,
+    0.9878409516278737,
+    -0.11901306325062236
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 4,
+   "huella_mm": [
+    19.7,
+    21.4
+   ],
+   "num": 27,
+   "estanca": true,
+   "volumen_cm3": 0.38,
+   "orientacion": "-Z",
+   "voladizo_mm2": 47.6,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    11.9,
+    20.4,
+    22.0
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_torso_izq_04",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.001812370389779492,
+    0.9867915180282171,
+    -0.1619852316142968
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 3,
+   "huella_mm": [
+    18.4,
+    21.7
+   ],
+   "num": 28,
+   "estanca": true,
+   "volumen_cm3": 0.34,
+   "orientacion": "+Z",
+   "voladizo_mm2": 52.9,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    12.3,
+    17.0,
+    21.0
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "amarillo_pierna_der_02",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    -0.2326792916838703,
+    0.34231169173211495,
+    -0.9103203023798766
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    17.0,
+    34.7
+   ],
+   "num": 29,
+   "estanca": true,
+   "volumen_cm3": 0.31,
+   "orientacion": "+X",
+   "voladizo_mm2": 40.4,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    17.1,
+    8.1,
+    36.2
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "blanco_zapatilla_der_01",
+   "tipo": "incrustacion",
+   "color": 1,
+   "salida": [
+    0.14391137375090335,
+    -0.30393678807693836,
+    0.9417600253560363
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 3,
+   "huella_mm": [
+    17.3,
+    32.6
+   ],
+   "num": 30,
+   "estanca": true,
+   "volumen_cm3": 0.32,
+   "orientacion": "+Y",
+   "voladizo_mm2": 99.8,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    31.3,
+    23.5,
+    20.2
+   ],
+   "entra_en_cama": true,
+   "placa": "blanco 1"
+  },
+  {
+   "nombre": "blanco_zapatilla_izq_01",
+   "tipo": "incrustacion",
+   "color": 1,
+   "salida": [
+    -0.02708029060375143,
+    -0.31985467627795655,
+    0.947079534106793
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 2,
+   "huella_mm": [
+    15.8,
+    31.2
+   ],
+   "num": 31,
+   "estanca": true,
+   "volumen_cm3": 0.22,
+   "orientacion": "+X",
+   "voladizo_mm2": 60.1,
+   "soportes": "si (arbol)",
+   "medidas_mm": [
+    20.8,
+    20.8,
+    30.6
+   ],
+   "entra_en_cama": true,
+   "placa": "blanco 1"
+  },
+  {
+   "nombre": "amarillo_torso_espalda_04",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.002785262479009395,
+    0.47425415298621926,
+    -0.8803835758851064
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 2,
+   "huella_mm": [
+    41.1,
+    4.8
+   ],
+   "num": 32,
+   "estanca": true,
+   "volumen_cm3": 0.16,
+   "orientacion": "+X",
+   "voladizo_mm2": 17.4,
+   "soportes": "minimos (arbol, solo en voladizos)",
+   "medidas_mm": [
+    5.8,
+    7.7,
+    41.1
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "negro_cabeza_frente_03",
+   "tipo": "incrustacion",
+   "color": 5,
+   "salida": [
+    -0.118451704738139,
+    -0.21996780409018443,
+    -0.9682888818985639
+   ],
+   "explota": 22,
+   "anfitrion": "cara",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    13.3,
+    23.3
+   ],
+   "num": 33,
+   "estanca": true,
+   "volumen_cm3": 0.11,
+   "orientacion": "+X",
+   "voladizo_mm2": 9.7,
+   "soportes": "no",
+   "medidas_mm": [
+    14.9,
+    9.6,
+    22.7
+   ],
+   "entra_en_cama": true,
+   "placa": "negro 1"
+  },
+  {
+   "nombre": "amarillo_torso_frente_04",
+   "tipo": "incrustacion",
+   "color": 4,
+   "salida": [
+    0.8960209579052576,
+    0.26860395671448384,
+    0.35355106764351374
+   ],
+   "explota": 22,
+   "anfitrion": "cuerpo",
+   "ensanchada": true,
+   "partes_unidas": 2,
+   "huella_mm": [
+    7.2,
+    25.2
+   ],
+   "num": 34,
+   "estanca": true,
+   "volumen_cm3": 0.0,
+   "orientacion": "cara vista abajo",
+   "voladizo_mm2": 0.0,
+   "soportes": "no",
+   "medidas_mm": [
+    1.8,
+    2.9,
+    12.0
+   ],
+   "entra_en_cama": true,
+   "placa": "amarillo 1"
+  },
+  {
+   "nombre": "negro_cabeza_frente_04",
+   "tipo": "incrustacion",
+   "color": 5,
+   "salida": [
+    0.17869852216075313,
+    -0.10977933111030337,
+    -0.9777603676967773
+   ],
+   "explota": 22,
+   "anfitrion": "cara",
+   "ensanchada": true,
+   "partes_unidas": 1,
+   "huella_mm": [
+    12.6,
+    17.0
+   ],
+   "num": 35,
+   "estanca": true,
+   "volumen_cm3": 0.07,
+   "orientacion": "-X",
+   "voladizo_mm2": 13.4,
+   "soportes": "no",
+   "medidas_mm": [
+    13.1,
+    7.0,
+    16.8
+   ],
+   "entra_en_cama": true,
+   "placa": "negro 1"
+  }
+ ]
+}

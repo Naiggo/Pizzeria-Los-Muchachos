@@ -5,12 +5,17 @@
 # Escala: --alto-max MM (fija el alto e infla el cuerpo si falta pared) | --escala S | --proporcion uniforme
 #         --solo-calculo (solo informa escala y medidas)
 # Una pieza por color (sin cambios de filamento):
-#   scripts/regenerar.sh --alto-max 245 --por-color -o choppera_goku_boca_por_color.3mf
-#   opciones: --pared-color(4) --voxel(0.5) --suavizado(0.8) --inlay-prof(2) --juego(0.12 por lado)
+#   scripts/regenerar.sh --alto-max 245 --por-color --suavizado 1.0 -o choppera_goku_boca_por_color.3mf
+#   (unos 13 min con 4 nucleos; para iterar, PC_STAGE=etapa.pkl guarda la etapa estructural y
+#    PC_RESUME=etapa.pkl la retoma: unos 7 min)
+#   opciones: --pared-color(4.8) --voxel(0.5) --suavizado(0.8) --inlay-prof(2) --juego(0.12 por lado)
 #             --ancho-min(2) --area-min(3) --perno-d(3.5) --perno-holgura(0.2) --perno-largo(4)
-#             --parche-prof(2.5) --parche-relieve(0.6)
+#             --parche-prof(2.5) --parche-relieve(0.6) --isla-min(15 mm2) --unir-mm(5) --cono(50)
+#             --unir-zapa(20) --cono-zapa(60) --lado-min(4) --puente-alto(0.8) --puente-ancho(2.5)
 #   sale: el 3MF de proyecto (placas por color), una carpeta con un 3MF por pieza, reporte.json y armado.pkl;
 #   renders: python3 -I scripts/render_color.py choppera_goku_boca_por_color/armado.pkl renders/por_color
+#   guia:    python3 -I scripts/guia_color.py choppera_goku_boca_por_color/reporte.json GUIA_ARMADO.md \
+#              choppera_goku_boca_por_color.3mf choppera_goku_boca_por_color renders/por_color
 #   --caras N  simplifica la malla a ~N caras antes de armar (default 300000; 0 = malla densa)
 # Requisitos extra: pip install scikit-image pymeshlab (pymeshlab necesita libopengl0)
 # Requisitos: pip install trimesh manifold3d shapely scipy pillow rtree numpy

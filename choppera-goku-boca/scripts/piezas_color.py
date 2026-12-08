@@ -717,18 +717,27 @@ def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
     cr = build_crest(S, SC, Smf, I, lo, h, A)
     inl.sort(key=lambda d_: -d_['area'])
     # cortes entre incrustaciones vecinas: la que va despues se lleva su rebaje de la anterior
-    for jx in range(len(inl)):
-        bj = inl[jx]['rebaje'].bounding_box()
-        for ix in range(jx):
-            bi = inl[ix]['mf'].bounding_box()
-            if all(bi[k] <= bj[k + 3] and bj[k] <= bi[k + 3] for k in range(3)):
-                inl[ix]['mf'] = inl[ix]['mf'] - inl[jx]['rebaje']
+    bR = [np.array(d_['rebaje'].bounding_box()) for d_ in inl]; ncut = 0
+    for ix in range(len(inl)):
+        bi = np.array(inl[ix]['mf'].bounding_box())
+        later = [jx for jx in range(ix + 1, len(inl)) if np.all(bi[:3] <= bR[jx][3:]) and np.all(bR[jx][:3] <= bi[3:])]
+        later = [jx for jx in later if (inl[ix]['mf'] ^ inl[jx]['rebaje']).volume() > 1e-3]
+        if later:
+            inl[ix]['mf'] = inl[ix]['mf'] - M.Manifold.batch_boolean([inl[jx]['rebaje'] for jx in later], M.OpType.Add); ncut += len(later)
+    log('cortes entre incrustaciones vecinas: %d' % ncut)
+    bp = np.array(cr['pocket'].bounding_box())
     for d_ in inl:
-        d_['mf'] = keep_big(d_['mf'] - cr['pocket']) if d_['mf'].volume() > 0 else None
+        b_ = np.array(d_['mf'].bounding_box())
+        if np.all(b_[:3] <= bp[3:]) and np.all(bp[:3] <= b_[3:]):
+            d_['mf'] = keep_big(d_['mf'] - cr['pocket'])
     inl = [d_ for d_ in inl if d_['mf'] is not None and d_['mf'].volume() > 1.0]
-    cut = M.Manifold.batch_boolean([d_['rebaje'] for d_ in inl] + [cr['pocket']], M.OpType.Add)
     for k in list(SM):
-        SM[k] = keep_big(SM[k] - cut)
+        bk = np.array(SM[k].bounding_box())
+        rs = [d_['rebaje'] for d_ in inl if np.all(np.array(d_['rebaje'].bounding_box())[:3] <= bk[3:]) and np.all(bk[:3] <= np.array(d_['rebaje'].bounding_box())[3:])]
+        if np.all(bp[:3] <= bk[3:]) and np.all(bk[:3] <= bp[3:]): rs.append(cr['pocket'])
+        if rs:
+            SM[k] = keep_big(SM[k] - M.Manifold.batch_boolean(rs, M.OpType.Add))
+        log('  rebajes en %s: %d' % (ST_NAME[k], len(rs)))
     log('rebajes aplicados a las piezas estructurales')
     # ---- lista de piezas en orden de armado
     order_st = [CUERPO] + [[k for k, v in ST_NAME.items() if v == st_['pieza']][0] for st_ in steps[::-1]]
@@ -769,7 +778,7 @@ def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
             if piezas[i]['tipo'] != 'estructural' or piezas[j]['tipo'] != 'estructural' or True:
                 g = piezas[i]['mf'].min_gap(piezas[j]['mf'], 0.6)
                 if g < 0.6: gaps.append((g, piezas[i]['nombre'], piezas[j]['nombre']))
-    gaps.sort()
+    log('interferencias y juego revisados'); gaps.sort()
     val['juego_min_mm'] = dict(minimo=round(gaps[0][0], 3) if gaps else None, entre=gaps[0][1:] if gaps else None,
                                pares_en_contacto_cercano=len(gaps),
                                percentil_5=round(float(np.percentile([g[0] for g in gaps], 5)), 3) if gaps else None)

@@ -11,13 +11,14 @@
 #             --parche-prof(2.5) --parche-relieve(0.6)
 #   sale: el 3MF de proyecto (placas por color), una carpeta con un 3MF por pieza, reporte.json y armado.pkl;
 #   renders: python3 -I scripts/render_color.py choppera_goku_boca_por_color/armado.pkl renders/por_color
-# Requisitos extra: pip install scikit-image
+#   --caras N  simplifica la malla a ~N caras antes de armar (default 300000; 0 = malla densa)
+# Requisitos extra: pip install scikit-image pymeshlab (pymeshlab necesita libopengl0)
 # Requisitos: pip install trimesh manifold3d shapely scipy pillow rtree numpy
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"
 SRC="$ROOT/20261207_204632_choppera-goku-boca_dd6b"
-OUT="$ROOT/choppera_goku_boca_vaso.3mf"; ARGS=()
-while [ $# -gt 0 ]; do case "$1" in -o) OUT="$2"; shift 2;; *) ARGS+=("$1"); shift;; esac; done
+OUT="$ROOT/choppera_goku_boca_vaso.3mf"; ARGS=(); CARAS=300000
+while [ $# -gt 0 ]; do case "$1" in -o) OUT="$2"; shift 2;; --caras) CARAS="$2"; shift 2;; *) ARGS+=("$1"); shift;; esac; done
 CACHE="${TMPDIR:-/tmp}/choppera_cache"; mkdir -p "$CACHE"
 if [ ! -f "$CACHE/mesh_final.pkl" ]; then
   rm -rf "$CACHE/meta" && mkdir -p "$CACHE/meta" && (cd "$CACHE/meta" && unzip -q -o "$SRC/multicolor/model.3mf")
@@ -26,5 +27,10 @@ if [ ! -f "$CACHE/mesh_final.pkl" ]; then
   python3 -I "$HERE/paint_final.py" "$CACHE/mesh.pkl" "$CACHE/facetex.pkl" "$HERE/crest.png" "$CACHE/mesh_final.pkl"
   rm -f "$CACHE/meta/3D/Objects/object_1.model"
 fi
-python3 -I "$HERE/build_choppera.py" "$CACHE/mesh_final.pkl" "$CACHE/meta" "$OUT" "${ARGS[@]}"
+MESH="$CACHE/mesh_final.pkl"
+if [ "$CARAS" != "0" ]; then   # malla simplificada (bordes de color intactos); --caras 0 usa la malla densa
+  [ -f "$CACHE/mesh_final_$CARAS.pkl" ] || python3 -I "$HERE/decimar.py" "$MESH" "$CACHE/mesh_final_$CARAS.pkl" "$CARAS"
+  MESH="$CACHE/mesh_final_$CARAS.pkl"
+fi
+python3 -I "$HERE/build_choppera.py" "$MESH" "$CACHE/meta" "$OUT" "${ARGS[@]}"
 rm -f "${OUT%.3mf}.pkl"

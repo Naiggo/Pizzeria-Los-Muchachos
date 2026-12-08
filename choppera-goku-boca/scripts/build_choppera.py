@@ -50,6 +50,8 @@ ap.add_argument('--area-min', type=float, default=3.0, help='por color: restos s
 ap.add_argument('--isla-min', type=float, default=15.0, help='por color: islas de color de menos area (mm2) no son pieza: toman el color de alrededor')
 ap.add_argument('--unir-mm', type=float, default=5.0, help='por color: fragmentos del mismo color a menos de esta distancia forman una sola pieza')
 ap.add_argument('--cono', type=float, default=50.0, help='por color: una incrustacion se parte solo si sus normales superan este angulo (grados) respecto de su eje')
+ap.add_argument('--cono-zapa', type=float, default=60.0, help='por color: cono (grados) para los detalles de zapatilla; de cada detalle queda solo la parte de una orientacion')
+ap.add_argument('--unir-zapa', type=float, default=20.0, help='por color: en las zapatillas, fragmentos del mismo color a menos de esto (mm) son una sola pieza')
 ap.add_argument('--lado-min', type=float, default=3.0, help='por color: incrustaciones con huella menor a esto (mm) se fusionan con la pieza de abajo')
 ap.add_argument('--puente-alto', type=float, default=0.8, help='por color: espesor del puente oculto que une letras/partes de una incrustacion (mm)')
 ap.add_argument('--puente-ancho', type=float, default=2.5, help='por color: ancho del puente oculto (mm)')

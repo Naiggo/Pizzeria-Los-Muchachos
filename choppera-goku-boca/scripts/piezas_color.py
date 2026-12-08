@@ -454,7 +454,7 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
         if len(pp): pairs.append(fc[pp])
         fz = fc[S['oc'][fc, 2] < ZAPA_Z]            # detalles de zapatilla (cordones, rayas): una pieza por zapatilla y lado
         if len(fz):
-            pp = cKDTree(C[fz]).query_pairs(2.5 * A.unir_mm, output_type='ndarray')
+            pp = cKDTree(C[fz]).query_pairs(A.unir_zapa, output_type='ndarray')
             if len(pp): pairs.append(fz[pp])
     pairs = np.concatenate(pairs)
     G = sparse.coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(nF, nF))
@@ -468,8 +468,12 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
     cosmax = np.cos(np.radians(A.cono))
     key = np.full(nF, -1, np.int64); nk = 0
     order = fi[np.argsort(grp[fi], kind='stable')]
+    zapa_g = set()
     for fk in np.split(order, np.nonzero(np.diff(grp[order]))[0] + 1):
         n_, w_ = N[fk], area[fk]
+        zg = (S['oc'][fk, 2] * w_).sum() / w_.sum() < ZAPA_Z
+        if zg: zapa_g.add(int(grp[fk[0]]))
+        cosmax = np.cos(np.radians(A.cono_zapa if zg else A.cono))
         axes = [(n_ * w_[:, None]).sum(0)]; axes[0] /= np.linalg.norm(axes[0]) + 1e-12
         for it in range(12):
             Ax = np.array(axes); asg = (n_ @ Ax.T).argmax(1)
@@ -505,6 +509,16 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
             best = min(others, key=lambda o: np.linalg.norm(C[key == o].mean(0) - cc) - 0.01 * ka[o])
             key[fk] = best; ka[best] += ka[k_]; ka[k_] = 0; moved_ += 1
         if not moved_: break
+    # zapatillas: un solo detalle por color y zapatilla (la parte mas grande, la que se ve de frente/costado);
+    # lo que queda en otras orientaciones toma el color de la zapatilla (azul) para no llenarla de piezas chicas
+    ka = np.bincount(key[key >= 0], weights=area[key >= 0], minlength=nk)
+    for g_ in zapa_g:
+        ks = np.unique(key[(grp == g_) & (key >= 0)])
+        if len(ks) < 2: continue
+        kb = ks[np.argmax(ka[ks])]
+        rm = (grp == g_) & (key >= 0) & (key != kb)
+        add0 = float(area[rm].sum()); dropped['zapatilla: otras caras del detalle (quedan azul)'] = dropped.get('zapatilla: otras caras del detalle (quedan azul)', 0) + add0
+        key[rm] = -1; inl[rm] = 0
     fi = np.nonzero(key >= 0)[0]; o_ = fi[np.argsort(key[fi], kind='stable')]
     patches = np.split(o_, np.nonzero(np.diff(key[o_]))[0] + 1)
     log('incrustaciones: %d grupos de color, %d piezas candidatas (partidas por orientacion)' % (len(np.unique(grp[grp >= 0])), len(patches)))
@@ -578,7 +592,9 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
         csp = cs.offset(j, M_JT())
         prp = prism(csp, u, w, a, emin - D - j - 1.0, e_hi + 2)
         Scp = Smf_l ^ prism(csp.offset(0.3, M_JT()), u, w, a, emin - 2.0, e_hi + 3 + D + j)
-        rec = prp - Scp.translate(tuple(-(D + j) * a))
+        # el rebaje queda dentro de la losa de cada columna (Hs): sin esto el prisma llegaba hasta lo mas hondo de toda
+        # la pieza y vaciaba el interior de la estructural en las columnas mas altas
+        rec = (prp ^ Hs) - Scp.translate(tuple(-(D + j) * a))
         # puentes ocultos entre partes separadas (letras): barras bajo la superficie, de D a D+Bt de profundidad
         lb2, n2 = ndimage.label(keep, np.ones((3, 3)))
         bars = None
@@ -822,14 +838,17 @@ def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
         if np.all(b_[:3] <= bp[3:]) and np.all(bp[:3] <= b_[3:]):
             d_['mf'] = keep_big(d_['mf'] - cr['pocket'])
     inl = [d_ for d_ in inl if d_['mf'] is not None and d_['mf'].volume() > 1.0]
-    for k in list(SM):
-        bk = np.array(SM[k].bounding_box())
-        rs = [d_['rebaje'] for d_ in inl if np.all(np.array(d_['rebaje'].bounding_box())[:3] <= bk[3:]) and np.all(bk[:3] <= np.array(d_['rebaje'].bounding_box())[3:])]
-        if np.all(bp[:3] <= bk[3:]) and np.all(bk[:3] <= bp[3:]): rs.append(cr['pocket'])
-        if rs:
-            SM[k] = keep_big(SM[k] - M.Manifold.batch_boolean(rs, M.OpType.Add))
-        log('  rebajes en %s: %d' % (ST_NAME[k], len(rs)))
-    log('rebajes aplicados a las piezas estructurales')
+    # todos los rebajes se tallan una sola vez en el solido exacto; despues cada estructural (malla suavizada,
+    # sin caras coincidentes) se interseca con ese solido tallado: mucho mas rapido que restar rebaje por pieza
+    U = M.Manifold.batch_boolean([d_['rebaje'] for d_ in inl] + [cr['pocket']], M.OpType.Add)
+    Smf_r = Smf - U
+    log('rebajes tallados en el solido (%d)' % (len(inl) + 1))
+    SM, lost = struct_meshes(L, I, lo, h, Smf_r, A)
+    for pn in pins:
+        pin, hole = pin_solids(pn, A)
+        SM[pn["de"]] = SM[pn["de"]] + (pin - U)
+        SM[pn['a']] = SM[pn['a']] - hole
+    log('astillas descartadas (mm3)', lost)
     # solapes chicos entre estructurales (uniones triples del suavizado): la que se arma despues cede
     order0 = [CUERPO] + [[k for k, v in ST_NAME.items() if v == st_['pieza']][0] for st_ in steps[::-1]]
     for ik, k in enumerate(order0):
@@ -921,7 +940,7 @@ def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
             next(q for q in piezas if q['nombre'] == nm_)['placa'] = pnm
     write_bambu(A.out, plates, A, cambios)
     log('escrito', A.out, 'con', len(plates), 'placas')
-    rep = dict(escala=[S['sxy'], S['sz']], parametros={k_: getattr(A, k_) for k_ in ('voxel', 'suavizado', 'inlay_prof', 'juego', 'ancho_min', 'area_min', 'perno_d', 'perno_holgura', 'perno_largo', 'parche_prof', 'parche_relieve', 'pared_color', 'isla_min', 'unir_mm', 'cono', 'lado_min', 'puente_alto', 'puente_ancho')},
+    rep = dict(escala=[S['sxy'], S['sz']], parametros={k_: getattr(A, k_) for k_ in ('voxel', 'suavizado', 'inlay_prof', 'juego', 'ancho_min', 'area_min', 'perno_d', 'perno_holgura', 'perno_largo', 'parche_prof', 'parche_relieve', 'pared_color', 'isla_min', 'unir_mm', 'cono', 'cono_zapa', 'unir_zapa', 'lado_min', 'puente_alto', 'puente_ancho')},
                clases_superficie=info, desarme=steps, incrustaciones=inl_info, escudo=cr['info'],
                pernos=[dict(de=ST_NAME[pn['de']], a=ST_NAME[pn['a']], diametro=pn['diam'], punto=[round(float(x), 1) for x in pn['p']], direccion=[int(x) for x in pn['d']]) for pn in pins],
                validacion=val, placas=[(pnm, len(its)) for pnm, its in plates],
@@ -946,7 +965,7 @@ def core(S, A):
     if RES and os.path.exists(RES):
         d = pickle.load(open(RES, 'rb'))
         lo, n, h, I, L, steps, pins, thin, lost = (d.get(k, {}) for k in ('lo', 'n', 'h', 'I', 'L', 'steps', 'pins', 'thin', 'lost'))
-        SM = {k: M.Manifold(M.Mesh(vert_properties=np.asarray(v_, np.float32), tri_verts=np.asarray(f_, np.uint32))) for k, (v_, f_) in d['SM'].items()}
+        SM = None
         log('estructurales retomados de', RES)
     else:
         h = A.voxel
@@ -1008,14 +1027,9 @@ def core(S, A):
                 pins += ss
                 log('pernos %s -> %s (%d voxeles de apoyo): %s' % (ST_NAME[R], ST_NAME[P], cont,
                     [('%.1f' % x['diam'], tuple(np.round(x['p'], 1)), round(x['edt'], 1)) for x in ss] or 'sin lugar'))
-        SM, lost = struct_meshes(L, I, lo, h, Smf, A)
-        for pn in pins:
-            pin, hole = pin_solids(pn, A)
-            SM[pn["de"]] = SM[pn["de"]] + pin
-            SM[pn['a']] = SM[pn['a']] - hole
-        log('astillas descartadas (mm3)', lost)
+        SM = None; lost = {}
         if os.environ.get('PC_STAGE'):
-            pickle.dump(dict(SC={k: v for k, v in SC.items() if k not in ('tm', 'comps')}, info=info, lo=lo, n=n, h=h, I=I, L=L, steps=steps, pins=pins, thin=thin, lost=lost, SM={k: (np.asarray(m.to_mesh().vert_properties), np.asarray(m.to_mesh().tri_verts)) for k, m in SM.items()}),
+            pickle.dump(dict(SC={k: v for k, v in SC.items() if k not in ('tm', 'comps')}, info=info, lo=lo, n=n, h=h, I=I, L=L, steps=steps, pins=pins, thin=thin, lost=lost, SM={}),
                         open(os.environ['PC_STAGE'], 'wb'), protocol=4)
 
     finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost)
@@ -1025,6 +1039,7 @@ if __name__ == '__main__':
     import argparse
     S, a = pickle.load(open(sys.argv[1], 'rb'))
     A = argparse.Namespace(**a)
+    for k_, v_ in dict(cono_zapa=60.0, unir_zapa=20.0).items(): A.__dict__.setdefault(k_, v_)
     for kv in sys.argv[2:]:
         k, val = kv.split('='); setattr(A, k, type(getattr(A, k))(val) if getattr(A, k) is not None else val)
     core(S, A)

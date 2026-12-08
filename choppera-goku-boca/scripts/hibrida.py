@@ -1,4 +1,4 @@
-"""Version hibrida: las piezas estructurales de la version por color (sin rebajes ni incrustaciones),
+"""Version hibrida: las piezas estructurales (exterior = superficie lisa original; el cortador de voxeles solo define juntas) de la version por color (sin rebajes ni incrustaciones),
 pintadas por cara con el pintado limpio original (cuerpo azul+amarillo, cara piel+blanco+negro; pelo, manos y suelas de un color).
 Uso: python3 -I hibrida.py DUMP_PKL ETAPA_PKL SALIDA_3MF
   DUMP_PKL: el que deja regenerar.sh --por-color con CHOPPERA_DUMP=... (malla pintada de ~300k caras + opciones)
@@ -20,49 +20,105 @@ from scipy.spatial import cKDTree
 
 V, F = S['V'], S['F']
 Smf = M.Manifold(M.Mesh(vert_properties=V.astype(np.float32), tri_verts=F.astype(np.uint32)))
+assert Smf.status() == M.Error.NoError
+log('solido liso: %d caras, %.0f cm3' % (len(F), Smf.volume() / 1000))
 L, I, lo, h, steps, pins = d['L'], d['I'], d['lo'], d['h'], d['steps'], d['pins']
-SM, lost = pc.struct_meshes(L, I, lo, h, Smf, A)
-for pn in pins:
-    pin, hole = pc.pin_solids(pn, A)
-    SM[pn['de']] = SM[pn['de']] + pin
-    SM[pn['a']] = SM[pn['a']] - hole
-log('pernos aplicados: %d (holgura radial %.2f mm)' % (len(pins), A.perno_holgura))
-# solapes chicos entre estructurales: la que se arma despues cede
 nid = {v: k for k, v in pc.ST_NAME.items()}
 order = [pc.CUERPO] + [nid[s_['pieza']] for s_ in steps[::-1]]
-for ik, k in enumerate(order):
-    for e in order[:ik]:
-        ov = (SM[k] ^ SM[e]).volume()
-        if ov > 0.005:
-            SM[k] = pc.keep_big(SM[k] - SM[e]); log('  solape %s/%s %.3f mm3 resuelto' % (pc.ST_NAME[e], pc.ST_NAME[k], ov))
+JUEGO = float(os.environ.get('HIB_JUEGO', 0.1))       # holgura total en las interfaces internas
+BANDA = float(os.environ.get('HIB_BANDA', 6.0))       # el cortador sale esto (mm) por afuera de la superficie
 
-# ---- color por cara: la cara mas cercana de la malla pintada (las caras exteriores son pedazos de esas mismas caras)
+# ---- cortadores: region de voxeles de cada pieza, extendida BANDA mm hacia afuera (aire y hueco del vaso),
+# suavizada (SDF con filtro gaussiano, sin encoger). El exterior lo define el solido liso; el cortador solo las juntas.
+from scipy import ndimage
+from skimage import measure
+dist, ind = ndimage.distance_transform_edt(~I, return_indices=True)
+ext = np.where(I, L, 0).astype(np.int8)
+near = (~I) & (dist * h <= BANDA)
+ext[near] = L[ind[0][near], ind[1][near], ind[2][near]]; del dist, ind
+def cutter(lab, level):
+    m = ext == lab
+    idx = np.nonzero(m); o = np.maximum(np.array([i.min() for i in idx]) - 4, 0); e = np.minimum(np.array([i.max() for i in idx]) + 5, np.array(L.shape))
+    sub = np.pad(m[o[0]:e[0], o[1]:e[1], o[2]:e[2]], 3)
+    sd = np.where(sub, -(ndimage.distance_transform_edt(sub) - 0.5), ndimage.distance_transform_edt(~sub) - 0.5) * h
+    sd = ndimage.gaussian_filter(sd, A.suavizado)
+    vt, fc, _, _ = measure.marching_cubes(sd.astype(np.float32), level=level, spacing=(h, h, h))
+    vt = vt + lo + (o - 3 + 0.5) * h
+    mf = M.Manifold(M.Mesh(vert_properties=vt.astype(np.float32), tri_verts=fc.astype(np.uint32)))
+    if mf.status() != M.Error.NoError or mf.volume() <= 0:
+        mf = M.Manifold(M.Mesh(vert_properties=vt.astype(np.float32), tri_verts=fc[:, ::-1].astype(np.uint32).copy()))
+    return mf
+C0 = {k: cutter(k, 0.0) for k in order}
+for k_, m_ in C0.items(): assert m_.status() == M.Error.NoError and m_.volume() > 0, (k_, m_.status())
+Cg = {k: cutter(k, JUEGO) for k in order[:-1]}        # cortadores crecidos JUEGO: lo que cede la pieza que se arma despues
+for k_, m_ in Cg.items():
+    log('  cortador crecido %s: %s, %.1f cm3 (base %.1f cm3)' % (pc.ST_NAME[k_], m_.status(), m_.volume() / 1000, C0[k_].volume() / 1000))
+log('cortadores listos (banda exterior %.1f mm, juego %.2f mm)' % (BANDA, JUEGO))
+def _grow(m, g):
+    # agranda un solido convexo g mm (casco de sus vertices desplazados en 26 direcciones)
+    P = np.asarray(m.to_mesh().vert_properties)[:, :3]
+    D = np.array([(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1) if (i, j, k) != (0, 0, 0)], float)
+    D /= np.linalg.norm(D, axis=1)[:, None]
+    return M.Manifold.hull_points((P[:, None, :] + g * D[None]).reshape(-1, 3))
+SM = {}; lost = {}
+for i_, k in enumerate(order):
+    ck = C0[k]
+    if i_: ck = ck - M.Manifold.batch_boolean([Cg[e] for e in order[:i_]], M.OpType.Add)
+    pk = ck ^ Smf
+    parts = pk.decompose()
+    if len(parts) > 1:
+        vols = [p_.volume() for p_ in parts]; j_ = int(np.argmax(vols)); lost[pc.ST_NAME[k]] = round(sum(vols) - vols[j_], 2); pk = parts[j_]
+    SM[k] = pk
+    log('pieza %s: %d triangulos, %.1f cm3' % (pc.ST_NAME[k], pk.num_tri(), pk.volume() / 1000))
+if os.environ.get('HIB_DEBUG'):
+    k1, k2 = pc.CUERPO, pc.CARA
+    log('DEBUG solape piezas', (SM[k1] ^ SM[k2]).volume(), 'C0^C0', (C0[k1] ^ C0[k2]).volume(), 'C0 ^ (C0-Cg)', (C0[k1] ^ (C0[k2] - Cg[k1])).volume(),
+        'Cg contiene C0?', (C0[k1] - Cg[k1]).volume())
+for pn in pins:
+    pin, hole = pc.pin_solids(pn, A)
+    # holgura de todo el largo del perno (raiz incluida) en todas las demas piezas: la junta real no cae justo en el voxel
+    clr = _grow(pin, A.perno_holgura)
+    SM[pn['de']] = SM[pn['de']] + (pin ^ Smf)
+    for k_ in SM:
+        if k_ != pn['de']:
+            SM[k_] = SM[k_] - hole
+            SM[k_] = SM[k_] - clr
+log('pernos aplicados: %d (holgura radial %.2f mm)' % (len(pins), A.perno_holgura))
+
+# ---- color por cara: la cara de origen (malla pintada densa) de la que sale cada cara exterior
 ALLOWED = {pc.CUERPO: (3, 4), pc.CARA: (2, 1, 5), pc.PELO: (5,), pc.MANO_I: (2,), pc.MANO_D: (2,), pc.SUELA_I: (4,), pc.SUELA_D: (4,)}
 C_S = V[F].mean(1); treeS = cKDTree(C_S); TS = V[F]
 def paint(k, Vp, Fp):
     main = pc.ST_COL[k]
     cen = Vp[Fp].mean(1); n = len(Fp)
-    dd, ii = treeS.query(cen, k=8)
+    dd, ii = treeS.query(cen, k=6)
     best = np.full(n, np.inf); bi = ii[:, 0].copy()
     for j in range(ii.shape[1]):
         cp = trimesh.triangles.closest_point(TS[ii[:, j]], cen)
         dj = np.linalg.norm(cp - cen, axis=1); better = dj < best; best[better] = dj[better]; bi[better] = ii[better, j]
     col = S['c'][bi].astype(int)
-    col[(best > 0.05) | (col == 0)] = main                     # caras internas (juntas, pernos, hueco del vaso)
+    col[(best > 0.02) | (col == 0)] = main                     # caras internas (juntas, pernos, hueco del vaso)
     col[~np.isin(col, ALLOWED[k])] = main
-    return col
+    return col, best, bi
 
 piezas = []
 for k in order:
     Vp, Fp = pc.mesh_arrays(SM[k])
-    col = paint(k, Vp, Fp)
+    col, best, bi = paint(k, Vp, Fp)
     tm = trimesh.Trimesh(Vp, Fp, process=False)
     used = {pc.FIL[c]: round(float(tm.area_faces[col == c].sum()), 1) for c in np.unique(col)}
-    piezas.append(dict(k=k, nombre=pc.ST_NAME[k], mf=SM[k], V=Vp, F=Fp, col=col, main=pc.ST_COL[k], colores_mm2=used))
-    log('%s: %d caras, colores (mm2) %s' % (pc.ST_NAME[k], len(Fp), used))
+    # exterior: caras sobre la superficie original (o casi); desviacion maxima de las que estan a menos de 1 mm
+    ar = tm.area_faces
+    nS = np.cross(TS[bi, 1] - TS[bi, 0], TS[bi, 2] - TS[bi, 0]); nS /= np.linalg.norm(nS, axis=1)[:, None] + 1e-12
+    onS = (best < 1.0) & ((tm.face_normals * nS).sum(1) > 0.9)     # caras exteriores (paralelas a la superficie original)
+    dev = dict(area_sobre_superficie_mm2=round(float(ar[best < 0.01].sum()), 1),
+               area_entre_0_01_y_1_mm_mm2=round(float(ar[(best >= 0.01) & onS].sum()), 1),
+               desviacion_max_mm=round(float(best[onS & (best >= 0.01)].max()) if (onS & (best >= 0.01)).any() else 0.0, 3))
+    piezas.append(dict(k=k, nombre=pc.ST_NAME[k], mf=SM[k], V=Vp, F=Fp, col=col, main=pc.ST_COL[k], colores_mm2=used, exterior=dev))
+    log('%s: %d caras, colores (mm2) %s, exterior %s' % (pc.ST_NAME[k], len(Fp), used, dev))
 
 # ---- validacion
-val = dict(piezas_no_estancas=[], interferencias=[], juego_min_mm=None, astillas_mm3=lost)
+val = dict(piezas_no_estancas=[], interferencias=[], juego_min_mm=None, astillas_mm3=lost, juego_interfaces_mm=JUEGO)
 for p in piezas:
     tm = trimesh.Trimesh(p['V'], p['F'], process=False)
     p['estanca'] = bool(tm.is_watertight); p['volumen_cm3'] = round(p['mf'].volume() / 1000, 1)
@@ -165,7 +221,7 @@ for i, p in enumerate(piezas, 1):
     items.append((nm, Vp, p['F'], p['col'], p['main']))
     write_3mf(os.path.join(outdir, '%02d_%s.3mf' % (i, p['nombre'])), [items[-1]])
     sal = next((s_['sale_hacia'] for s_ in steps if s_['pieza'] == p['nombre']), None)
-    rep.append(dict(num=i, nombre=p['nombre'], filamento_base=pc.FIL[p['main']], colores_mm2=p['colores_mm2'],
+    rep.append(dict(num=i, nombre=p['nombre'], exterior=p['exterior'], filamento_base=pc.FIL[p['main']], colores_mm2=p['colores_mm2'],
                     medidas_mm=[round(x, 1) for x in bb], orientacion=onm, voladizo_mm2=round(ov, 1),
                     soportes='no' if ov < max(15, 0.01 * ar) else ('minimos (arbol, solo en voladizos)' if ov < 0.06 * ar else 'si (arbol)'),
                     estanca=p['estanca'], volumen_cm3=p['volumen_cm3'], entra_en_cama=bool(bb.max() <= A.cama), entra_hacia=sal))

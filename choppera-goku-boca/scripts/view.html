@@ -1,14 +1,32 @@
 <html><body style="margin:0;background:#ddd"><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three'; import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-const q=new URLSearchParams(location.search); const W=900,H=900;
-const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.outputColorSpace=THREE.SRGBColorSpace; r.toneMapping=THREE.NoToneMapping; document.body.appendChild(r.domElement);
-const s=new THREE.Scene(); s.background=new THREE.Color(0xdddddd);
-const LZ=parseFloat(q.get('luz')||1); s.add(new THREE.HemisphereLight(0xffffff,0x8888aa,3.0*LZ)); const d=new THREE.DirectionalLight(0xffffff,1.2*LZ); s.add(d);
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search); const W=parseInt(q.get('px')||900),H=W; const PROD=q.get('prod')==='1';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.outputColorSpace=THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); const LZ=parseFloat(q.get('luz')||1);
+const d=new THREE.DirectionalLight(0xffffff,(PROD?2.2:1.2)*LZ); s.add(d);
+const fill=new THREE.DirectionalLight(0xfff4e8,PROD?0.8:0); s.add(fill);
+const rim=new THREE.DirectionalLight(0xe8f0ff,PROD?1.6:0); s.add(rim);
+if(PROD){                      // foto de producto: ACES, entorno neutro (RoomEnvironment), luz principal + relleno + contraluz
+ r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.0*LZ;
+ s.background=new THREE.Color(0xf3f3f1);
+ const pm=new THREE.PMREMGenerator(r); s.environment=pm.fromScene(new RoomEnvironment(),0.04).texture; s.environmentIntensity=0.55;
+} else {
+ r.toneMapping=THREE.NoToneMapping; s.background=new THREE.Color(0xdddddd);
+ s.add(new THREE.HemisphereLight(0xffffff,0x8888aa,3.0*LZ));
+}
 new GLTFLoader().load(q.get('f'),g=>{const o=g.scene; if(q.get('zup'))o.rotation.x=-Math.PI/2; s.add(o); o.updateMatrixWorld(true);
+ if(PROD) o.traverse(m=>{ if(m.isMesh){ const tex=m.material&&m.material.map; const vc=!!(m.geometry.attributes.color); if(!m.geometry.attributes.normal) m.geometry.computeVertexNormals();
+   m.material=new THREE.MeshStandardMaterial({map:tex||null,vertexColors:vc,roughness:0.5,metalness:0.0}); m.material.needsUpdate=true; } });
  const b=new THREE.Box3().setFromObject(o), c=b.getCenter(new THREE.Vector3()), sz=b.getSize(new THREE.Vector3());
  const cam=new THREE.PerspectiveCamera(30,1,0.01,1e5); const ang=parseFloat(q.get('a')||0)*Math.PI/180; const el=parseFloat(q.get('el')||5)*Math.PI/180; const zoom=parseFloat(q.get('z')||1); const ty=parseFloat(q.get('ty')||0);
  const R=Math.max(sz.x,sz.y,sz.z)*2.1/zoom; const tgt=c.clone(); tgt.y+=ty*sz.y;
- cam.position.set(tgt.x+R*Math.cos(el)*Math.sin(ang),tgt.y+R*Math.sin(el),tgt.z+R*Math.cos(el)*Math.cos(ang)); cam.lookAt(tgt); d.position.copy(cam.position).add(new THREE.Vector3(R*0.3,R,0)); const d2=new THREE.DirectionalLight(0xffffff,0.6); d2.position.set(-cam.position.x,R,-cam.position.z); s.add(d2);
+ cam.position.set(tgt.x+R*Math.cos(el)*Math.sin(ang),tgt.y+R*Math.sin(el),tgt.z+R*Math.cos(el)*Math.cos(ang)); cam.lookAt(tgt);
+ const right=new THREE.Vector3().subVectors(cam.position,tgt).cross(new THREE.Vector3(0,1,0)).normalize();
+ d.position.copy(cam.position).addScaledVector(right,-R*0.6).add(new THREE.Vector3(0,R*0.9,0));      // principal: arriba y a un costado
+ fill.position.copy(cam.position).addScaledVector(right,R*0.8).add(new THREE.Vector3(0,R*0.1,0));    // relleno: del otro lado, bajo
+ rim.position.set(2*tgt.x-cam.position.x,tgt.y+R*0.8,2*tgt.z-cam.position.z);                         // contraluz: desde atras
+ if(!PROD){const d2=new THREE.DirectionalLight(0xffffff,0.6*LZ); d2.position.set(-cam.position.x,R,-cam.position.z); s.add(d2);}
  r.render(s,cam); document.title='done';});
 </script></body></html>

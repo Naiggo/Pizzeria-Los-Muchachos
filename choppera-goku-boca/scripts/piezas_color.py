@@ -993,7 +993,7 @@ def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
                validacion=val, placas=[(pnm, len(its)) for pnm, its in plates],
                piezas=[{k_: (v_.tolist() if isinstance(v_, np.ndarray) else v_) for k_, v_ in p_.items() if k_ not in ('mf',)} for p_ in piezas])
     json.dump(rep, open(os.path.join(outdir, 'reporte.json'), 'w'), indent=1, ensure_ascii=False, default=float)
-    arm = [dict(nombre=p_['nombre'], tipo=p_['tipo'], color=p_['color'], salida=np.asarray(p_['salida'], float), explota=p_['explota'],
+    arm = [dict(nombre=p_['nombre'], tipo=p_['tipo'], color=p_['color'], salida=np.asarray(p_['salida'], float), explota=p_['explota'], anfitrion=p_.get('anfitrion'),
                 V=mesh_arrays(p_['mf'])[0], F=mesh_arrays(p_['mf'])[1]) for p_ in piezas]
     pickle.dump(dict(piezas=arm, pernos=[pn['p'] for pn in pins], S={k_: S[k_] for k_ in ('ax', 'ay', 'z_top', 'z_bot', 'sz')}),
                 open(os.path.join(outdir, 'armado.pkl'), 'wb'), protocol=4)

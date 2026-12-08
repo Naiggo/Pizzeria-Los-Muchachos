@@ -454,8 +454,10 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
         if len(pp): pairs.append(fc[pp])
         fz = fc[S['oc'][fc, 2] < ZAPA_Z]            # detalles de zapatilla (cordones, rayas): una pieza por zapatilla y lado
         if len(fz):
-            pp = cKDTree(C[fz]).query_pairs(A.unir_zapa, output_type='ndarray')
-            if len(pp): pairs.append(fz[pp])
+            for fzs in (fz[C[fz, 0] < S['ax']], fz[C[fz, 0] >= S['ax']]):     # cada zapatilla por separado
+                if len(fzs) < 2: continue
+                pp = cKDTree(C[fzs]).query_pairs(A.unir_zapa, output_type='ndarray')
+                if len(pp): pairs.append(fzs[pp])
     pairs = np.concatenate(pairs)
     G = sparse.coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(nF, nF))
     _, grp = connected_components(G, directed=False)
@@ -818,19 +820,48 @@ def pack(items, A, sep=6.0, margin=8.0):
     return plates
 
 
+_CUT_DATA = None
+
+
+def _marr(m):
+    mm = m.to_mesh(); return (np.asarray(mm.vert_properties, np.float32)[:, :3].copy(), np.asarray(mm.tri_verts, np.uint32).copy())
+
+
+def _mfa(arr):
+    import manifold3d as M
+    return M.Manifold(M.Mesh(vert_properties=arr[0], tri_verts=arr[1]))
+
+
+def _cut_job(job):
+    import manifold3d as M
+    ix, later = job
+    mf = _mfa(_CUT_DATA[ix][0])
+    later = [jx for jx in later if (mf ^ _mfa(_CUT_DATA[jx][1])).volume() > 1e-3]
+    if not later: return ix, None, 0
+    mf = mf - M.Manifold.batch_boolean([_mfa(_CUT_DATA[jx][1]) for jx in later], M.OpType.Add)
+    return ix, _marr(mf), len(later)
+
+
 def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
     import manifold3d as M, json, trimesh
     inl, inl_info = build_inlays(S, SC, Smf, I, L, lo, h, A)
     cr = build_crest(S, SC, Smf, I, lo, h, A)
     inl.sort(key=lambda d_: -d_['area'])
     # cortes entre incrustaciones vecinas: la que va despues se lleva su rebaje de la anterior
-    bR = [np.array(d_['rebaje'].bounding_box()) for d_ in inl]; ncut = 0
+    bR = [np.array(d_['rebaje'].bounding_box()) for d_ in inl]; ncut = 0; jobs = []
     for ix in range(len(inl)):
         bi = np.array(inl[ix]['mf'].bounding_box())
         later = [jx for jx in range(ix + 1, len(inl)) if np.all(bi[:3] <= bR[jx][3:]) and np.all(bR[jx][:3] <= bi[3:])]
-        later = [jx for jx in later if (inl[ix]['mf'] ^ inl[jx]['rebaje']).volume() > 1e-3]
-        if later:
-            inl[ix]['mf'] = inl[ix]['mf'] - M.Manifold.batch_boolean([inl[jx]['rebaje'] for jx in later], M.OpType.Add); ncut += len(later)
+        jobs.append((ix, later))
+    # en paralelo (una incrustacion por proceso): las restas entre superficies casi coincidentes son lentas
+    import multiprocessing as mp
+    global _CUT_DATA
+    _CUT_DATA = [(_marr(d_['mf']), _marr(d_['rebaje'])) for d_ in inl]
+    with mp.get_context('fork').Pool(max(1, min(4, os.cpu_count() or 1))) as pool:
+        res = pool.map(_cut_job, [jb for jb in jobs if jb[1]])
+    for ix, arr, nc in res:
+        if arr is not None: inl[ix]['mf'] = _mfa(arr)
+        ncut += nc
     log('cortes entre incrustaciones vecinas: %d' % ncut)
     bp = np.array(cr['pocket'].bounding_box())
     for d_ in inl:
@@ -879,6 +910,18 @@ def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
     for p_ in piezas:
         b = np.array(p_['mf'].bounding_box()); log('   %2d %-28s %-9s %5.1f x %5.1f x %5.1f mm' % (p_['num'], p_['nombre'], FIL[p_['color']], *(b[3:] - b[:3])))
     # ---- validacion
+    # astillas de contacto (bordes de parches vecinos, puentes ocultos): la pieza que se arma despues cede
+    bbs = [np.array(p_['mf'].bounding_box()) for p_ in piezas]; ced = []
+    for j in range(len(piezas)):
+        for i in range(j):
+            bi, bj = bbs[i], bbs[j]
+            if not all(bi[k] <= bj[k + 3] and bj[k] <= bi[k + 3] for k in range(3)): continue
+            ov = (piezas[i]['mf'] ^ piezas[j]['mf']).volume()
+            if ov > 0.01:
+                v0 = piezas[j]['mf'].volume(); nm = keep_big(piezas[j]['mf'] - piezas[i]['mf'])
+                if nm is not None and nm.volume() > 0.9 * v0:
+                    piezas[j]['mf'] = nm; ced.append((piezas[i]['nombre'], piezas[j]['nombre'], round(ov, 3)))
+    log('astillas de contacto resueltas: %d %s' % (len(ced), ced[:6]))
     val = dict(piezas_no_estancas=[], interferencias=[], juego_min_mm={}, astillas_estructurales_mm3=lost,
                voxeles_finos_residuales=thin)
     bbs = [np.array(p_['mf'].bounding_box()) for p_ in piezas]

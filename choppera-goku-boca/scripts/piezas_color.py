@@ -586,7 +586,11 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
         if not okg.all():
             _, ind = ndimage.distance_transform_edt(~okg, return_indices=True); G2 = G2[ind[0], ind[1]]
         G2 = ndimage.minimum_filter(G2, size=7) - (D + Bt + j + 2.0)
-        Hs = hf_solid(o2[0] + 0.5 * r, o2[1] + 0.5 * r, rc * r, G2, e_hi + 5 + D + Bt + j, u, w, a)
+        # losa en grilla de ~1 mm (la de 0.3 mm hacia rebajes de cientos de miles de triangulos y cortes lentos)
+        sb = max(1, int(round(1.0 / (rc * r))))
+        G2c = ndimage.minimum_filter(G2, size=2 * sb + 1)[::sb, ::sb]
+        G2c = np.pad(G2c, ((0, 1), (0, 1)), mode='edge')
+        Hs = hf_solid(o2[0] + 0.5 * r, o2[1] + 0.5 * r, rc * r * sb, G2c, e_hi + 5 + D + Bt + j, u, w, a)
         Smf_l = Smf ^ Hs
         pr = prism(cs, u, w, a, emin - D - 1.0, e_hi + 2)
         Sc = Smf_l ^ pr

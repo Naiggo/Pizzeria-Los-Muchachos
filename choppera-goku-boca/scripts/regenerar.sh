@@ -4,6 +4,14 @@
 # Opciones de vaso: --boca --base --alto --sobresale(8) --holgura(0.75) --piso(4) --pared(2.5)
 # Escala: --alto-max MM (fija el alto e infla el cuerpo si falta pared) | --escala S | --proporcion uniforme
 #         --solo-calculo (solo informa escala y medidas)
+# Una pieza por color (sin cambios de filamento):
+#   scripts/regenerar.sh --alto-max 245 --por-color -o choppera_goku_boca_por_color.3mf
+#   opciones: --pared-color(4) --voxel(0.5) --suavizado(0.8) --inlay-prof(2) --juego(0.12 por lado)
+#             --ancho-min(2) --area-min(3) --perno-d(3.5) --perno-holgura(0.2) --perno-largo(4)
+#             --parche-prof(2.5) --parche-relieve(0.6)
+#   sale: el 3MF de proyecto (placas por color), una carpeta con un 3MF por pieza, reporte.json y armado.pkl;
+#   renders: python3 -I scripts/render_color.py choppera_goku_boca_por_color/armado.pkl renders/por_color
+# Requisitos extra: pip install scikit-image
 # Requisitos: pip install trimesh manifold3d shapely scipy pillow rtree numpy
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"

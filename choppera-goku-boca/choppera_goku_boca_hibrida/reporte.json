@@ -4,14 +4,14 @@
    "num": 1,
    "nombre": "cuerpo",
    "exterior": {
-    "area_sobre_superficie_mm2": 53140.0,
-    "area_entre_0_01_y_1_mm_mm2": 220.0,
+    "area_sobre_superficie_mm2": 53143.7,
+    "area_entre_0_01_y_1_mm_mm2": 214.7,
     "desviacion_max_mm": 1.0
    },
    "filamento_base": "azul",
    "colores_mm2": {
-    "azul": 65095.3,
-    "amarillo": 10996.5
+    "azul": 65094.9,
+    "amarillo": 10996.9
    },
    "medidas_mm": [
     101.9,
@@ -19,7 +19,7 @@
     132.9
    ],
    "orientacion": "+Z",
-   "voladizo_mm2": 10997.8,
+   "voladizo_mm2": 10996.3,
    "soportes": "si (arbol)",
    "estanca": true,
    "volumen_cm3": 629.1,
@@ -30,24 +30,24 @@
    "num": 2,
    "nombre": "mano_derecha",
    "exterior": {
-    "area_sobre_superficie_mm2": 911.6,
+    "area_sobre_superficie_mm2": 900.7,
     "area_entre_0_01_y_1_mm_mm2": 0.0,
-    "desviacion_max_mm": 0.026
+    "desviacion_max_mm": 0.036
    },
    "filamento_base": "piel",
    "colores_mm2": {
-    "piel": 2544.9
+    "piel": 2515.1
    },
    "medidas_mm": [
-    29.6,
-    21.4,
-    33.6
+    29.4,
+    21.3,
+    33.4
    ],
    "orientacion": "-Z",
-   "voladizo_mm2": 206.2,
+   "voladizo_mm2": 201.6,
    "soportes": "si (arbol)",
    "estanca": true,
-   "volumen_cm3": 6.7,
+   "volumen_cm3": 6.6,
    "entra_en_cama": true,
    "entra_hacia": "-Y"
   },
@@ -55,26 +55,26 @@
    "num": 3,
    "nombre": "cara",
    "exterior": {
-    "area_sobre_superficie_mm2": 16258.9,
-    "area_entre_0_01_y_1_mm_mm2": 724.8,
+    "area_sobre_superficie_mm2": 16236.5,
+    "area_entre_0_01_y_1_mm_mm2": 683.4,
     "desviacion_max_mm": 0.98
    },
    "filamento_base": "piel",
    "colores_mm2": {
-    "blanco": 566.7,
-    "piel": 27826.3,
-    "negro": 899.9
+    "blanco": 566.8,
+    "piel": 27769.0,
+    "negro": 899.8
    },
    "medidas_mm": [
     81.8,
     122.8,
-    98.2
+    98.1
    ],
    "orientacion": "-Z",
-   "voladizo_mm2": 1536.0,
+   "voladizo_mm2": 1527.8,
    "soportes": "minimos (arbol, solo en voladizos)",
    "estanca": true,
-   "volumen_cm3": 103.9,
+   "volumen_cm3": 103.7,
    "entra_en_cama": true,
    "entra_hacia": "+Z"
   },
@@ -82,24 +82,24 @@
    "num": 4,
    "nombre": "pelo",
    "exterior": {
-    "area_sobre_superficie_mm2": 59824.2,
-    "area_entre_0_01_y_1_mm_mm2": 2237.8,
-    "desviacion_max_mm": 0.896
+    "area_sobre_superficie_mm2": 60614.2,
+    "area_entre_0_01_y_1_mm_mm2": 2155.1,
+    "desviacion_max_mm": 0.916
    },
    "filamento_base": "negro",
    "colores_mm2": {
-    "negro": 75944.8
+    "negro": 76683.9
    },
    "medidas_mm": [
-    126.2,
+    133.5,
     222.9,
-    130.8
+    130.7
    ],
    "orientacion": "+Z",
-   "voladizo_mm2": 6577.8,
+   "voladizo_mm2": 6953.5,
    "soportes": "si (arbol)",
    "estanca": true,
-   "volumen_cm3": 531.8,
+   "volumen_cm3": 538.0,
    "entra_en_cama": true,
    "entra_hacia": "+Z"
   },
@@ -107,24 +107,24 @@
    "num": 5,
    "nombre": "mano_izquierda",
    "exterior": {
-    "area_sobre_superficie_mm2": 757.1,
+    "area_sobre_superficie_mm2": 748.4,
     "area_entre_0_01_y_1_mm_mm2": 0.0,
-    "desviacion_max_mm": 0.03
+    "desviacion_max_mm": 0.018
    },
    "filamento_base": "piel",
    "colores_mm2": {
-    "piel": 2155.4
+    "piel": 2131.2
    },
    "medidas_mm": [
-    27.0,
-    20.0,
-    26.6
+    26.9,
+    19.9,
+    26.5
    ],
    "orientacion": "-Z",
-   "voladizo_mm2": 123.6,
+   "voladizo_mm2": 119.3,
    "soportes": "minimos (arbol, solo en voladizos)",
    "estanca": true,
-   "volumen_cm3": 5.6,
+   "volumen_cm3": 5.5,
    "entra_en_cama": true,
    "entra_hacia": "-Y"
   },
@@ -132,24 +132,24 @@
    "num": 6,
    "nombre": "suela_derecha",
    "exterior": {
-    "area_sobre_superficie_mm2": 3595.3,
+    "area_sobre_superficie_mm2": 3579.9,
     "area_entre_0_01_y_1_mm_mm2": 0.0,
-    "desviacion_max_mm": 0.025
+    "desviacion_max_mm": 0.02
    },
    "filamento_base": "amarillo",
    "colores_mm2": {
-    "amarillo": 6298.4
+    "amarillo": 6288.9
    },
    "medidas_mm": [
     51.8,
-    14.8,
+    14.7,
     65.6
    ],
    "orientacion": "+Y",
-   "voladizo_mm2": 180.3,
+   "voladizo_mm2": 178.1,
    "soportes": "minimos (arbol, solo en voladizos)",
    "estanca": true,
-   "volumen_cm3": 18.7,
+   "volumen_cm3": 18.5,
    "entra_en_cama": true,
    "entra_hacia": "-Z"
   },
@@ -157,24 +157,24 @@
    "num": 7,
    "nombre": "suela_izquierda",
    "exterior": {
-    "area_sobre_superficie_mm2": 3580.7,
-    "area_entre_0_01_y_1_mm_mm2": 0.0,
-    "desviacion_max_mm": 0.027
+    "area_sobre_superficie_mm2": 3565.0,
+    "area_entre_0_01_y_1_mm_mm2": 0.1,
+    "desviacion_max_mm": 0.019
    },
    "filamento_base": "amarillo",
    "colores_mm2": {
-    "amarillo": 6277.3
+    "amarillo": 6267.1
    },
    "medidas_mm": [
     52.2,
-    14.8,
+    14.7,
     65.5
    ],
    "orientacion": "+Y",
-   "voladizo_mm2": 169.8,
+   "voladizo_mm2": 167.6,
    "soportes": "minimos (arbol, solo en voladizos)",
    "estanca": true,
-   "volumen_cm3": 18.6,
+   "volumen_cm3": 18.4,
    "entra_en_cama": true,
    "entra_hacia": "-Z"
   }
@@ -184,17 +184,17 @@
   "interferencias": [],
   "juego_min_mm": [
    [
-    0.0,
+    0.116,
     "cara",
     "pelo"
    ],
    [
-    0.036,
+    0.128,
     "cuerpo",
     "pelo"
    ],
    [
-    0.055,
+    0.138,
     "cuerpo",
     "cara"
    ]
@@ -202,15 +202,80 @@
   "astillas_mm3": {
    "cara": 0.37
   },
-  "juego_interfaces_mm": 0.1,
+  "juego_interfaces_mm": 0.17,
+  "juego_por_junta": [
+   {
+    "par": [
+     "cuerpo",
+     "mano_derecha"
+    ],
+    "juego_min_mm": 0.164,
+    "vertices_bajo_0_1": 0,
+    "en_exterior": 0
+   },
+   {
+    "par": [
+     "cuerpo",
+     "cara"
+    ],
+    "juego_min_mm": 0.151,
+    "vertices_bajo_0_1": 0,
+    "en_exterior": 0
+   },
+   {
+    "par": [
+     "cuerpo",
+     "pelo"
+    ],
+    "juego_min_mm": 0.165,
+    "vertices_bajo_0_1": 0,
+    "en_exterior": 0
+   },
+   {
+    "par": [
+     "cuerpo",
+     "mano_izquierda"
+    ],
+    "juego_min_mm": 0.17,
+    "vertices_bajo_0_1": 0,
+    "en_exterior": 0
+   },
+   {
+    "par": [
+     "cuerpo",
+     "suela_derecha"
+    ],
+    "juego_min_mm": 0.164,
+    "vertices_bajo_0_1": 0,
+    "en_exterior": 0
+   },
+   {
+    "par": [
+     "cuerpo",
+     "suela_izquierda"
+    ],
+    "juego_min_mm": 0.17,
+    "vertices_bajo_0_1": 0,
+    "en_exterior": 0
+   },
+   {
+    "par": [
+     "cara",
+     "pelo"
+    ],
+    "juego_min_mm": 0.157,
+    "vertices_bajo_0_1": 0,
+    "en_exterior": 0
+   }
+  ],
   "pernos": {
    "cantidad": 14,
    "diametro_mm": 3.5,
    "holgura_radial_mm": 0.2,
    "largo_mm": 4.0
   },
-  "volumen_figura_cm3": 1316.7,
-  "volumen_piezas_cm3": 1314.4
+  "volumen_figura_cm3": 1323.6,
+  "volumen_piezas_cm3": 1319.9
  },
  "pernos": [
   {

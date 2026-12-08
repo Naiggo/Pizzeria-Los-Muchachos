@@ -1,0 +1,27 @@
+{
+  "id": "01a2561e-f790-751b-8ce4-3280924672b0",
+  "type": "print-analyze",
+  "status": "SUCCEEDED",
+  "progress": 100,
+  "created_at": 1796741200122,
+  "started_at": 1796741200136,
+  "finished_at": 1796741200710,
+  "expires_at": 1797000400710,
+  "task_error": null,
+  "printability": {
+    "_version": "v1",
+    "status": "warning",
+    "issue_count": 1,
+    "error_count": 0,
+    "warning_count": 1,
+    "metrics": {
+      "is_watertight": true,
+      "volume": 6562.1182098618365,
+      "non_manifold_edges": 0,
+      "degenerate_faces": 1,
+      "holes": 0
+    },
+    "evaluated_at": 1796741200437
+  },
+  "consumed_credits": 0
+}

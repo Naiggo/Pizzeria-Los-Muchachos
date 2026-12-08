@@ -19,19 +19,44 @@ import manifold3d as M, trimesh
 from scipy.spatial import cKDTree
 
 V, F = S['V'], S['F']
-Smf = M.Manifold(M.Mesh(vert_properties=V.astype(np.float32), tri_verts=F.astype(np.uint32)))
+if os.environ.get('HIB_SUAVIZAR_PUNTAS', '1') == '1' and 'z_top' in S:
+    # mechones sobre el borde (doblados hacia afuera en build_choppera --doblar-pelo): el corrimiento por bins deja
+    # ondulaciones de 0.5 mm; Taubin (sin encoger) solo sobre lo que sobresale, lejos de la pared del vaso.
+    import scipy.sparse as sp
+    V = V.astype(float).copy(); ax_, ay_, zt_ = S['ax'], S['ay'], S['z_top']
+    rho_ = np.hypot(V[:, 0] - ax_, V[:, 1] - ay_)
+    fc_ = V[F].mean(1); fr_ = np.hypot(fc_[:, 0] - ax_, fc_[:, 1] - ay_)
+    rcav_ = np.percentile(fr_[(fc_[:, 2] > zt_ - 5) & (fc_[:, 2] < zt_ - 1)], 1)
+    mk_ = (V[:, 2] > zt_ + 2) & (rho_ > rcav_ + 4)
+    fx_ = np.zeros(len(V), bool); fx_[F[fr_ < rcav_ + 3].ravel()] = True; mk_ &= ~fx_
+    e_ = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    Ad = sp.coo_matrix((np.ones(len(e_)), (e_[:, 0], e_[:, 1])), shape=(len(V),) * 2).tocsr(); Ad = ((Ad + Ad.T) > 0).astype(float)
+    W_ = sp.diags(1 / np.maximum(np.asarray(Ad.sum(1)).ravel(), 1)) @ Ad
+    w_ = (mk_ * np.clip((V[:, 2] - zt_ - 2) / 4, 0, 1))[:, None]
+    for _ in range(12):
+        for lam in (0.5, -0.53): V = V + lam * w_ * (W_ @ V - V)
+    S['V'] = V
+    log('puntas de pelo suavizadas (Taubin): %d vertices' % int(mk_.sum()))
+Smf =M.Manifold(M.Mesh(vert_properties=V.astype(np.float32), tri_verts=F.astype(np.uint32)))
 assert Smf.status() == M.Error.NoError
 log('solido liso: %d caras, %.0f cm3' % (len(F), Smf.volume() / 1000))
 L, I, lo, h, steps, pins = d['L'], d['I'], d['lo'], d['h'], d['steps'], d['pins']
 nid = {v: k for k, v in pc.ST_NAME.items()}
 order = [pc.CUERPO] + [nid[s_['pieza']] for s_ in steps[::-1]]
-JUEGO = float(os.environ.get('HIB_JUEGO', 0.13))      # holgura de diseno en las juntas: el desfase del SDF suavizado no es exacto, con 0.13 la real queda >= 0.1
+JUEGO = float(os.environ.get('HIB_JUEGO', 0.17))      # holgura de diseno en las juntas: el desfase del SDF suavizado no es exacto; con 0.17 la real medida queda >= 0.116
 BANDA = float(os.environ.get('HIB_BANDA', 20.0))       # el cortador sale esto (mm) por afuera de la superficie
 
 # ---- cortadores: region de voxeles de cada pieza, extendida BANDA mm hacia afuera (aire y hueco del vaso),
 # suavizada (SDF con filtro gaussiano, sin encoger). El exterior lo define el solido liso; el cortador solo las juntas.
 from scipy import ndimage
 from skimage import measure
+# la grilla de etiquetas se calculo antes de doblar los mechones: la punta doblada puede salir de la grilla y el
+# borde la cortaria en plano. Se agranda la grilla (aire) para que el cortador la cubra entera.
+PADV = int(os.environ.get('HIB_PAD', 16))
+if PADV:
+    L = np.pad(L, PADV); I = np.pad(I, PADV); lo = np.asarray(lo, float) - PADV * h
+    Vmin, Vmax = V.min(0), V.max(0)
+    log('grilla ampliada %d voxeles; solido %s..%s dentro de %s..%s' % (PADV, Vmin.round(1), Vmax.round(1), lo.round(1), (lo + np.array(L.shape) * h).round(1)))
 dist, ind = ndimage.distance_transform_edt(~I, return_indices=True)
 ext = np.where(I, L, 0).astype(np.int8)
 near = (~I) & (dist * h <= BANDA)
@@ -84,6 +109,16 @@ for pn in pins:
             SM[k_] = SM[k_] - hole
             SM[k_] = SM[k_] - clr
 log('pernos aplicados: %d (holgura radial %.2f mm)' % (len(pins), A.perno_holgura))
+
+# ---- triangulos degenerados (astillas de area ~0 de las booleanas): Meshy los marca como warning
+from limpiar_degeneradas import limpiar
+for k_ in list(SM):
+    Vk, Fk, st = limpiar(*pc.mesh_arrays(SM[k_]))
+    if st == M.Error.NoError:
+        SM[k_] = M.Manifold(M.Mesh(Vk.astype(np.float32), Fk.astype(np.uint32)))
+    else:
+        log('limpieza de degenerados descartada en', pc.ST_NAME[k_], st)
+log('degenerados limpiados (simplify 0.001 mm + flips/colapsos)')
 
 # ---- color por cara: la cara de origen (malla pintada densa) de la que sale cada cara exterior
 ALLOWED = {pc.CUERPO: (3, 4), pc.CARA: (2, 1, 5), pc.PELO: (5,), pc.MANO_I: (2,), pc.MANO_D: (2,), pc.SUELA_I: (4,), pc.SUELA_D: (4,)}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "meshy.cli/v1",
+  "command": "analyze-printability.wait",
+  "ok": true,
+  "result": {
+    "task": {
+      "task_id": "01a25627-e95a-7319-b27a-318be0bdf9f4",
+      "resource": "analyze-printability",
+      "endpoint": "/openapi/v1/print/analyze",
+      "type": "print-analyze",
+      "name": null,
+      "status": "SUCCEEDED",
+      "progress": 100,
+      "preceding_tasks": null,
+      "created_at": 1796741786681,
+      "started_at": 1796741786703,
+      "finished_at": 1796741788773,
+      "expires_at": 1797000988773,
+      "face_count": null,
+      "consumed_credits": 0,
+      "model_urls": {},
+      "image_urls": [],
+      "texture_urls": [],
+      "thumbnail_url": null,
+      "thumbnail_urls": null,
+      "alpha_thumbnail_url": null,
+      "result": null,
+      "printability": {
+        "_version": "v1",
+        "status": "healthy",
+        "issue_count": 0,
+        "error_count": 0,
+        "warning_count": 0,
+        "metrics": {
+          "is_watertight": true,
+          "volume": 629059.8838209409,
+          "non_manifold_edges": 0,
+          "degenerate_faces": 0,
+          "holes": 0
+        },
+        "evaluated_at": 1796741788306
+      },
+      "task_error": null
+    },
+    "submission": {
+      "state": "accepted",
+      "operation_id": null
+    },
+    "downloads": {
+      "state": "not_requested",
+      "files": [],
+      "metadata_path": null
+    },
+    "saved_json": null,
+    "wait": {
+      "timed_out": false,
+      "elapsed_seconds": 3.31,
+      "polls": 2
+    },
+    "project": {
+      "project_dir": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261207_204632_choppera-goku-boca_dd6b",
+      "snapshot": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261207_204632_choppera-goku-boca_dd6b/task_01a25627-e95a-7319-b27a-318be0bdf9f4.json",
+      "stage": "analyze-printability",
+      "action": "added",
+      "index": {
+        "updated": true,
+        "error": null
+      }
+    }
+  },
+  "error": null,
+  "warnings": []
+}

@@ -74,6 +74,9 @@ if not det and 'cuerpo' in byname and 'cara' in byname:
     det['primer_plano_cara'] = ((cl[0] - 25, cl[1] - 30, cl[2] - 5), (ch[0] + 25, (cl[1] + ch[1]) / 2, ch[2] - 10), [], (0, 4, 1, 0))
     det['primer_plano_pecho'] = ((cx - 60, bl[1] - 30, bl[2] + 35), (cx + 60, cy, bl[2] + 120), [], (12, 6, 1, 0))
     det['primer_plano_espalda'] = ((cx - 60, cy, bl[2] + 35), (cx + 60, bh[1] + 30, bl[2] + 130), [], (180, 6, 1, 0))
+    if 'pelo' in byname:   # mechon trasero izquierdo que asoma sobre el borde de la cavidad (antes cortado en recta)
+        det['primer_plano_punta_pelo'] = ((-85, 5, 190), (10, 95, 255), [], (200, 30, 1, 0))
+        det['primer_plano_punta_pelo_lateral'] = ((-85, 5, 190), (10, 95, 255), [], (245, 15, 1, 0))
 for nm, (lo, hi, sal, view) in det.items():
     parts = [(p['V'] + off(p, set(sal)), p['F'], p['color'], p['V']) for p in P]
     job('_d_%s.glb' % nm, parts, {nm: view}, cut=(np.array(lo), np.array(hi)))

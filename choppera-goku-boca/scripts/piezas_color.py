@@ -28,14 +28,16 @@ def log(*a):
 FIL = {1: 'blanco', 2: 'piel', 3: 'azul', 4: 'amarillo', 5: 'negro'}
 HEX = {1: '#FFFFFF', 2: '#F7C1AE', 3: '#0E4680', 4: '#F1C02C', 5: '#0B0C0D'}
 # piezas estructurales (etiquetas de voxel)
-CUERPO, CARA, PELO, MANO_I, MANO_D = 1, 2, 3, 4, 5
-ST_NAME = {CUERPO: 'cuerpo', CARA: 'cara', PELO: 'pelo', MANO_I: 'mano_izquierda', MANO_D: 'mano_derecha'}
-ST_COL = {CUERPO: 3, CARA: 2, PELO: 5, MANO_I: 2, MANO_D: 2}
+CUERPO, CARA, PELO, MANO_I, MANO_D, SUELA_I, SUELA_D = 1, 2, 3, 4, 5, 6, 7
+ST_NAME = {CUERPO: 'cuerpo', CARA: 'cara', PELO: 'pelo', MANO_I: 'mano_izquierda', MANO_D: 'mano_derecha',
+           SUELA_I: 'suela_izquierda', SUELA_D: 'suela_derecha'}
+ST_COL = {CUERPO: 3, CARA: 2, PELO: 5, MANO_I: 2, MANO_D: 2, SUELA_I: 4, SUELA_D: 4}
 AXES = {'+X': (1, 0, 0), '-X': (-1, 0, 0), '+Y': (0, 1, 0), '-Y': (0, -1, 0), '+Z': (0, 0, 1), '-Z': (0, 0, -1)}
 # zonas en unidades del modelo original (0-75 de alto; frente = -Y)
 ESCUDO_CAJA = (4.9, 12.4, 25.7, 34.2)      # x0, x1, z0, z1 del escudo pintado (relieve en 5.3..12.0 x 26.1..33.8)
 CABEZA_Z = 38.5                            # por encima, el azul es sombra de Meshy (pelo/cara)
 ZAPA_Z = 9.5                               # por debajo, el blanco son cordones
+SUELA_Z = 3.2                              # por debajo, el amarillo es la suela (pieza estructural: base de la zapatilla)
 
 
 def surface_classes(S, A):
@@ -88,8 +90,13 @@ def surface_classes(S, A):
     for k in range(len(ar)):
         sel, o, n = comp_stats(lab, k)
         if (42 < o[2] < 53 and n[1] < -0.5) or o[2] < ZAPA_Z: inl[sel] = 1
-    # amarillo: todo lo que no es escudo
-    inl[(c == 4) & ~crest] = 4
+    # amarillo: las suelas son piezas estructurales; el resto (salvo el escudo) incrustaciones
+    sole = (c == 4) & (oc[:, 2] < SUELA_Z)
+    lab, ar = comps(sole)
+    for k in range(len(ar)):
+        sel = lab == k
+        if ar[k] > 300: st[sel] = SUELA_I if C[sel, 0].mean() < S['ax'] else SUELA_D
+    inl[(c == 4) & ~crest & (st == 0)] = 4
     for k in (1, 2, 3, 4, 5):
         m = (c == k) & (st == 0) & (inl == 0) & ~crest
         info['ignorado_mm2'][FIL[k]] = round(float(area[m].sum()), 1)
@@ -209,7 +216,7 @@ def assembly_order(L, I, h, log_=None):
     from scipy import ndimage
     surf = I & ~ndimage.binary_erosion(I)
     W = np.where(surf, 20, 1).astype(np.int8)
-    present = [k for k in (PELO, CARA, MANO_I, MANO_D) if (L == k).any()]
+    present = [k for k in (PELO, CARA, MANO_I, MANO_D, SUELA_I, SUELA_D) if (L == k).any()]
     stay = [CUERPO] + present
     steps = []
     while present:
@@ -397,6 +404,30 @@ def prism(cs, u, w, a, e0, e1):
     return cs.extrude(e1 - e0).transform(T)
 
 
+def hf_solid(x0, y0, step, hf, ztop, u, w, a):
+    """Solido {e >= hf(s,t)} (hasta ztop) sobre una grilla regular del plano (s,t); en coordenadas del mundo."""
+    import manifold3d as M
+    nx, ny = hf.shape
+    X = x0 + np.arange(nx) * step; Y = y0 + np.arange(ny) * step
+    XX, YY = np.meshgrid(X, Y, indexing='ij'); n = nx * ny
+    loc_b = np.stack([XX.ravel(), YY.ravel(), hf.ravel()], 1); loc_t = loc_b.copy(); loc_t[:, 2] = ztop
+    R = np.stack([u, w, a], 1)
+    verts = (np.concatenate([loc_b, loc_t]) @ R.T).astype(np.float32)
+    Ix = np.arange(n).reshape(nx, ny)
+    p0, p1, p2, p3 = Ix[:-1, :-1].ravel(), Ix[1:, :-1].ravel(), Ix[1:, 1:].ravel(), Ix[:-1, 1:].ravel()
+    bot = np.concatenate([np.stack([p0, p2, p1], 1), np.stack([p0, p3, p2], 1)])
+    top = np.concatenate([np.stack([p0, p1, p2], 1), np.stack([p0, p2, p3], 1)]) + n
+    sides = []
+    for e_ in (Ix[:, 0], Ix[-1, :], Ix[::-1, -1], Ix[0, ::-1]):
+        for i in range(len(e_) - 1):
+            pp, qq = e_[i], e_[i + 1]; sides += [[pp, qq, qq + n], [pp, qq + n, pp + n]]
+    tris = np.concatenate([bot, top, np.array(sides)]).astype(np.uint32)
+    m = M.Manifold(M.Mesh(vert_properties=verts, tri_verts=tris))
+    if m.status() != M.Error.NoError or m.volume() <= 0:
+        m = M.Manifold(M.Mesh(vert_properties=verts, tri_verts=tris[:, ::-1].copy()))
+    return m
+
+
 def build_inlays(S, SC, Smf, I, L, lo, h, A):
     """Incrustaciones: grupos de un color (fragmentos a menos de A.unir_mm se unen), partidos solo por orientacion
     (cada pieza entra en una direccion). Letras o partes separadas de una pieza se unen con puentes ocultos bajo la superficie."""
@@ -421,6 +452,10 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
         fc = fi[inl[fi] == colr]
         pp = cKDTree(C[fc]).query_pairs(A.unir_mm, output_type='ndarray')
         if len(pp): pairs.append(fc[pp])
+        fz = fc[S['oc'][fc, 2] < ZAPA_Z]            # detalles de zapatilla (cordones, rayas): una pieza por zapatilla y lado
+        if len(fz):
+            pp = cKDTree(C[fz]).query_pairs(2.5 * A.unir_mm, output_type='ndarray')
+            if len(pp): pairs.append(fz[pp])
     pairs = np.concatenate(pairs)
     G = sparse.coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(nF, nF))
     _, grp = connected_components(G, directed=False)
@@ -477,8 +512,13 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
     r = 0.1; R = A.ancho_min / 2; D = A.inlay_prof; j = A.juego; Bt = A.puente_alto; Bw = A.puente_ancho
     pieces = []; widened = 0; occl = 0.0; nbridges = 0
     def add_drop(k_, v_): dropped[k_] = dropped.get(k_, 0) + float(v_)
+    DBG = os.environ.get('PC_DEBUG')
     for p_ in patches:
         colr = int(inl[p_[0]]); ar = float(area[p_].sum())
+        if DBG: log('  parche %s %.0f mm2 en %s' % (FIL[colr], ar, np.round(C[p_].mean(0) - [S['ax'], S['ay'], 0], 0)))
+        if os.environ.get('PC_ONLY'):
+            tgt = np.array([float(x) for x in os.environ['PC_ONLY'].split(',')])
+            if np.linalg.norm(C[p_].mean(0) - [S['ax'], S['ay'], 0] - tgt) > 8: continue
         qq = np.clip(((C[p_] - lo) / h).astype(int), 0, np.array(L.shape) - 1)
         und = L[qq[:, 0], qq[:, 1], qq[:, 2]]; und = und[und > 0]
         host = int(np.bincount(und).argmax()) if len(und) else CUERPO
@@ -516,20 +556,28 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
             comp = lb == k
             if (comp & Mv).sum() * r * r < A.area_min: add_drop('restos < %.0f mm2' % A.area_min, (comp & Mv).sum() * r * r); continue
             keep |= comp
+        if DBG: log('    visible %.0f mm2 de %.0f rasterizado, final %.0f' % (Mv.sum() * r * r, Mr.sum() * r * r, keep.sum() * r * r))
         if keep.sum() * r * r < A.isla_min: add_drop('islas < %.0f mm2 (ruido)' % A.isla_min, ar); continue
         cs = mask_to_cs(keep, o2, r)
         if cs is None: continue
         bb2 = cs.bounds()
         if min(bb2[2] - bb2[0], bb2[3] - bb2[1]) < A.lado_min:
             add_drop('menor lado < %.0f mm' % A.lado_min, ar); continue
-        inc = keep[gs[:, 0], gs[:, 1]] & np.isfinite(e0)
-        emin = float(e0[inc].min()) if inc.any() else float(E.min())
+        emin = float(E.min()) - 0.5               # fondo de la losa: lo mas hondo de la propia superficie
+        # losa por columna: solo hasta (superficie de esa columna - D - puente - 2 mm); evita capas de otras partes mas hondas
+        G2 = np.full(gsh, np.nan); G2[gs[:, 0] // rc, gs[:, 1] // rc] = e0
+        okg = np.isfinite(G2)
+        if not okg.all():
+            _, ind = ndimage.distance_transform_edt(~okg, return_indices=True); G2 = G2[ind[0], ind[1]]
+        G2 = ndimage.minimum_filter(G2, size=7) - (D + Bt + j + 2.0)
+        Hs = hf_solid(o2[0] + 0.5 * r, o2[1] + 0.5 * r, rc * r, G2, e_hi + 5 + D + Bt + j, u, w, a)
+        Smf_l = Smf ^ Hs
         pr = prism(cs, u, w, a, emin - D - 1.0, e_hi + 2)
-        Sc = Smf ^ pr
+        Sc = Smf_l ^ pr
         piece = Sc - Sc.translate(tuple(-D * a))
         csp = cs.offset(j, M_JT())
         prp = prism(csp, u, w, a, emin - D - j - 1.0, e_hi + 2)
-        Scp = Smf ^ prism(csp.offset(0.3, M_JT()), u, w, a, emin - 2.0, e_hi + 3 + D + j)
+        Scp = Smf_l ^ prism(csp.offset(0.3, M_JT()), u, w, a, emin - 2.0, e_hi + 3 + D + j)
         rec = prp - Scp.translate(tuple(-(D + j) * a))
         # puentes ocultos entre partes separadas (letras): barras bajo la superficie, de D a D+Bt de profundidad
         lb2, n2 = ndimage.label(keep, np.ones((3, 3)))
@@ -549,15 +597,23 @@ def build_inlays(S, SC, Smf, I, L, lo, h, A):
                 pa = o2 + (pa + 0.5) * r; pb = o2 + (pb + 0.5) * r
                 dv = pb - pa; L_ = np.linalg.norm(dv) + 1e-9; dv /= L_; nv = np.array([-dv[1], dv[0]])
                 pa = pa - dv * 1.5; pb = pb + dv * 1.5
-                rects.append(np.array([pa + nv * Bw / 2, pb + nv * Bw / 2, pb - nv * Bw / 2, pa - nv * Bw / 2]))
+                rc_ = np.array([pa - nv * Bw / 2, pb - nv * Bw / 2, pb + nv * Bw / 2, pa + nv * Bw / 2], np.float64)
+                x_, y_ = rc_[:, 0], rc_[:, 1]
+                if 0.5 * np.sum(x_ * np.roll(y_, -1) - np.roll(x_, -1) * y_) < 0: rc_ = rc_[::-1].copy()
+                rects.append(rc_)
             nbridges += len(rects)
             bcs = M.CrossSection(rects, M.FillRule.Positive)
-            Sb = Smf ^ prism(bcs.offset(0.3, M_JT()), u, w, a, emin - D - Bt - 3, e_hi + 3 + D + Bt)
+            Sb = Smf_l ^ prism(bcs.offset(0.3, M_JT()), u, w, a, emin - D - Bt - 3, e_hi + 3 + D + Bt)
             bars = (Sb.translate(tuple(-D * a)) - Sb.translate(tuple(-(D + Bt) * a))) ^ prism(bcs, u, w, a, emin - D - Bt - 2, e_hi + 2)
             bcp = bcs.offset(j, M_JT())
-            Sbp = Smf ^ prism(bcp.offset(0.3, M_JT()), u, w, a, emin - D - Bt - j - 3, e_hi + 3 + D + Bt + j)
+            Sbp = Smf_l ^ prism(bcp.offset(0.3, M_JT()), u, w, a, emin - D - Bt - j - 3, e_hi + 3 + D + Bt + j)
             rec_b = (Sbp.translate(tuple(-(D - 0.5) * a)) - Sbp.translate(tuple(-(D + Bt + j) * a))) ^ prism(bcp, u, w, a, emin - D - Bt - j - 2, e_hi + 2)
-            piece = piece + bars; rec = rec + rec_b
+            if bars.status() == M.Error.NoError and rec_b.status() == M.Error.NoError and bars.volume() > 0:
+                piece = piece + bars; rec = rec + rec_b
+            else:
+                log('    AVISO: no se pudo armar el puente oculto (%s); la pieza queda en %d partes' % (bars.status(), n2)); n2 = -n2
+        if DBG: log('    estados', pr.status(), Sc.status(), (Sc - Sc.translate(tuple(-D * a))).volume(), None if bars is None else (bars.status(), bars.volume()), piece.status(), 'cs area', cs.area(), 'Sc vol', Sc.volume())
+        if DBG: log('    pieza vol %.0f (cuerpos %d), emin %.1f, e_hi %.1f, partes %d' % (piece.volume(), len(piece.decompose()), emin, e_hi, n2))
         piece = keep_big(piece)
         if piece is None or piece.volume() < 1.0: continue
         pieces.append(dict(color=colr, mf=piece, rebaje=rec, eje=a, area=float(cs.area()), anfitrion=host,
@@ -774,6 +830,14 @@ def finish(S, A, SC, Smf, I, L, lo, h, steps, pins, SM, info, thin, lost):
             SM[k] = keep_big(SM[k] - M.Manifold.batch_boolean(rs, M.OpType.Add))
         log('  rebajes en %s: %d' % (ST_NAME[k], len(rs)))
     log('rebajes aplicados a las piezas estructurales')
+    # solapes chicos entre estructurales (uniones triples del suavizado): la que se arma despues cede
+    order0 = [CUERPO] + [[k for k, v in ST_NAME.items() if v == st_['pieza']][0] for st_ in steps[::-1]]
+    for ik, k in enumerate(order0):
+        for e in order0[:ik]:
+            if k in SM and e in SM:
+                ov = (SM[k] ^ SM[e]).volume()
+                if ov > 0.02:
+                    SM[k] = keep_big(SM[k] - SM[e]); log('  solape %s/%s %.2f mm3 resuelto' % (ST_NAME[e], ST_NAME[k], ov))
     # ---- lista de piezas en orden de armado
     order_st = [CUERPO] + [[k for k, v in ST_NAME.items() if v == st_['pieza']][0] for st_ in steps[::-1]]
     salida_st = {CUERPO: np.zeros(3)}

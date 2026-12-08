@@ -48,7 +48,7 @@ ap.add_argument('--juego', type=float, default=0.12, help='por color: holgura po
 ap.add_argument('--ancho-min', type=float, default=2.0, help='por color: ancho minimo imprimible de una incrustacion (mm); lo mas fino se engrosa')
 ap.add_argument('--area-min', type=float, default=3.0, help='por color: restos sueltos de menos area (mm2) dentro de una pieza se descartan')
 ap.add_argument('--isla-min', type=float, default=15.0, help='por color: islas de color de menos area (mm2) no son pieza: toman el color de alrededor')
-ap.add_argument('--unir-mm', type=float, default=2.0, help='por color: fragmentos del mismo color a menos de esta distancia forman una sola pieza')
+ap.add_argument('--unir-mm', type=float, default=5.0, help='por color: fragmentos del mismo color a menos de esta distancia forman una sola pieza')
 ap.add_argument('--cono', type=float, default=50.0, help='por color: una incrustacion se parte solo si sus normales superan este angulo (grados) respecto de su eje')
 ap.add_argument('--lado-min', type=float, default=3.0, help='por color: incrustaciones con huella menor a esto (mm) se fusionan con la pieza de abajo')
 ap.add_argument('--puente-alto', type=float, default=0.8, help='por color: espesor del puente oculto que une letras/partes de una incrustacion (mm)')

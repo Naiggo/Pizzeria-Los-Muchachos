@@ -4,7 +4,7 @@
   "folder": "20261207_204632_choppera-goku-boca_dd6b",
   "root_task_id": "01a25242-2c50-7386-a688-722c4efde014",
   "created_at": "2026-12-07T20:46:32.318Z",
-  "updated_at": "2026-12-08T14:56:53.689Z",
+  "updated_at": "2026-12-09T22:39:00.098Z",
   "tasks": [
     {
       "task_id": "01a25242-2c50-7386-a688-722c4efde014",
@@ -779,6 +779,62 @@
       "operation_id": null,
       "created_at": "2026-12-08T14:56:53.689Z",
       "updated_at": "2026-12-08T14:56:53.689Z"
+    },
+    {
+      "task_id": "01a25cf5-a8ad-7302-8fba-5e13554d2371",
+      "task_type": "analyze-printability",
+      "resource": "analyze-printability",
+      "endpoint": "/openapi/v1/print/analyze",
+      "stage": "analysis",
+      "parent_task_id": null,
+      "status": null,
+      "files": [],
+      "task_json": null,
+      "operation_id": "df026cdf-a3ba-4986-89fd-3fd44be35082",
+      "created_at": "2026-12-09T22:38:54.257Z",
+      "updated_at": "2026-12-09T22:38:54.257Z"
+    },
+    {
+      "task_id": "01a25cf5-a8ad-7302-8fba-5e13554d2371",
+      "task_type": "print-analyze",
+      "resource": "analyze-printability",
+      "endpoint": "/openapi/v1/print/analyze",
+      "stage": "analyze-printability",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [],
+      "task_json": "task_01a25cf5-a8ad-7302-8fba-5e13554d2371.json",
+      "operation_id": null,
+      "created_at": "2026-12-09T22:38:58.226Z",
+      "updated_at": "2026-12-09T22:38:58.226Z"
+    },
+    {
+      "task_id": "01a25cf5-bf9b-717a-826c-b848b3551cee",
+      "task_type": "analyze-printability",
+      "resource": "analyze-printability",
+      "endpoint": "/openapi/v1/print/analyze",
+      "stage": "analysis",
+      "parent_task_id": null,
+      "status": null,
+      "files": [],
+      "task_json": null,
+      "operation_id": "8a9da279-86b8-4310-a74e-83bff77c35c6",
+      "created_at": "2026-12-09T22:38:59.247Z",
+      "updated_at": "2026-12-09T22:38:59.247Z"
+    },
+    {
+      "task_id": "01a25cf5-bf9b-717a-826c-b848b3551cee",
+      "task_type": "print-analyze",
+      "resource": "analyze-printability",
+      "endpoint": "/openapi/v1/print/analyze",
+      "stage": "analyze-printability",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [],
+      "task_json": "task_01a25cf5-bf9b-717a-826c-b848b3551cee.json",
+      "operation_id": null,
+      "created_at": "2026-12-09T22:39:00.098Z",
+      "updated_at": "2026-12-09T22:39:00.098Z"
     }
   ]
 }

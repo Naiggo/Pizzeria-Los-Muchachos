@@ -120,8 +120,22 @@ for k_ in list(SM):
         log('limpieza de degenerados descartada en', pc.ST_NAME[k_], st)
 log('degenerados limpiados (simplify 0.001 mm + flips/colapsos)')
 
+# ---- escudo como pieza aparte (camiseta.py): asiento plano con labio + rebaje en el pecho izquierdo
+PARCHE = os.environ.get('HIB_PARCHE')
+pc.FIL = dict(pc.FIL); pc.FIL.update({6: 'azul claro', 7: 'marino'})
+if PARCHE:
+    PZ = pickle.load(open(PARCHE, 'rb'))
+    mk = lambda V_, F_: M.Manifold(M.Mesh(vert_properties=np.asarray(V_, np.float32), tri_verts=np.asarray(F_, np.uint32)))
+    plat = mk(PZ['plataforma_V'], PZ['plataforma_F']); reb = mk(PZ['rebaje_V'], PZ['rebaje_F'])
+    otros = M.Manifold.batch_boolean([SM[k_] for k_ in SM if k_ != pc.CUERPO], M.OpType.Add)
+    plat = plat - otros
+    SM[pc.CUERPO] = (SM[pc.CUERPO] + plat) - reb
+    Vk, Fk, st = limpiar(*pc.mesh_arrays(SM[pc.CUERPO]))
+    if st == M.Error.NoError: SM[pc.CUERPO] = M.Manifold(M.Mesh(Vk.astype(np.float32), Fk.astype(np.uint32)))
+    log('escudo: asiento %.0f mm3 y rebaje aplicados al cuerpo' % plat.volume())
+
 # ---- color por cara: la cara de origen (malla pintada densa) de la que sale cada cara exterior
-ALLOWED = {pc.CUERPO: (3, 4), pc.CARA: (2, 1, 5), pc.PELO: (5,), pc.MANO_I: (2,), pc.MANO_D: (2,), pc.SUELA_I: (4,), pc.SUELA_D: (4,)}
+ALLOWED = {pc.CUERPO: (3, 4, 1, 6), pc.CARA: (2, 1, 5), pc.PELO: (5,), pc.MANO_I: (2,), pc.MANO_D: (2,), pc.SUELA_I: (4,), pc.SUELA_D: (4,)}
 C_S = V[F].mean(1); treeS = cKDTree(C_S); TS = V[F]
 def paint(k, Vp, Fp):
     main = pc.ST_COL[k]
@@ -151,6 +165,14 @@ for k in order:
                desviacion_max_mm=round(float(best[onS & (best >= 0.01)].max()) if (onS & (best >= 0.01)).any() else 0.0, 3))
     piezas.append(dict(k=k, nombre=pc.ST_NAME[k], mf=SM[k], V=Vp, F=Fp, col=col, main=pc.ST_COL[k], colores_mm2=used, exterior=dev))
     log('%s: %d caras, colores (mm2) %s, exterior %s' % (pc.ST_NAME[k], len(Fp), used, dev))
+
+if PARCHE:
+    mfp = M.Manifold(M.Mesh(vert_properties=PZ['V'].astype(np.float32), tri_verts=PZ['F'].astype(np.uint32)))
+    tmp_ = trimesh.Trimesh(PZ['V'], PZ['F'], process=False)
+    piezas.append(dict(k=-1, nombre='escudo', mf=mfp, V=PZ['V'], F=PZ['F'], col=PZ['col'], main=7, R=PZ['R'], salida=PZ['salida'],
+                       colores_mm2={pc.FIL[c]: round(float(tmp_.area_faces[PZ['col'] == c].sum()), 1) for c in np.unique(PZ['col'])},
+                       exterior=dict(nota='pieza vectorial, no sale de la malla original')))
+    log('escudo: %d caras, colores %s' % (len(PZ['F']), piezas[-1]['colores_mm2']))
 
 # ---- validacion
 val = dict(piezas_no_estancas=[], interferencias=[], juego_min_mm=None, astillas_mm3=lost, juego_interfaces_mm=JUEGO)
@@ -184,7 +206,9 @@ log('validacion', json.dumps(val, ensure_ascii=False))
 
 # ---- exportacion: una placa por pieza, cada una con su orientacion de impresion y sus colores pintados
 outdir = os.path.splitext(out)[0]; os.makedirs(outdir, exist_ok=True)
-CODE = {1: '4', 2: '8', 3: '0C', 4: '1C', 5: '2C'}
+# colores muestreados de las referencias (camiseta y escudo): ver GUIA_ARMADO.md
+FILAMENTOS = ['#FFFFFF', '#F7C1AE', '#284A82', '#E9B62A', '#0B0C0D', '#3556A8', '#182A4E']
+CODE = {1: '4', 2: '8', 3: '0C', 4: '1C', 5: '2C', 6: '3C', 7: '4C'}
 def obj_xml(VO, FO, colo, ext):
     import io
     b = io.StringIO()
@@ -244,7 +268,9 @@ def write_3mf(path, items):
             + ''.join(objs) + ' </resources>\n <build>\n' + ''.join(builds) + ' </build>\n</model>\n')
     cfg = '<?xml version="1.0" encoding="UTF-8"?>\n<config>\n' + ''.join(cfg_objs) + ''.join(cfg_plates) + '  <assemble>\n  </assemble>\n</config>\n'
     ps = json.load(open(os.path.join(A.meta, 'Metadata/project_settings.config')))
-    ps['filament_colour'] = ['#FFFFFFFF', '#F7C1AEFF', '#0E4680FF', '#F1C02CFF', '#0B0C0DFF']
+    for k_, v_ in list(ps.items()):                                      # listas por filamento: de 5 a 7
+        if isinstance(v_, list) and len(v_) == 5: ps[k_] = v_ + [v_[-1]] * 2
+    ps['filament_colour'] = [c_ + 'FF' for c_ in FILAMENTOS]
     ps['printer_model'] = 'Bambu Lab P2S'; ps['wipe_tower_x'] = ['15']; ps['wipe_tower_y'] = ['220']
     rd = lambda p: open(os.path.join(A.meta, p)).read()
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=6) as z:
@@ -260,7 +286,7 @@ def write_3mf(path, items):
 AX6 = list(pc.AXES.items())
 items = []; rep = []
 for i, p in enumerate(piezas, 1):
-    R, onm, ov, ar = pc.orient_print(p['mf'], AX6)
+    R, onm, ov, ar = (p['R'], 'plano, cara del escudo arriba', 0.0, 1.0) if 'R' in p else pc.orient_print(p['mf'], AX6)
     Vp = p['V'] @ R.T; Vp[:, :2] -= (Vp[:, :2].max(0) + Vp[:, :2].min(0)) / 2; Vp[:, 2] -= Vp[:, 2].min()
     bb = Vp.max(0) - Vp.min(0)
     nm = '%d_%s' % (i, p['nombre'])
@@ -279,7 +305,7 @@ json.dump(dict(piezas=rep, validacion=val, pernos=[dict(de=pn['de'] if isinstanc
                desarme=[dict(pieza=s_['pieza'], sale_hacia=s_['sale_hacia']) for s_ in steps]),
           open(os.path.join(outdir, 'reporte.json'), 'w'), indent=1, ensure_ascii=False, default=float)
 pickle.dump(dict(piezas=[dict(nombre=p['nombre'], tipo='estructural', color=p['col'], V=p['V'], F=p['F'],
-                              salida=np.zeros(3) if p['k'] == pc.CUERPO else next(np.eye(3)[s_['eje'][0]] * s_['eje'][1] for s_ in steps if s_['pieza'] == p['nombre']),
-                              explota=0 if p['k'] == pc.CUERPO else (140 if p['k'] == pc.PELO else 70 if p['k'] == pc.CARA else 45)) for p in piezas],
+                              salida=p['salida'] if 'salida' in p else np.zeros(3) if p['k'] == pc.CUERPO else next(np.eye(3)[s_['eje'][0]] * s_['eje'][1] for s_ in steps if s_['pieza'] == p['nombre']),
+                              explota=30 if p['k'] == -1 else 0 if p['k'] == pc.CUERPO else (140 if p['k'] == pc.PELO else 70 if p['k'] == pc.CARA else 45)) for p in piezas],
                  pernos=[pn['p'] for pn in pins]), open(os.path.join(outdir, 'armado.pkl'), 'wb'), protocol=4)
 log('listo', out)

@@ -1,0 +1,50 @@
+{
+ "pintura": {
+  "anchos_mm": {
+   "xeneize": 17.7,
+   "nombre": 22.6,
+   "la12": 15.7,
+   "numero": 13.3
+  },
+  "area_mm2": {
+   "1": 349.9,
+   "3": 38837.0,
+   "4": 19524.0,
+   "6": 815.3
+  },
+  "caras_cambiadas": 62908
+ },
+ "escudo": {
+  "px_mm": 0.017241379310344827,
+  "ancho_linea_original_mm": 0.28,
+  "linea_ensanchada_px": 10,
+  "eje_px": 821.5,
+  "y0": 44,
+  "y1": 1899,
+  "centro": [
+   30.08,
+   -42.33,
+   101.0
+  ],
+  "normal": [
+   0.401,
+   -0.906,
+   0.136
+  ],
+  "sobresale_mm": {
+   "mediana": 1.06,
+   "max": 4.78,
+   "min": -3.54
+  },
+  "fondo_bajo_superficie_mm": {
+   "max": 5.84,
+   "min": -2.48
+  },
+  "sobre_pecho_en_centro_mm": 0.6,
+  "labio_mm": 1.0,
+  "asiento_mm": 1.15,
+  "volumen_plataforma_mm3": 1203.1,
+  "ancho_mm": 26.99,
+  "alto_mm": 31.97
+ }
+}

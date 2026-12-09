@@ -4,7 +4,7 @@ PIEZAS_PKL: dict con 'piezas': lista de dict(nombre, V, F, color, salida(vector 
 import sys, os, pickle, subprocess, json, numpy as np, trimesh
 here = os.path.dirname(os.path.abspath(__file__))
 D = pickle.load(open(sys.argv[1], 'rb')); pre = os.path.abspath(sys.argv[2])
-PAL = {1: [250, 250, 250], 2: [247, 193, 174], 3: [14, 70, 128], 4: [241, 192, 44], 5: [30, 30, 33]}
+PAL = {1: [250, 250, 250], 2: [247, 193, 174], 3: [40, 74, 130], 4: [233, 182, 42], 5: [30, 30, 33], 6: [53, 86, 168], 7: [24, 42, 78]}   # muestreados de referencias
 
 
 def glb(parts, name, cut=None):
@@ -76,7 +76,16 @@ if not det and 'cuerpo' in byname and 'cara' in byname:
     det['primer_plano_espalda'] = ((cx - 60, cy, bl[2] + 35), (cx + 60, bh[1] + 30, bl[2] + 130), [], (180, 6, 1, 0))
     if 'pelo' in byname:   # mechon trasero izquierdo que asoma sobre el borde de la cavidad (antes cortado en recta)
         det['primer_plano_punta_pelo'] = ((-85, 5, 190), (10, 95, 255), [], (200, 30, 1, 0))
-        det['primer_plano_punta_pelo_lateral'] = ((-85, 5, 190), (10, 95, 255), [], (245, 15, 1, 0))
+if 'escudo' in byname:
+    Ve = np.asarray(byname['escudo']['V']); ec = (Ve.min(0) + Ve.max(0)) / 2
+    det['primer_plano_escudo'] = (tuple(ec - [30, 30, 30]), tuple(ec + [30, 12, 30]), [], (27, 4, 1, 0))
+    # vista cenital del parche solo, apoyado plano (como sale de la impresora), para comparar con el PNG
+    pe = byname['escudo']; Vp_ = np.asarray(pe['V']); Fp_ = np.asarray(pe['F']); cp_ = np.asarray(pe['color'])
+    n_ = np.linalg.svd(Vp_ - Vp_.mean(0), full_matrices=False)[2][2]; fc_ = Vp_[Fp_].mean(1)
+    if ((fc_[cp_ == 4].mean(0) - fc_.mean(0)) @ n_) < 0: n_ = -n_          # la cara amarilla (relieve) hacia arriba
+    ev_ = np.array([0, 0, 1.0]) - n_[2] * n_; ev_ /= np.linalg.norm(ev_); eu_ = np.cross(ev_, n_)
+    Rl = np.stack([eu_, ev_, n_]); Vl = (Vp_ - ec) @ Rl.T
+    job('_esc.glb', [(Vl, pe['F'], pe['color'])], {'escudo_cenital': (0, 89.9, 1, 0)})
 for nm, (lo, hi, sal, view) in det.items():
     parts = [(p['V'] + off(p, set(sal)), p['F'], p['color'], p['V']) for p in P]
     job('_d_%s.glb' % nm, parts, {nm: view}, cut=(np.array(lo), np.array(hi)))

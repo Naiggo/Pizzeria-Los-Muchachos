@@ -4,7 +4,7 @@
   "ok": true,
   "result": {
     "task": {
-      "task_id": "01a25627-e95a-7319-b27a-318be0bdf9f4",
+      "task_id": "01a25cf5-a8ad-7302-8fba-5e13554d2371",
       "resource": "analyze-printability",
       "endpoint": "/openapi/v1/print/analyze",
       "type": "print-analyze",
@@ -12,10 +12,10 @@
       "status": "SUCCEEDED",
       "progress": 100,
       "preceding_tasks": null,
-      "created_at": 1796741786681,
-      "started_at": 1796741786703,
-      "finished_at": 1796741788773,
-      "expires_at": 1797000988773,
+      "created_at": 1796855934193,
+      "started_at": 1796855934210,
+      "finished_at": 1796855936158,
+      "expires_at": 1797115136158,
       "face_count": null,
       "consumed_credits": 0,
       "model_urls": {},
@@ -33,12 +33,12 @@
         "warning_count": 0,
         "metrics": {
           "is_watertight": true,
-          "volume": 629059.8838209409,
+          "volume": 628291.2986166128,
           "non_manifold_edges": 0,
           "degenerate_faces": 0,
           "holes": 0
         },
-        "evaluated_at": 1796741788306
+        "evaluated_at": 1796855935780
       },
       "task_error": null
     },
@@ -54,12 +54,12 @@
     "saved_json": null,
     "wait": {
       "timed_out": false,
-      "elapsed_seconds": 3.31,
+      "elapsed_seconds": 3.42,
       "polls": 2
     },
     "project": {
       "project_dir": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261207_204632_choppera-goku-boca_dd6b",
-      "snapshot": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261207_204632_choppera-goku-boca_dd6b/task_01a25627-e95a-7319-b27a-318be0bdf9f4.json",
+      "snapshot": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261207_204632_choppera-goku-boca_dd6b/task_01a25cf5-a8ad-7302-8fba-5e13554d2371.json",
       "stage": "analyze-printability",
       "action": "added",
       "index": {

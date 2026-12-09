@@ -4,14 +4,16 @@
    "num": 1,
    "nombre": "cuerpo",
    "exterior": {
-    "area_sobre_superficie_mm2": 53143.7,
-    "area_entre_0_01_y_1_mm_mm2": 214.7,
+    "area_sobre_superficie_mm2": 52337.2,
+    "area_entre_0_01_y_1_mm_mm2": 412.6,
     "desviacion_max_mm": 1.0
    },
    "filamento_base": "azul",
    "colores_mm2": {
-    "azul": 65094.9,
-    "amarillo": 10996.9
+    "blanco": 3151.7,
+    "azul": 60924.5,
+    "amarillo": 11309.1,
+    "azul claro": 788.4
    },
    "medidas_mm": [
     101.9,
@@ -19,10 +21,10 @@
     132.9
    ],
    "orientacion": "+Z",
-   "voladizo_mm2": 10996.3,
+   "voladizo_mm2": 11033.5,
    "soportes": "si (arbol)",
    "estanca": true,
-   "volumen_cm3": 629.1,
+   "volumen_cm3": 628.3,
    "entra_en_cama": true,
    "entra_hacia": null
   },
@@ -177,12 +179,41 @@
    "volumen_cm3": 18.4,
    "entra_en_cama": true,
    "entra_hacia": "-Z"
+  },
+  {
+   "num": 8,
+   "nombre": "escudo",
+   "exterior": {
+    "nota": "pieza vectorial, no sale de la malla original"
+   },
+   "filamento_base": "marino",
+   "colores_mm2": {
+    "amarillo": 497.2,
+    "marino": 1165.8
+   },
+   "medidas_mm": [
+    27.0,
+    32.0,
+    2.2
+   ],
+   "orientacion": "plano, cara del escudo arriba",
+   "voladizo_mm2": 0.0,
+   "soportes": "no",
+   "estanca": true,
+   "volumen_cm3": 1.1,
+   "entra_en_cama": true,
+   "entra_hacia": null
   }
  ],
  "validacion": {
   "piezas_no_estancas": [],
   "interferencias": [],
   "juego_min_mm": [
+   [
+    0.1,
+    "cuerpo",
+    "escudo"
+   ],
    [
     0.116,
     "cara",
@@ -192,11 +223,6 @@
     0.128,
     "cuerpo",
     "pelo"
-   ],
-   [
-    0.138,
-    "cuerpo",
-    "cara"
    ]
   ],
   "astillas_mm3": {
@@ -260,6 +286,15 @@
    },
    {
     "par": [
+     "cuerpo",
+     "escudo"
+    ],
+    "juego_min_mm": 0.1,
+    "vertices_bajo_0_1": 0,
+    "en_exterior": 0
+   },
+   {
+    "par": [
      "cara",
      "pelo"
     ],
@@ -275,7 +310,7 @@
    "largo_mm": 4.0
   },
   "volumen_figura_cm3": 1323.6,
-  "volumen_piezas_cm3": 1319.9
+  "volumen_piezas_cm3": 1320.2
  },
  "pernos": [
   {

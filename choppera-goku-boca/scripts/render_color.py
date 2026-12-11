@@ -20,7 +20,9 @@ def glb(parts, name, cut=None):
             F = F[keep]
             if np.ndim(k): k = np.asarray(k)[keep]
         m = trimesh.Trimesh(V, F, process=False)
-        vn = m.vertex_normals[F].reshape(-1, 3)
+        vn = m.vertex_normals[F]                   # normales suaves salvo en aristas vivas (> 35 grados): ahi, la de la cara
+        fn = m.face_normals[:, None, :]
+        vn = np.where(((vn * fn).sum(-1) < np.cos(np.radians(35)))[..., None], fn, vn).reshape(-1, 3)
         fc = lut[np.asarray(k, int)] if np.ndim(k) else np.tile(lut[k], (len(F), 1))
         Vs.append(V[F].reshape(-1, 3)); Fs.append(np.arange(3 * len(F)).reshape(-1, 3) + off); off += 3 * len(F)
         Cs.append(np.repeat(fc, 3, axis=0)); Ns.append(vn)

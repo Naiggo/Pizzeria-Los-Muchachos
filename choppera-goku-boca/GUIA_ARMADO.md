@@ -35,8 +35,9 @@ El mechón de atrás a la izquierda sobresale por encima del borde de la boca.
 
 Medidas: 245 mm de alto, para **el vaso de acero real: Ø100 mm recto, 160 mm de alto**.
 - Hueco: Ø101.5 mm parejo (0.75 mm de juego por lado), 152 mm de profundidad: el vaso asoma 8 mm.
-- Para que la pared llegue al mínimo con un vaso tan ancho, el cuerpo se infla hasta 24.7 mm (a la altura de la panza): la figura queda más gordita.
-- Regenerar con otras medidas: `--boca 100 --base 100 --alto 160 --alto-max 245`, y en `camiseta.py` `CAMISETA_X_TORSO=60 ESCUDO_X=41 ESCUDO_Z=98 ESCUDO_ALTO=35`.
+- La pared queda de 3.2 mm como mínimo (`--pared-color 3.2`). Donde el modelo original era más fino, el cuerpo se infla **solo en la dirección en que falta pared** (`--inflado angular`): sobre todo atrás y algo adelante. De frente conserva la silueta del Goku original (ver `renders/comparacion_gordura.png`: original, inflado parejo e inflado angular).
+- El asiento del escudo se recorta contra el hueco, para que no toque el vaso.
+- Regenerar: `--boca 100 --base 100 --alto 160 --alto-max 245 --inflado angular --pared-color 3.2`, y en `camiseta.py` `CAMISETA_X_TORSO=52 ESCUDO_X=36 ESCUDO_Z=98 ESCUDO_ALTO=34`.
 
 ## Estética de camiseta de Boca
 
@@ -66,7 +67,7 @@ Referencias: `referencias/escudo_cabj_clasico.png` y `referencias/camiseta_espal
   - Silueta, borde y línea interna con curvas suaves y simetría exacta (mitad derecha espejada).
   - Franja de bordes rectos.
   - Letras CABJ con esquinas vivas y chaflanes como el original, cada letra por separado, sin uniones entre letras (al menos 0.5 mm de amarillo entre ellas).
-- Mide **29.5 × 35 mm** y va en el pecho izquierdo, centrado en x 41, z 98, tapando el escudo esculpido del modelo.
+- Mide **29 × 34 mm** y va en el pecho izquierdo, centrado en x 36, z 98, tapando el escudo esculpido del modelo.
 - **Por capas:** base marino de 1.6 mm y relieve amarillo de 0.6 mm (borde, línea interna y franja), con CABJ calado (se ve el marino).
 - **Detalle mínimo de 0.5 mm:**
   - La línea amarilla interna mide 0.3 mm en la referencia: se dibuja de 0.5 mm parejo hacia adentro.
@@ -106,14 +107,14 @@ Colores muestreados de las referencias. Son los de `filament_colour` en los 3MF 
 
 | # | Pieza | Colores | Medidas impresas (mm) | Orientación | Soportes | Entra |
 |---|---|---|---|---|---|---|
-| 1 | cuerpo (con el hueco del vaso y el asiento del escudo) | azul + amarillo + blanco + azul claro (pintado) | 130 × 139 × 177 | acostado (−X) | sí (árbol): brazos y bolsillos | es la base |
-| 2 | cara | piel + blanco + negro (ojos y cejas) | 90 × 147 × 100 | dada vuelta (−Z) | sí (árbol) | desde arriba |
-| 3 | pelo | negro | 152 × 223 × 135 | parado | sí (árbol): mechones | desde arriba |
-| 4 | mano derecha | piel | 58 × 36 × 38 | de canto (+Y) | sí (árbol), pocos | desde adelante |
-| 5 | mano izquierda | piel | 31 × 30 × 48 | de canto (+Y) | sí (árbol), pocos | desde adelante |
+| 1 | cuerpo (con el hueco del vaso y el asiento del escudo) | azul + amarillo + blanco + azul claro (pintado) | 121 × 129 × 145 | acostado (+X) | sí (árbol): brazos y bolsillos | es la base |
+| 2 | cara | piel + blanco + negro (ojos y cejas) | 77 × 142 × 82 | dada vuelta (−Z) | mínimos | desde arriba |
+| 3 | pelo | negro | 149 × 223 × 125 | parado | sí (árbol): mechones | desde arriba |
+| 4 | mano izquierda | piel | 25 × 29 × 40 | de costado (−X) | sí (árbol), pocos | desde adelante |
+| 5 | mano derecha | piel | 41 × 35 × 26 | de canto (+Y) | sí (árbol), pocos | desde adelante |
 | 6 | suela derecha | amarillo | 52 × 15 × 66 | de canto (+Y) | mínimos | desde abajo |
 | 7 | suela izquierda | amarillo | 52 × 15 × 65 | de canto (+Y) | mínimos | desde abajo |
-| 8 | escudo (parche) | marino + amarillo (relieve de 0.6 mm) | 29.5 × 35 × 2.2 | plano, cara arriba | no | se pega en su asiento del pecho |
+| 8 | escudo (parche) | marino + amarillo (relieve de 0.6 mm) | 29 × 34 × 2.2 | plano, cara arriba | no | se pega en su asiento del pecho |
 
 - La orientación de cada 3MF ya es la de impresión.
 - Todas las piezas entran en la cama de la P2S (256 mm).

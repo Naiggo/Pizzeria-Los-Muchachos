@@ -4,27 +4,27 @@
    "num": 1,
    "nombre": "cuerpo",
    "exterior": {
-    "area_sobre_superficie_mm2": 72038.0,
-    "area_entre_0_01_y_1_mm_mm2": 2619.9,
-    "desviacion_max_mm": 0.996
+    "area_sobre_superficie_mm2": 60184.9,
+    "area_entre_0_01_y_1_mm_mm2": 2067.0,
+    "desviacion_max_mm": 0.998
    },
    "filamento_base": "azul",
    "colores_mm2": {
-    "blanco": 3266.9,
-    "azul": 89081.0,
-    "amarillo": 12649.7,
-    "azul claro": 1045.1
+    "blanco": 3185.4,
+    "azul": 76527.3,
+    "amarillo": 11383.6,
+    "azul claro": 1017.4
    },
    "medidas_mm": [
-    130.1,
-    138.9,
-    177.0
+    121.1,
+    129.5,
+    144.9
    ],
-   "orientacion": "-X",
-   "voladizo_mm2": 14075.3,
+   "orientacion": "+X",
+   "voladizo_mm2": 13497.1,
    "soportes": "si (arbol)",
    "estanca": true,
-   "volumen_cm3": 754.3,
+   "volumen_cm3": 488.3,
    "entra_en_cama": true,
    "entra_hacia": null
   },
@@ -32,26 +32,26 @@
    "num": 2,
    "nombre": "cara",
    "exterior": {
-    "area_sobre_superficie_mm2": 15501.8,
-    "area_entre_0_01_y_1_mm_mm2": 114.8,
-    "desviacion_max_mm": 0.988
+    "area_sobre_superficie_mm2": 13913.9,
+    "area_entre_0_01_y_1_mm_mm2": 92.8,
+    "desviacion_max_mm": 0.998
    },
    "filamento_base": "piel",
    "colores_mm2": {
-    "blanco": 704.0,
-    "piel": 33128.7,
-    "negro": 1036.1
+    "blanco": 674.3,
+    "piel": 26462.8,
+    "negro": 998.7
    },
    "medidas_mm": [
-    90.1,
-    146.7,
-    99.6
+    76.5,
+    141.6,
+    82.3
    ],
    "orientacion": "-Z",
-   "voladizo_mm2": 2370.5,
-   "soportes": "si (arbol)",
+   "voladizo_mm2": 1103.9,
+   "soportes": "minimos (arbol, solo en voladizos)",
    "estanca": true,
-   "volumen_cm3": 124.9,
+   "volumen_cm3": 72.2,
    "entra_en_cama": true,
    "entra_hacia": "+Z"
   },
@@ -59,96 +59,96 @@
    "num": 3,
    "nombre": "pelo",
    "exterior": {
-    "area_sobre_superficie_mm2": 63506.3,
-    "area_entre_0_01_y_1_mm_mm2": 3602.4,
-    "desviacion_max_mm": 0.552
+    "area_sobre_superficie_mm2": 53567.4,
+    "area_entre_0_01_y_1_mm_mm2": 1783.7,
+    "desviacion_max_mm": 0.967
    },
    "filamento_base": "negro",
    "colores_mm2": {
-    "negro": 86008.7
+    "negro": 75621.8
    },
    "medidas_mm": [
-    152.1,
+    148.8,
     222.9,
-    134.6
+    124.8
    ],
    "orientacion": "+Z",
-   "voladizo_mm2": 8424.3,
+   "voladizo_mm2": 6915.3,
    "soportes": "si (arbol)",
    "estanca": true,
-   "volumen_cm3": 587.8,
+   "volumen_cm3": 412.0,
    "entra_en_cama": true,
    "entra_hacia": "+Z"
   },
   {
    "num": 4,
-   "nombre": "mano_derecha",
+   "nombre": "mano_izquierda",
    "exterior": {
-    "area_sobre_superficie_mm2": 1749.4,
-    "area_entre_0_01_y_1_mm_mm2": 61.0,
-    "desviacion_max_mm": 0.977
+    "area_sobre_superficie_mm2": 1016.1,
+    "area_entre_0_01_y_1_mm_mm2": 54.9,
+    "desviacion_max_mm": 0.965
    },
    "filamento_base": "piel",
    "colores_mm2": {
-    "piel": 4492.1
+    "piel": 2742.0
    },
    "medidas_mm": [
-    58.0,
-    35.8,
-    38.0
+    24.8,
+    28.8,
+    39.8
    ],
-   "orientacion": "+Y",
-   "voladizo_mm2": 327.6,
+   "orientacion": "-X",
+   "voladizo_mm2": 260.0,
    "soportes": "si (arbol)",
    "estanca": true,
-   "volumen_cm3": 15.7,
+   "volumen_cm3": 6.9,
    "entra_en_cama": true,
-   "entra_hacia": "+X"
+   "entra_hacia": "-X"
   },
   {
    "num": 5,
-   "nombre": "mano_izquierda",
+   "nombre": "mano_derecha",
    "exterior": {
-    "area_sobre_superficie_mm2": 1470.0,
-    "area_entre_0_01_y_1_mm_mm2": 0.1,
-    "desviacion_max_mm": 0.776
+    "area_sobre_superficie_mm2": 1119.8,
+    "area_entre_0_01_y_1_mm_mm2": 28.8,
+    "desviacion_max_mm": 0.979
    },
    "filamento_base": "piel",
    "colores_mm2": {
-    "piel": 3603.8
+    "piel": 3033.9
    },
    "medidas_mm": [
-    31.3,
-    30.2,
-    48.2
+    40.6,
+    35.4,
+    26.1
    ],
    "orientacion": "+Y",
-   "voladizo_mm2": 238.9,
+   "voladizo_mm2": 253.0,
    "soportes": "si (arbol)",
    "estanca": true,
-   "volumen_cm3": 11.5,
+   "volumen_cm3": 8.4,
    "entra_en_cama": true,
-   "entra_hacia": "-Y"
+   "entra_hacia": "+X"
   },
   {
    "num": 6,
    "nombre": "suela_derecha",
    "exterior": {
-    "area_sobre_superficie_mm2": 3562.1,
+    "area_sobre_superficie_mm2": 3574.7,
     "area_entre_0_01_y_1_mm_mm2": 0.0,
-    "desviacion_max_mm": 0.018
+    "desviacion_max_mm": 0.024
    },
    "filamento_base": "amarillo",
    "colores_mm2": {
-    "amarillo": 6269.3
+    "amarillo": 6281.9
    },
    "medidas_mm": [
     51.8,
-    14.8,
+    14.7,
     65.6
    ],
    "orientacion": "+Y",
-   "voladizo_mm2": 173.9,
+   "voladizo_mm2": 178.5,
    "soportes": "minimos (arbol, solo en voladizos)",
    "estanca": true,
    "volumen_cm3": 18.5,
@@ -159,13 +159,13 @@
    "num": 7,
    "nombre": "suela_izquierda",
    "exterior": {
-    "area_sobre_superficie_mm2": 3556.0,
+    "area_sobre_superficie_mm2": 3562.1,
     "area_entre_0_01_y_1_mm_mm2": 0.1,
-    "desviacion_max_mm": 0.025
+    "desviacion_max_mm": 0.014
    },
    "filamento_base": "amarillo",
    "colores_mm2": {
-    "amarillo": 6253.5
+    "amarillo": 6262.2
    },
    "medidas_mm": [
     52.2,
@@ -173,7 +173,7 @@
     65.5
    ],
    "orientacion": "+Y",
-   "voladizo_mm2": 161.5,
+   "voladizo_mm2": 166.9,
    "soportes": "minimos (arbol, solo en voladizos)",
    "estanca": true,
    "volumen_cm3": 18.4,
@@ -188,12 +188,12 @@
    },
    "filamento_base": "marino",
    "colores_mm2": {
-    "amarillo": 549.5,
-    "marino": 1397.0
+    "amarillo": 527.9,
+    "marino": 1321.9
    },
    "medidas_mm": [
-    29.5,
-    35.0,
+    28.7,
+    34.0,
     2.2
    ],
    "orientacion": "plano, cara del escudo arriba",
@@ -215,18 +215,18 @@
     "escudo"
    ],
    [
-    0.105,
+    0.131,
     "cuerpo",
     "pelo"
    ],
    [
-    0.135,
+    0.134,
     "cara",
     "pelo"
    ]
   ],
   "astillas_mm3": {
-   "cara": 2.68
+   "cuerpo": -0.0
   },
   "juego_interfaces_mm": 0.17,
   "juego_por_junta": [
@@ -235,7 +235,7 @@
      "cuerpo",
      "cara"
     ],
-    "juego_min_mm": 0.156,
+    "juego_min_mm": 0.155,
     "vertices_bajo_0_1": 0,
     "en_exterior": 0
    },
@@ -244,16 +244,7 @@
      "cuerpo",
      "pelo"
     ],
-    "juego_min_mm": 0.168,
-    "vertices_bajo_0_1": 0,
-    "en_exterior": 0
-   },
-   {
-    "par": [
-     "cuerpo",
-     "mano_derecha"
-    ],
-    "juego_min_mm": 0.161,
+    "juego_min_mm": 0.155,
     "vertices_bajo_0_1": 0,
     "en_exterior": 0
    },
@@ -262,7 +253,16 @@
      "cuerpo",
      "mano_izquierda"
     ],
-    "juego_min_mm": 0.166,
+    "juego_min_mm": 0.158,
+    "vertices_bajo_0_1": 0,
+    "en_exterior": 0
+   },
+   {
+    "par": [
+     "cuerpo",
+     "mano_derecha"
+    ],
+    "juego_min_mm": 0.168,
     "vertices_bajo_0_1": 0,
     "en_exterior": 0
    },
@@ -298,7 +298,7 @@
      "cara",
      "pelo"
     ],
-    "juego_min_mm": 0.161,
+    "juego_min_mm": 0.16,
     "vertices_bajo_0_1": 0,
     "en_exterior": 0
    }
@@ -309,8 +309,8 @@
    "holgura_radial_mm": 0.2,
    "largo_mm": 4.0
   },
-  "volumen_figura_cm3": 1536.7,
-  "volumen_piezas_cm3": 1532.4
+  "volumen_figura_cm3": 1028.6,
+  "volumen_piezas_cm3": 1026.0
  },
  "pernos": [
   {
@@ -335,22 +335,22 @@
   },
   {
    "de": "cuerpo",
-   "a": "mano_izquierda",
-   "diametro": 3.5
-  },
-  {
-   "de": "cuerpo",
-   "a": "mano_izquierda",
-   "diametro": 3.5
-  },
-  {
-   "de": "cuerpo",
    "a": "mano_derecha",
    "diametro": 3.5
   },
   {
    "de": "cuerpo",
    "a": "mano_derecha",
+   "diametro": 3.5
+  },
+  {
+   "de": "cuerpo",
+   "a": "mano_izquierda",
+   "diametro": 3.5
+  },
+  {
+   "de": "cuerpo",
+   "a": "mano_izquierda",
    "diametro": 3.5
   },
   {
@@ -394,12 +394,12 @@
    "sale_hacia": "-Z"
   },
   {
-   "pieza": "mano_izquierda",
-   "sale_hacia": "-Y"
-  },
-  {
    "pieza": "mano_derecha",
    "sale_hacia": "+X"
+  },
+  {
+   "pieza": "mano_izquierda",
+   "sale_hacia": "-X"
   },
   {
    "pieza": "pelo",

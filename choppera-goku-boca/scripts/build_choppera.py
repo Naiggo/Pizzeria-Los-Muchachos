@@ -40,6 +40,7 @@ ap.add_argument('--encastre-holgura', type=float, default=0.2)
 ap.add_argument('--encastre-pollera', type=float, default=2.0, help='espesor de la pared externa de la pieza de abajo en el encastre (incluye holgura)')
 ap.add_argument('--pared-encastre', type=float, default=5.0, help='pared minima alrededor del vaso en la zona de cada corte')
 ap.add_argument('--por-color', action='store_true', help='cada color es una pieza aparte (estructurales + incrustaciones + escudo)')
+ap.add_argument('--inflado', choices=['radial', 'angular'], default='radial', help='radial: se infla igual en toda la vuelta (lo que falte en el punto mas fino); angular: solo donde falta pared, segun el angulo (no ensancha costados ni brazos)')
 ap.add_argument('--pared-color', type=float, default=4.8, help='pared minima alrededor del vaso en modo por color (rebaje de incrustacion + 1.6 + juego)')
 ap.add_argument('--voxel', type=float, default=0.5, help='por color: lado del voxel para separar piezas estructurales (mm)')
 ap.add_argument('--suavizado', type=float, default=0.8, help='por color: sigma del suavizado de las interfaces (en voxeles)')
@@ -184,9 +185,33 @@ if (A.alto_max and margin < 0) or A.partes or A.por_color:
     step = zs[1] - zs[0]
     delta = ndimage.maximum_filter1d(delta, int(round(8 / (step * sz))) | 1)
     delta = ndimage.gaussian_filter1d(delta, 4 / (step * sz))
-    dz = np.interp(V[:, 2], zr, delta, left=0, right=0)
     rho = np.hypot(V[:, 0] - ax, V[:, 1] - ay)
-    R = Rz(V[:, 2]); b = 3 * dz + 6
+    R = Rz(V[:, 2])
+    if A.inflado == 'angular':
+        # deficit por altura y angulo: rayo desde el eje hasta el primer borde exterior de cada seccion
+        from shapely.geometry import LineString
+        NA = 72; th = np.arange(NA) * 2 * np.pi / NA; P0 = Point(cx, cy)
+        Dz = np.zeros((len(zs), NA))
+        for i in np.nonzero(act)[0]:
+            q = next((q for q in secs[i] if q.contains(P0)), None)
+            if q is None: continue
+            for j, t in enumerate(th):
+                ray = LineString([(cx, cy), (cx + 50 * np.cos(t), cy + 50 * np.sin(t))])
+                x_ = ray.intersection(q.exterior)
+                pts = [g for g in getattr(x_, 'geoms', [x_]) if not g.is_empty]
+                r_ = min(P0.distance(g) for g in pts) * sxy if pts else 0.0
+                Dz[i, j] = max(0.0, Rz(zr[i]) + 0.4 - r_)
+        nth = 3                                        # +-15 grados
+        Dz = ndimage.maximum_filter(Dz, size=(int(round(8 / (step * sz))) | 1, 2 * nth + 1), mode=('nearest', 'wrap'))
+        Dz = ndimage.gaussian_filter(Dz, sigma=(4 / (step * sz), 2), mode=('nearest', 'wrap'))
+        tv = np.mod(np.arctan2(V[:, 1] - ay, V[:, 0] - ax), 2 * np.pi) / (2 * np.pi / NA)
+        zi = np.interp(V[:, 2], zr, np.arange(len(zr)), left=-1, right=-1)
+        ok_ = zi >= 0; zi = np.clip(zi, 0, len(zr) - 1.001); z0 = zi.astype(int); fz = zi - z0
+        t0 = np.floor(tv).astype(int) % NA; t1 = (t0 + 1) % NA; ft = tv - np.floor(tv)
+        dz = ((1 - fz) * ((1 - ft) * Dz[z0, t0] + ft * Dz[z0, t1]) + fz * ((1 - ft) * Dz[z0 + 1, t0] + ft * Dz[z0 + 1, t1])) * ok_
+        b = 2 * dz + 6; delta = Dz.max(1)
+    else:
+        dz = np.interp(V[:, 2], zr, delta, left=0, right=0); b = 3 * dz + 6
     w = np.clip((R + b - rho) / b, 0, 1)            # 1 dentro de R, baja lineal a 0 en R+b (monotono)
     push = dz * w
     ux = (V[:, 0] - ax) / np.maximum(rho, 1e-9); uy = (V[:, 1] - ay) / np.maximum(rho, 1e-9)

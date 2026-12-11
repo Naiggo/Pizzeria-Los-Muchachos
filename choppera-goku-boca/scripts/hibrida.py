@@ -129,6 +129,10 @@ if PARCHE:
     plat = mk(PZ['plataforma_V'], PZ['plataforma_F']); reb = mk(PZ['rebaje_V'], PZ['rebaje_F'])
     otros = M.Manifold.batch_boolean([SM[k_] for k_ in SM if k_ != pc.CUERPO], M.OpType.Add)
     plat = plat - otros
+    if 'z_bot' in S:   # el asiento no puede entrar en el hueco del vaso (con el cuerpo inflado la pared del pecho es fina)
+        rb_ = A.base / 2 + A.holgura; rm_ = A.boca / 2 + A.holgura
+        cono = M.Manifold.cylinder(A.alto + 40, rb_, rb_ + (rm_ - rb_) * (A.alto + 40) / A.alto, 256).translate((S['ax'], S['ay'], S['z_bot']))
+        plat = plat - cono
     SM[pc.CUERPO] = (SM[pc.CUERPO] + plat) - reb
     Vk, Fk, st = limpiar(*pc.mesh_arrays(SM[pc.CUERPO]))
     if st == M.Error.NoError: SM[pc.CUERPO] = M.Manifold(M.Mesh(Vk.astype(np.float32), Fk.astype(np.uint32)))

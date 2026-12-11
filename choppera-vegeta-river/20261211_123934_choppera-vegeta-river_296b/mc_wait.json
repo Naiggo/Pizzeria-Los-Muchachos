@@ -1,0 +1,22 @@
+{
+  "resource": "multi-color-print",
+  "id": "01a26520-cd1b-72e1-98bd-38c983680226",
+  "status": "SUCCEEDED",
+  "type": "print-multi-color",
+  "progress": 100,
+  "created_at": 1796992978241,
+  "finished_at": 1796992997453,
+  "model_urls": {
+    "3mf": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26520-cd1b-72e1-98bd-38c983680226/output/model.3mf?Expires=1797252197&Signature=Zq9pUg0jDiXLKmpyKPzqfs~gdvQaSJ7KYohwG~~e7bCc9d9~bGpYvs0I-WVL6wpH67EvAgiWVHJzOQsoVROGRQ5VkG9FFTgD7Fo1O9vjqdDaIP5pZXByJsLnZiqCxySTCPaKdBHaMjhc7f1RfIcGPk8VsAIBNBq2hR9Zb-fYEoif8RUnhXCMyVGzuNuL9Ct09GwOCI0rsJDYGFYj~iBuxlVg618zJ~-IWoXBRQ5V75igBC9-f6qs5cm7jEf0JTFBEtIqmLu7wltAboJ4~RawkZ5HUsvpw4Am4vy-Hw6WIx363~O5C7kWNd4n26YAUoqMQye7idjoqWiyEHOYRP2eEQ__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "",
+  "elapsed_seconds": 25.95,
+  "_notice": {
+    "update": {
+      "current": "0.4.0",
+      "latest": "1.0.1",
+      "message": "meshy-cli 1.0.1 available (current 0.4.0), run: npm i -g meshy-cli@latest",
+      "command": "npm i -g meshy-cli@latest"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "01a2651d-db84-765b-996f-acac2cbdb6d2",
+  "type": "text-to-3d-preview",
+  "mode": "preview",
+  "name": "",
+  "model_type": "standard",
+  "seed": 3925887585,
+  "prompt": "Chibi collectible figure designed as a can holder beer mug, Vegeta from Dragon Ball style character with tall black flame-shaped spiky hair swept straight up with a sharp widow's peak, proud arrogant scowl, stern frowning eyebrows. Body is a short stout cylinder shape, wearing a white zip-up tracksuit jacket of River Plate with a wide red diagonal sash band across the chest, red collar and red cuffs, club shield on chest, hands in pockets, short legs with white sneakers with red soles. Perfectly flat circular top opening, wide cylindrical torso, stable flat base, smooth vinyl toy, front facing, symmetrical",
+  "texture_prompt": "",
+  "texture_image_url": "",
+  "status": "SUCCEEDED",
+  "created_at": 1796992787308,
+  "progress": 100,
+  "started_at": 1796992787317,
+  "finished_at": 1796992828606,
+  "model_urls": {
+    "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651d-db84-765b-996f-acac2cbdb6d2/output/model.glb?Expires=4950547200&Signature=H9PNdKj9z77iQHylMHzCD~9NoEaR-J5LnWdPw2B5MOOXkR8kuNto-oCP6DVkmcxCXy7mtSyJWXGlUPpUwZN44HT2i6N7fIxEwC34~7Rnh--NKPAgcX~wJ264FahylCRhufaid8dgbte3xC6P5xalwhgOdyVEWz74j2SefnxAaz42X3JTzH9WPdfKGh~XxRyTUt4eu1FGp1mjOHCecjB5WfrcuzYvuMCZeNMDs69JQtQtqo29q-SnMksL7ZrWTHMmcnm0MZPbOC8BsnBb41D4YSQBtCHAgEXoaiNI7xlbbBo5Oq~0WcPO7Gf3izfOgfktQlzXezFdq1AuE8~ACQkJgw__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651d-db84-765b-996f-acac2cbdb6d2/output/preview.png?Expires=4950547200&Signature=daT2ydCeNEM7sjlxgTgqz42XVlf2y9~ham-CDusbaEXQMOkcgLLMUeCbPbMhKsPR5ZPDytzMFxV02yVOmgd6GzpOA7MPFYnC1qcxZSoSpBMwFIVmJUUWwbj4v9J9NSC7uf7VnUS5Fmeir4s8NMb~PP1VnnTbe7wx3g~EccoMKPia11BrdHhi06TmjQweoSSQ66Cj1~SYrqxH1c1K1hjTrxgqbd9dBwnj6ARBSczFVdb1UdGFOn41sZ9OGbbWxM2VZF7UZB1EOvR-qRDeUKxzmb3wl2V3bEfaPnIgcE5FD6IynceHywe-OSoS7r65pvOTUXwZb0wiX0gY5Uk4GY0lSA__&Key-Pair-Id=K1VGYTHIYLM9UM",
+  "texture_urls": [],
+  "consumed_credits": 20,
+  "task_error": null,
+  "expires_at": null,
+  "input": {
+    "mode": "preview",
+    "prompt": "Chibi collectible figure designed as a can holder beer mug, Vegeta from Dragon Ball style character with tall black flame-shaped spiky hair swept straight up with a sharp widow's peak, proud arrogant scowl, stern frowning eyebrows. Body is a short stout cylinder shape, wearing a white zip-up tracksuit jacket of River Plate with a wide red diagonal sash band across the chest, red collar and red cuffs, club shield on chest, hands in pockets, short legs with white sneakers with red soles. Perfectly flat circular top opening, wide cylindrical torso, stable flat base, smooth vinyl toy, front facing, symmetrical",
+    "target_formats": [
+      "glb"
+    ]
+  },
+  "output": {
+    "seed": 3925887585,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651d-db84-765b-996f-acac2cbdb6d2/output/model.glb?Expires=4950547200&Signature=H9PNdKj9z77iQHylMHzCD~9NoEaR-J5LnWdPw2B5MOOXkR8kuNto-oCP6DVkmcxCXy7mtSyJWXGlUPpUwZN44HT2i6N7fIxEwC34~7Rnh--NKPAgcX~wJ264FahylCRhufaid8dgbte3xC6P5xalwhgOdyVEWz74j2SefnxAaz42X3JTzH9WPdfKGh~XxRyTUt4eu1FGp1mjOHCecjB5WfrcuzYvuMCZeNMDs69JQtQtqo29q-SnMksL7ZrWTHMmcnm0MZPbOC8BsnBb41D4YSQBtCHAgEXoaiNI7xlbbBo5Oq~0WcPO7Gf3izfOgfktQlzXezFdq1AuE8~ACQkJgw__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651d-db84-765b-996f-acac2cbdb6d2/output/preview.png?Expires=4950547200&Signature=daT2ydCeNEM7sjlxgTgqz42XVlf2y9~ham-CDusbaEXQMOkcgLLMUeCbPbMhKsPR5ZPDytzMFxV02yVOmgd6GzpOA7MPFYnC1qcxZSoSpBMwFIVmJUUWwbj4v9J9NSC7uf7VnUS5Fmeir4s8NMb~PP1VnnTbe7wx3g~EccoMKPia11BrdHhi06TmjQweoSSQ66Cj1~SYrqxH1c1K1hjTrxgqbd9dBwnj6ARBSczFVdb1UdGFOn41sZ9OGbbWxM2VZF7UZB1EOvR-qRDeUKxzmb3wl2V3bEfaPnIgcE5FD6IynceHywe-OSoS7r65pvOTUXwZb0wiX0gY5Uk4GY0lSA__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "alpha_thumbnail_url": null,
+    "texture_urls": [],
+    "face_count": 1764588
+  }
+}

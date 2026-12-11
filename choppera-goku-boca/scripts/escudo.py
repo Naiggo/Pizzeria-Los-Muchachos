@@ -14,7 +14,7 @@ from PIL import Image
 from scipy import ndimage
 import manifold3d as M
 
-ALTO = 32.0; BASE = 1.6; RELIEVE = 0.6
+ALTO = float(os.environ.get("ESCUDO_ALTO", 32.0)); BASE = 1.6; RELIEVE = 0.6
 ANCHO_MIN = 0.5          # rasgo minimo imprimible (boquilla 0.4)
 LINEA = 0.5              # ancho de la linea amarilla interna (original ~0.3-0.45 mm a esta escala)
 SEP_LETRAS = 0.5         # amarillo minimo entre letras

@@ -15,10 +15,10 @@ FUENTE = os.path.join(here, 'fuentes', 'Teko-SemiBold.ttf')
 # alturas (mm, z de la figura). Proporciones tomadas de la camiseta (franja 174 px, filete 28 px, numero 328 px)
 Z_DOBLADILLO = 50.5                     # por debajo queda el dobladillo amarillo
 FRANJA = (68.0, 81.0); FILETE = 2.0     # amarillo 13 mm, filetes de 2 mm (>= 1.2 mm impreso)
-X_TORSO = 44.0                          # |x| del torso (afuera estan los brazos con sus rayas)
+X_TORSO = float(os.environ.get("CAMISETA_X_TORSO", 44.0))   # |x| del torso (afuera estan los brazos con sus rayas); vaso de 100 mm (cuerpo inflado): 60
 CIERRE = (2.5, 5.5)                     # cierre delantero (centro x, semiancho): se deja como esta
 ESPALDA = dict(xeneize=(110.0, 4.0), nombre=(95.0, 8.0), numero=(63.7, 24.2), la12=(55.7, 6.0))
-ESCUDO_C = (30.0, 101.0)                # centro (x, z) del escudo en el pecho izquierdo
+ESCUDO_C = (float(os.environ.get("ESCUDO_X", 30.0)), float(os.environ.get("ESCUDO_Z", 101.0)))   # centro (x, z) del escudo en el pecho izquierdo (vaso de 100 mm: 41, 98)
 
 # "9" dibujado con el estilo del "5" de la camiseta (trazo recto, bajada diagonal con pie). Unidades: alto = 1, y hacia abajo
 NUEVE = [(0.022, 0), (0.548, 0), (0.547, 0.308), (0.515, 0.425), (0.444, 0.589), (0.312, 0.795), (0.174, 0.944), (0.173, 0.999),

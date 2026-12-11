@@ -21,7 +21,7 @@ Archivos:
 - **Superficie:** el exterior de cada pieza es la superficie lisa original del modelo (malla densa de 1.7 M caras, la misma de `choppera_goku_boca_vaso-provisorio.3mf`).
   - Los cortes entre piezas solo definen las juntas internas.
   - La pintura sale cara por cara de esa misma malla.
-- **Análisis de Meshy:** informes en `choppera_goku_boca_hibrida/meshy/`.
+- **Análisis de Meshy:** los informes anteriores eran de la versión para el vaso provisorio y se sacaron; la validación propia (piezas cerradas, sin choques, juegos) está en `reporte.json`.
 
 ### Mechón trasero sobre el borde
 
@@ -33,7 +33,10 @@ El mechón de atrás a la izquierda sobresale por encima del borde de la boca.
 - La grilla de cortes se amplía 8 mm (`HIB_PAD`), para que no recorte la punta doblada en plano.
 - Por encima del borde no queda ningún corte recto.
 
-Medidas: 245 mm de alto, para el vaso provisorio (boca Ø85, base Ø70, alto 140 mm).
+Medidas: 245 mm de alto, para **el vaso de acero real: Ø100 mm recto, 160 mm de alto**.
+- Hueco: Ø101.5 mm parejo (0.75 mm de juego por lado), 152 mm de profundidad: el vaso asoma 8 mm.
+- Para que la pared llegue al mínimo con un vaso tan ancho, el cuerpo se infla hasta 24.7 mm (a la altura de la panza): la figura queda más gordita.
+- Regenerar con otras medidas: `--boca 100 --base 100 --alto 160 --alto-max 245`, y en `camiseta.py` `CAMISETA_X_TORSO=60 ESCUDO_X=41 ESCUDO_Z=98 ESCUDO_ALTO=35`.
 
 ## Estética de camiseta de Boca
 
@@ -59,15 +62,16 @@ Referencias: `referencias/escudo_cabj_clasico.png` y `referencias/camiseta_espal
 - Lámina: `renders/tipografia_comparacion.png`.
 
 **Escudo:** es una pieza aparte, el parche `08_escudo.3mf`.
-- Vectorizado desde el PNG:
-  - Contornos subpixel a 4× y simetría izquierda/derecha (salvo las letras).
-  - Letras CABJ trazadas de la imagen.
-- Mide **27 × 32 mm** y va en el pecho izquierdo, centrado en x 30, z 101.
+- Vector limpio desde el PNG (`escudo.py`, potrace):
+  - Silueta, borde y línea interna con curvas suaves y simetría exacta (mitad derecha espejada).
+  - Franja de bordes rectos.
+  - Letras CABJ con esquinas vivas y chaflanes como el original, cada letra por separado, sin uniones entre letras (al menos 0.5 mm de amarillo entre ellas).
+- Mide **29.5 × 35 mm** y va en el pecho izquierdo, centrado en x 41, z 98, tapando el escudo esculpido del modelo.
 - **Por capas:** base marino de 1.6 mm y relieve amarillo de 0.6 mm (borde, línea interna y franja), con CABJ calado (se ve el marino).
 - **Detalle mínimo de 0.5 mm:**
-  - La línea amarilla interna medía 0.3 mm en la referencia. Se ensanchó a 0.6 mm, a costa de la línea marino, que queda en 0.7 mm o más.
-  - Los ojos de la A y la B se abrieron a 0.6 mm.
-- **Fidelidad:** contra el PNG da IoU 0.997 en la silueta y 0.85 en el amarillo. La diferencia es sobre todo la línea ensanchada. Ver `renders/escudo_vector_vs_png.png` y `renders/hibrida_escudo_cenital.png`.
+  - La línea amarilla interna mide 0.3 mm en la referencia: se dibuja de 0.5 mm parejo hacia adentro.
+  - Los ojos de la A y la B, a 0.5 mm como mínimo.
+- **Fidelidad:** ver `renders/escudo_vector_vs_png.png` y `renders/hibrida_escudo_cenital.png`.
 - **Montaje:** el pecho es un barril y cae 11 mm en el ancho del escudo, así que un parche plano no apoya.
   - El cuerpo lleva un **asiento plano** con un labio de 1 mm alrededor, y un rebaje con 0.15 mm de juego lateral y 0.1 mm de fondo.
   - El parche queda 1 mm encastrado en su marco y sobresale ~1 mm del pecho en el centro.
@@ -102,14 +106,14 @@ Colores muestreados de las referencias. Son los de `filament_colour` en los 3MF 
 
 | # | Pieza | Colores | Medidas impresas (mm) | Orientación | Soportes | Entra |
 |---|---|---|---|---|---|---|
-| 1 | cuerpo (con el hueco del vaso y el asiento del escudo) | azul + amarillo + blanco + azul claro (pintado) | 102 × 140 × 133 | parado, boca arriba | sí (árbol): brazos y bolsillos | es la base |
-| 2 | mano derecha | piel | 30 × 22 × 34 | dada vuelta (−Z) | sí (árbol), pocos | desde adelante |
-| 3 | cara | piel + blanco + negro (ojos y cejas) | 82 × 123 × 98 | dada vuelta (−Z) | mínimos | desde arriba |
-| 4 | pelo | negro | 126 × 223 × 131 | parado | sí (árbol): mechones | desde arriba |
-| 5 | mano izquierda | piel | 27 × 20 × 27 | dada vuelta (−Z) | mínimos | desde adelante |
+| 1 | cuerpo (con el hueco del vaso y el asiento del escudo) | azul + amarillo + blanco + azul claro (pintado) | 130 × 139 × 177 | acostado (−X) | sí (árbol): brazos y bolsillos | es la base |
+| 2 | cara | piel + blanco + negro (ojos y cejas) | 90 × 147 × 100 | dada vuelta (−Z) | sí (árbol) | desde arriba |
+| 3 | pelo | negro | 152 × 223 × 135 | parado | sí (árbol): mechones | desde arriba |
+| 4 | mano derecha | piel | 58 × 36 × 38 | de canto (+Y) | sí (árbol), pocos | desde adelante |
+| 5 | mano izquierda | piel | 31 × 30 × 48 | de canto (+Y) | sí (árbol), pocos | desde adelante |
 | 6 | suela derecha | amarillo | 52 × 15 × 66 | de canto (+Y) | mínimos | desde abajo |
 | 7 | suela izquierda | amarillo | 52 × 15 × 65 | de canto (+Y) | mínimos | desde abajo |
-| 8 | escudo (parche) | marino + amarillo (relieve de 0.6 mm) | 27 × 32 × 2.2 | plano, cara arriba | no | se pega en su asiento del pecho |
+| 8 | escudo (parche) | marino + amarillo (relieve de 0.6 mm) | 29.5 × 35 × 2.2 | plano, cara arriba | no | se pega en su asiento del pecho |
 
 - La orientación de cada 3MF ya es la de impresión.
 - Todas las piezas entran en la cama de la P2S (256 mm).

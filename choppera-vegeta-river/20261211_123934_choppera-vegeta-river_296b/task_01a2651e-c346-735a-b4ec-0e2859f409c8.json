@@ -1,0 +1,63 @@
+{
+  "id": "01a2651e-c346-735a-b4ec-0e2859f409c8",
+  "type": "text-to-3d-refine",
+  "mode": "refine",
+  "name": "",
+  "model_type": "standard",
+  "seed": 410823861,
+  "prompt": "Chibi collectible figure designed as a can holder beer mug, Vegeta from Dragon Ball style character with tall black flame-shaped spiky hair swept straight up with a sharp widow's peak, proud arrogant scowl, stern frowning eyebrows. Body is a short stout cylinder shape, wearing a white zip-up tracksuit jacket of River Plate with a wide red diagonal sash band across the chest, red collar and red cuffs, club shield on chest, hands in pockets, short legs with white sneakers with red soles. Perfectly flat circular top opening, wide cylindrical torso, stable flat base, smooth vinyl toy, front facing, symmetrical",
+  "texture_prompt": "Glossy vinyl toy colors. Jet black spiky hair, light peach skin, black eyes and eyebrows. Jacket pure white with a wide bright red diagonal sash band across the chest from the right shoulder to the left hip, red collar, red cuffs, white shield emblem with red band on chest. White sneakers with red soles. Flat solid colors, no gradients",
+  "texture_image_url": "",
+  "status": "SUCCEEDED",
+  "created_at": 1796992847612,
+  "progress": 100,
+  "started_at": 1796992847620,
+  "finished_at": 1796992947371,
+  "model_urls": {
+    "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/model.glb?Expires=4950547200&Signature=AD8w0vcg6bqKtjeUdM9jHSJgQU6D8e4YvkHxEvK-2FzY-mEWKr~qfJ5E12c6cIdcl0YNz55qEiZnPg9vvgivnG5GqSxtl1x8qwWiuLdeXy8Ay5yOF6YO~X2GlrtB6MYC3a5K4-XelM3ARW-~TS9Lofr26LURNsXlSut9MUHpEltG8IjVVi~faYzhKwYfUDJKqWWsGyQPRe7OegtPWBTQqFAR-2amkWrnPuyHKi2TpzZGkCVhPub6XpAKY7p6dgi5K7vTYKKCoZoNH3KRY31bP2X6bRu3QvBB3e~rIAcElSx4EifU5D56LhxLl9f0Q0rjOSncbd660b5aYOmnvlSdmg__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/preview.png?Expires=4950547200&Signature=gEn8gw8Pvo4C9F1rwk7UUYrIxO8xiMv7kgZv01buFPpp~SmtOqYbULQQyewZH8rupf6WTOg8PuVTSAUDFEWgzyturerGdffYGhN7Yq20So921xx42e04mAi4yGyWJydiqDdXUDvzCu2WxVfQaFvGNS5fQNGjsNkR7TZ6fkRLdJKueF8LCbZ-JhgzgtfGYqK3S6dcOCjIVDY2EZagHsiF2otZ~BvQlHYn3h-pGmgad~D~CshATvTnvEmUyawue5GlWC3A~OIxZ-9VomioImmzfIhqud0aKkFJZiz6CeYQ8YFJwund3Fc8u6TznXtSCFJoGhUBocMcFMaOFL5qEkHzsw__&Key-Pair-Id=K1VGYTHIYLM9UM",
+  "texture_urls": [
+    {
+      "base_color": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/texture_0.png?Expires=4950547200&Signature=KUuWCFHm6hdZGRZM4kE88X0aD7NUxjSMdvrQDawH4azlOR-6XUSKf6UwnWK5cZrO-NvOqqeTYceTe~Dppa4jiwrcByoJT2vLoYsXm~CSS-gZG1QlBHab9STV7F120k5o-3n3K22bkWHkOl80BgyofVvizP90NPagFNJq3uVodw1ObnOX58uuZXWnLgfFFedblryPUyeeQZl70Uz3MSMxSiC7ymSWE-y0uvFvGi-NAaI90QiyaoUp0eG6tIbDmsnK5QjPb6BZCPuDrFQDer3s2YeRaLE7N3FN3qIu~5bqLzAMW9XDQjDoQYDhQklD75SSlkp31nl0Yf9pKiJwCMEgFQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "metallic": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/texture_0_metallic.png?Expires=4950547200&Signature=YhI6isFKVmIalQaDgqTbR-nEl42eNM~lzzXTcp9UGGyo1wH6gq7wmvXt1otR9jD5dkU0NBzUXhofUaI-5Rdy4XqMJSXuJt7HQx5wJmk9p~lW6MHiXLu-hKE5cv0PqtLDfZ~5q62ylC5Ad8G9cLAW8czlBrOfMHab~pOgbCQOPHhYtYXsR3fcWutvRBuVf1XuSrzDA83aDnMCUl7V~miLOkt1eKM~j32LwjZOOgc25YQqOuolcoXb8tMRAfbzertBEbplOIskQAT9OlYVVmE5YoN8b~Zxi0EgWJgm7f-jaoqO05vSC0c0G24K-Ta7gtLbrVQmr~ZLYYMrClfe-IX6fg__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "roughness": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/texture_0_roughness.png?Expires=4950547200&Signature=TPMNhRvWUKK8YNLlTP8MPSJpCAHJJwgWFLR58BMpNs1bpAAetL54tP9qbAeCvG~9GmcsHhVVTxMTQREBkimeQ46LNvbdpXwhrCQH94EWO-KNelssM1ey4QW7SAj3JdT-JZUEkkHk9UBrXRPpKOujzZIfzfV~5JeNKRsoHv6VeYyW5ZSFq4Rncu6~2sVuCjSnEps6Z-RWFUOp3ssx2YcLPpiNNi7WG3d2Z-AyHHuouiRIOXk1L~CPFhRFKy~~DbBu0qYygfbuLs8n7xyUpjiVOb38OKnhvO4SoHB0TXnftMxXjRt-CYGVYk0OujjGGTVJOGQh-SePeNtw31OiIZNSpw__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "normal": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/texture_0_normal.png?Expires=4950547200&Signature=ktrdoIoerI1mmqVYvCZANthjv0S3nFmY0dQ1rQ5ublOPvUWYc8pgKGup8rCnO5d3haIdFDzld7lMJSahMaz6iHMGMgLVJDZgbJ6hxNo4gUww0J3CIeBrLjT22i86~tK8ASJFFgRhgIgPh60LxTySDfweiSG1IbFAYqWv9kMOGD~Lewgd5obAtZHmW7w1i1tDyhNVx7nmDE8PcxQSYHigBZ4wyXu0osjyTGn~Nar6XxwlJiJ6AZSuBAe4VcrFdetLmBE44qqvXff6AncMDACa5Z9~QHcV-XsTuV4WbpOTdV7H4lEqzQLPPVtk5ENLxTWjqRxHcmD30Dlvd1zlVbMb7g__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    }
+  ],
+  "hd_texture": true,
+  "texture_resolution": "4k",
+  "consumed_credits": 10,
+  "task_error": null,
+  "expires_at": null,
+  "input": {
+    "enable_pbr": true,
+    "mode": "refine",
+    "preview_task_id": "01a2651d-db84-765b-996f-acac2cbdb6d2",
+    "remove_lighting": true,
+    "target_formats": [
+      "glb"
+    ],
+    "texture_prompt": "Glossy vinyl toy colors. Jet black spiky hair, light peach skin, black eyes and eyebrows. Jacket pure white with a wide bright red diagonal sash band across the chest from the right shoulder to the left hip, red collar, red cuffs, white shield emblem with red band on chest. White sneakers with red soles. Flat solid colors, no gradients",
+    "texture_resolution": "4k"
+  },
+  "output": {
+    "seed": 410823861,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/model.glb?Expires=4950547200&Signature=AD8w0vcg6bqKtjeUdM9jHSJgQU6D8e4YvkHxEvK-2FzY-mEWKr~qfJ5E12c6cIdcl0YNz55qEiZnPg9vvgivnG5GqSxtl1x8qwWiuLdeXy8Ay5yOF6YO~X2GlrtB6MYC3a5K4-XelM3ARW-~TS9Lofr26LURNsXlSut9MUHpEltG8IjVVi~faYzhKwYfUDJKqWWsGyQPRe7OegtPWBTQqFAR-2amkWrnPuyHKi2TpzZGkCVhPub6XpAKY7p6dgi5K7vTYKKCoZoNH3KRY31bP2X6bRu3QvBB3e~rIAcElSx4EifU5D56LhxLl9f0Q0rjOSncbd660b5aYOmnvlSdmg__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/preview.png?Expires=4950547200&Signature=gEn8gw8Pvo4C9F1rwk7UUYrIxO8xiMv7kgZv01buFPpp~SmtOqYbULQQyewZH8rupf6WTOg8PuVTSAUDFEWgzyturerGdffYGhN7Yq20So921xx42e04mAi4yGyWJydiqDdXUDvzCu2WxVfQaFvGNS5fQNGjsNkR7TZ6fkRLdJKueF8LCbZ-JhgzgtfGYqK3S6dcOCjIVDY2EZagHsiF2otZ~BvQlHYn3h-pGmgad~D~CshATvTnvEmUyawue5GlWC3A~OIxZ-9VomioImmzfIhqud0aKkFJZiz6CeYQ8YFJwund3Fc8u6TznXtSCFJoGhUBocMcFMaOFL5qEkHzsw__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "alpha_thumbnail_url": null,
+    "texture_urls": [
+      {
+        "base_color": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/texture_0.png?Expires=4950547200&Signature=KUuWCFHm6hdZGRZM4kE88X0aD7NUxjSMdvrQDawH4azlOR-6XUSKf6UwnWK5cZrO-NvOqqeTYceTe~Dppa4jiwrcByoJT2vLoYsXm~CSS-gZG1QlBHab9STV7F120k5o-3n3K22bkWHkOl80BgyofVvizP90NPagFNJq3uVodw1ObnOX58uuZXWnLgfFFedblryPUyeeQZl70Uz3MSMxSiC7ymSWE-y0uvFvGi-NAaI90QiyaoUp0eG6tIbDmsnK5QjPb6BZCPuDrFQDer3s2YeRaLE7N3FN3qIu~5bqLzAMW9XDQjDoQYDhQklD75SSlkp31nl0Yf9pKiJwCMEgFQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "metallic": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/texture_0_metallic.png?Expires=4950547200&Signature=YhI6isFKVmIalQaDgqTbR-nEl42eNM~lzzXTcp9UGGyo1wH6gq7wmvXt1otR9jD5dkU0NBzUXhofUaI-5Rdy4XqMJSXuJt7HQx5wJmk9p~lW6MHiXLu-hKE5cv0PqtLDfZ~5q62ylC5Ad8G9cLAW8czlBrOfMHab~pOgbCQOPHhYtYXsR3fcWutvRBuVf1XuSrzDA83aDnMCUl7V~miLOkt1eKM~j32LwjZOOgc25YQqOuolcoXb8tMRAfbzertBEbplOIskQAT9OlYVVmE5YoN8b~Zxi0EgWJgm7f-jaoqO05vSC0c0G24K-Ta7gtLbrVQmr~ZLYYMrClfe-IX6fg__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "roughness": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/texture_0_roughness.png?Expires=4950547200&Signature=TPMNhRvWUKK8YNLlTP8MPSJpCAHJJwgWFLR58BMpNs1bpAAetL54tP9qbAeCvG~9GmcsHhVVTxMTQREBkimeQ46LNvbdpXwhrCQH94EWO-KNelssM1ey4QW7SAj3JdT-JZUEkkHk9UBrXRPpKOujzZIfzfV~5JeNKRsoHv6VeYyW5ZSFq4Rncu6~2sVuCjSnEps6Z-RWFUOp3ssx2YcLPpiNNi7WG3d2Z-AyHHuouiRIOXk1L~CPFhRFKy~~DbBu0qYygfbuLs8n7xyUpjiVOb38OKnhvO4SoHB0TXnftMxXjRt-CYGVYk0OujjGGTVJOGQh-SePeNtw31OiIZNSpw__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "normal": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a2651e-c346-735a-b4ec-0e2859f409c8/output/texture_0_normal.png?Expires=4950547200&Signature=ktrdoIoerI1mmqVYvCZANthjv0S3nFmY0dQ1rQ5ublOPvUWYc8pgKGup8rCnO5d3haIdFDzld7lMJSahMaz6iHMGMgLVJDZgbJ6hxNo4gUww0J3CIeBrLjT22i86~tK8ASJFFgRhgIgPh60LxTySDfweiSG1IbFAYqWv9kMOGD~Lewgd5obAtZHmW7w1i1tDyhNVx7nmDE8PcxQSYHigBZ4wyXu0osjyTGn~Nar6XxwlJiJ6AZSuBAe4VcrFdetLmBE44qqvXff6AncMDACa5Z9~QHcV-XsTuV4WbpOTdV7H4lEqzQLPPVtk5ENLxTWjqRxHcmD30Dlvd1zlVbMb7g__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "metallic_roughness": null,
+        "emission": null
+      }
+    ],
+    "face_count": 1764588
+  }
+}

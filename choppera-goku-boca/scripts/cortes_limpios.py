@@ -48,7 +48,19 @@ if 'z_top' in S:
     w_ = (mk_ * np.clip((V[:, 2] - zt - 2) / 4, 0, 1))[:, None]
     for _ in range(12):
         for lam in (0.5, -0.53): V = V + lam * w_ * (W_ @ V - V)
-mk = lambda V_, F_: M.Manifold(M.Mesh(vert_properties=np.asarray(V_, np.float32), tri_verts=np.asarray(F_, np.uint32)))
+    # bordes de color con picos (pupilas, cejas, rayas): Taubin solo cerca de los cambios de color, lejos del hueco
+    e2 = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    fe = np.tile(np.arange(len(F)), 3)
+    tmp = trimesh.Trimesh(V, F, process=False); adj_ = tmp.face_adjacency
+    fb = np.zeros(len(F), bool); dif = COL[adj_[:, 0]] != COL[adj_[:, 1]]; fb[adj_[dif].ravel()] = True
+    vb = np.zeros(len(V), bool); vb[F[fb].ravel()] = True
+    for _ in range(2): vb = vb | (Ad @ vb.astype(float) > 0)
+    vb &= ~fx_
+    wb_ = vb[:, None] * 1.0
+    for _ in range(int(os.environ.get('CL_SUAVE_BORDE', 15))):
+        for lam in (0.5, -0.53): V = V + lam * wb_ * (W_ @ V - V)
+    log('bordes de color suavizados: %d vertices' % vb.sum())
+mk = lambda V_, F_:M.Manifold(M.Mesh(vert_properties=np.asarray(V_, np.float32), tri_verts=np.asarray(F_, np.uint32)))
 Smf = mk(V, F); assert Smf.status() == M.Error.NoError
 log('solido: %d caras, %.0f cm3' % (len(F), Smf.volume() / 1000))
 
@@ -234,7 +246,7 @@ def paint(nombre, Vp, Fp):
     col[~np.isin(col, ALLOWED[nombre])] = MAIN[nombre]
     return col
 
-def limpiar_colores(Vp, Fp, col, main, area_min=4.0):
+def limpiar_colores(Vp, Fp, col, main, area_min=0.3):
     """islas de color chicas (< area_min mm2) -> color vecino dominante"""
     tm = trimesh.Trimesh(Vp, Fp, process=False); adj = tm.face_adjacency; ar = tm.area_faces
     same = col[adj[:, 0]] == col[adj[:, 1]]
@@ -249,6 +261,22 @@ def limpiar_colores(Vp, Fp, col, main, area_min=4.0):
         m0 = small[a0] & ~small[a1]; m1 = small[a1] & ~small[a0]
         col[a0[m0]] = col[a1[m0]]; col[a1[m1]] = col[a0[m1]]
         fixed = np.zeros(len(Fp), bool); fixed[a0[m0]] = True; fixed[a1[m1]] = True; small &= ~fixed
+    # bordes dentados: un triangulo cambia al color de la mayoria de sus vecinos (filtro de moda, varias pasadas)
+    nb = np.full((len(Fp), 3), -1); cnt = np.zeros(len(Fp), int)
+    for x_, y_ in ((adj[:, 0], adj[:, 1]), (adj[:, 1], adj[:, 0])):
+        o_ = np.argsort(x_, kind='stable'); xs, ys = x_[o_], y_[o_]
+        first = np.r_[0, np.nonzero(np.diff(xs))[0] + 1]; pos = np.arange(len(xs)) - np.repeat(first, np.diff(np.r_[first, len(xs)]))
+        ok = pos + cnt[xs] < 3
+        nb[xs[ok], pos[ok] + cnt[xs[ok]]] = ys[ok]
+        cnt += np.bincount(xs[ok], minlength=len(Fp))
+    for _ in range(int(os.environ.get('CL_SUAVE', 0))):
+        cn = np.where(nb >= 0, col[np.maximum(nb, 0)], -1)
+        cambia = np.zeros(len(Fp), bool); nuevo = col.copy()
+        for a_, b_ in ((0, 1), (0, 2), (1, 2)):
+            m_ = (cn[:, a_] == cn[:, b_]) & (cn[:, a_] >= 0) & (cn[:, a_] != col) & ~cambia
+            nuevo[m_] = cn[m_, a_]; cambia |= m_
+        if not cambia.any(): break
+        col = nuevo
     return col
 
 piezas = []

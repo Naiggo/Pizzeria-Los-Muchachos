@@ -1,43 +1,60 @@
-# Choppera Goku x Boca, versión híbrida (8 piezas)
+# Choppera Goku x Boca, cortes limpios (6 piezas)
 
-Esta es la versión recomendada:
-- **7 piezas** que encastran con pernos, más el **escudo** como parche aparte.
-- Los detalles (franja con filetes, XENEIZE, GOKU, 9, LA 12, cierre, rayas, dobladillo y ojos) van **pintados por cara** y se imprimen con el AMS.
-- El escudo CABJ es un parche vectorial en relieve.
-- No lleva incrustaciones ni rebajes.
+Esta es la versión recomendada. Reemplaza a la híbrida (`GUIA_ARMADO_hibrida.md`), que tenía las juntas entre piezas
+armadas con vóxeles: en el slicer se veían bordes desflecados y astillas.
+
+**Qué cambió:** las piezas se separan con superficies lisas y simples, no siguiendo el contorno de cada color.
+- **Cuello:** un plano horizontal (z 120.2), justo en el borde de arriba del cuello de la campera. Abajo, el cuerpo; arriba, la cabeza.
+- **Cara / pelo:** la línea del pelo (con las puntas del flequillo) llevada en línea recta hacia el eje del vaso.
+  Las paredes de la junta son radiales y lisas; el pelo baja desde arriba y calza sobre la cara.
+- **Manos:** tapones radiales con la forma de la piel que se ve en cada bolsillo; entran desde afuera.
+- **Suelas:** ya no son piezas aparte, van pintadas en el cuerpo (el cuerpo sigue en 4 colores).
+- Juego de 0.12 mm por lado en cada junta (0.2 mm en total, medido punto por punto).
+- 4 pernos Ø3.5 mm entre el cuerpo y la cabeza.
 
 Archivos:
-- **Proyecto Bambu Studio / OrcaSlicer:** `choppera_goku_boca_hibrida.3mf`.
-  - Una placa por pieza.
-  - Cada pieza ya trae su filamento base y la pintura por cara.
-- **Un 3MF por pieza:** carpeta `choppera_goku_boca_hibrida/`, numerados como en la tabla.
-  - En la misma carpeta, `reporte.json` tiene los datos de validación.
-- **Renders:** `renders/hibrida_armado_frente.png`, `renders/hibrida_armado_espalda.png`, `renders/hibrida_armado_tres_cuartos.png` y `renders/hibrida_explotado_frente.png`.
-  - Explotadas: `renders/hibrida_explotado_espalda.png`, `renders/hibrida_estructurales_explotado.png` y `renders/hibrida_estructurales_explotado_atras.png`.
-  - Primeros planos: `renders/hibrida_primer_plano_cara.png`, `renders/hibrida_primer_plano_pecho.png`, `renders/hibrida_primer_plano_espalda.png` y `renders/hibrida_primer_plano_punta_pelo.png` (mechón trasero sobre el borde).
-  - Comparación lado a lado con el modelo texturizado de Meshy: `renders/hibrida_comparacion_meshy.png`.
-  - Espalda contra la camiseta real: `renders/hibrida_comparacion_camiseta.png`.
-  - Escudo: `renders/hibrida_primer_plano_escudo.png`, `renders/hibrida_escudo_cenital.png` y `renders/escudo_vector_vs_png.png`.
-- **Superficie:** el exterior de cada pieza es la superficie lisa original del modelo (malla densa de 1.7 M caras, la misma de `choppera_goku_boca_vaso-provisorio.3mf`).
-  - Los cortes entre piezas solo definen las juntas internas.
-  - La pintura sale cara por cara de esa misma malla.
-- **Análisis de Meshy:** los informes anteriores eran de la versión para el vaso provisorio y se sacaron; la validación propia (piezas cerradas, sin choques, juegos) está en `reporte.json`.
-
-### Mechón trasero sobre el borde
-
-El mechón de atrás a la izquierda sobresale por encima del borde de la boca.
-- Antes, el chaflán del borde lo cortaba en recto y dejaba una muesca.
-- Ahora se dobla hacia afuera lo justo para librar el borde, con 2 mm de margen (`build_choppera.py --doblar-pelo 2`).
-  - El corrimiento crece con la altura: la punta se curva, no se aplasta.
-  - Después se alisa con un filtro Taubin, que no encoge la malla. Ver `hibrida.py`, `HIB_SUAVIZAR_PUNTAS`.
-- La grilla de cortes se amplía 8 mm (`HIB_PAD`), para que no recorte la punta doblada en plano.
-- Por encima del borde no queda ningún corte recto.
+- **Proyecto Bambu Studio / OrcaSlicer:** `choppera_goku_boca_cortes_limpios.3mf` (una placa por pieza, con filamento base y pintura por cara).
+- **Un 3MF por pieza:** carpeta `choppera_goku_boca_cortes_limpios/`, numerados como en la tabla; `reporte.json` con la validación.
+- **Renders:** `renders/limpios_*.png` (armado frente / espalda / tres cuartos, explotados, primeros planos de cara, pecho, espalda y escudo).
+- Script: `scripts/cortes_limpios.py`.
 
 Medidas: 245 mm de alto, para **el vaso de acero real: Ø100 mm recto, 160 mm de alto**.
-- Hueco: Ø101.5 mm parejo (0.75 mm de juego por lado), 152 mm de profundidad: el vaso asoma 8 mm.
-- La pared queda de 3.2 mm como mínimo (`--pared-color 3.2`). Donde el modelo original era más fino, el cuerpo se infla **solo en la dirección en que falta pared** (`--inflado angular`): sobre todo atrás y algo adelante. De frente conserva la silueta del Goku original (ver `renders/comparacion_gordura.png`: original, inflado parejo e inflado angular).
-- El asiento del escudo se recorta contra el hueco, para que no toque el vaso.
-- Regenerar: `--boca 100 --base 100 --alto 160 --alto-max 245 --inflado angular --pared-color 3.2`, y en `camiseta.py` `CAMISETA_X_TORSO=52 ESCUDO_X=36 ESCUDO_Z=98 ESCUDO_ALTO=34`.
+- Hueco Ø101.5 mm (0.75 mm de juego por lado), 152 mm de profundidad: el vaso asoma 8 mm.
+- Pared mínima 3.2 mm; el cuerpo se infla solo donde falta pared (`--inflado angular`), de frente conserva la silueta original.
+
+## Piezas
+
+| # | Pieza | Colores | Medidas (mm) | Orientación | Soportes | Se arma |
+|---|---|---|---|---|---|---|
+| 1 | cuerpo (hueco del vaso, asiento del escudo, 4 pernos) | azul + amarillo + blanco + azul claro | 121 × 145 × 124 | parado sobre las suelas | sí (árbol): brazos y bolsillos | es la base |
+| 2 | cara (con el frente del cuello) | piel + blanco + negro + azul | 78 × 142 × 78 | parada, como va | mínimos (árbol) | apoyada en el cuello |
+| 3 | pelo (toda la cabeza menos la cara) | negro + azul + piel | 149 × 223 × 125 | parado, como va | sí (árbol): mechones | desde arriba |
+| 4 | mano derecha (tapón) | piel | 15 × 8 × 16 | plana | no | desde afuera, en su bolsillo |
+| 5 | mano izquierda (tapón) | piel | 17 × 8 × 18 | plana | no | desde afuera, en su bolsillo |
+| 6 | escudo (parche) | marino + amarillo (relieve 0.6 mm) | 29 × 34 × 2.2 | plano, cara arriba | no | se pega en el asiento del pecho |
+
+- Cada placa usa como máximo 4 filamentos: entra en un AMS.
+- Todas entran en la cama de la P2S (256 mm).
+- Capa de 0.2 mm; 0.12 mm en la placa 1 si querés las letras de la espalda más nítidas.
+
+## Orden de armado
+
+1. **Cuerpo (1).**
+2. **Manos (4 y 5):** cada tapón entra en su bolsillo desde afuera (solo entra en una posición). Gota de CA.
+3. **Cara (2):** se apoya sobre el plano del cuello, con los 2 pernos de adelante.
+4. **Pelo (3):** desde arriba, sobre la cara y los 2 pernos de atrás.
+5. **Escudo (6):** en el asiento del pecho izquierdo, franja CABJ horizontal. Gota de CA en el fondo.
+
+Probá todo en seco antes de pegar (epoxi de 5 min o CA en gel). Esperá 24 h de curado. El vaso va suelto. No apta para lavavajillas.
+
+## Validación (`reporte.json`)
+
+- Las 6 piezas son estancas, sin interferencias entre ellas.
+- Juego mínimo medido: cuerpo/escudo 0.10 mm; cuerpo/cara 0.20; cuerpo/pelo 0.20; cara/pelo 0.20.
+- Radio mínimo en la altura del vaso: 50.75 mm en todas las piezas (= radio de diseño del hueco).
+- Volumen de las piezas 1026.9 cm³ contra 1027.6 cm³ de la figura (la diferencia es el juego de las juntas).
+- Los bordes de color dentro de cada pieza (pupilas, cejas, letras) siguen siendo pintura por triángulo, como en la versión anterior:
+  de cerca se ven escalonados, a escala real son décimas de milímetro.
 
 ## Estética de camiseta de Boca
 
@@ -62,7 +79,7 @@ Referencias: `referencias/escudo_cabj_clasico.png` y `referencias/camiseta_espal
 - Por eso **el "9" está dibujado a mano** con la geometría de ese "5": barra superior, ojo rectangular y la misma bajada diagonal con pie.
 - Lámina: `renders/tipografia_comparacion.png`.
 
-**Escudo:** es una pieza aparte, el parche `08_escudo.3mf`.
+**Escudo:** es una pieza aparte, el parche `06_escudo.3mf`.
 - Vector limpio desde el PNG (`escudo.py`, potrace):
   - Silueta, borde y línea interna con curvas suaves y simetría exacta (mitad derecha espejada).
   - Franja de bordes rectos.
@@ -72,7 +89,7 @@ Referencias: `referencias/escudo_cabj_clasico.png` y `referencias/camiseta_espal
 - **Detalle mínimo de 0.5 mm:**
   - La línea amarilla interna mide 0.3 mm en la referencia: se dibuja de 0.5 mm parejo hacia adentro.
   - Los ojos de la A y la B, a 0.5 mm como mínimo.
-- **Fidelidad:** ver `renders/escudo_vector_vs_png.png` y `renders/hibrida_escudo_cenital.png`.
+- **Fidelidad:** ver `renders/escudo_vector_vs_png.png` y `renders/limpios_escudo_cenital.png`.
 - **Montaje:** el pecho es un barril y cae 11 mm en el ancho del escudo, así que un parche plano no apoya.
   - El cuerpo lleva un **asiento plano** con un labio de 1 mm alrededor, y un rebaje con 0.15 mm de juego lateral y 0.1 mm de fondo.
   - El parche queda 1 mm encastrado en su marco y sobresale ~1 mm del pecho en el centro.
@@ -95,113 +112,16 @@ Colores muestreados de las referencias. Son los de `filament_colour` en los 3MF 
 | 6 | azul claro (filetes) | #3556A8 | Bambu PLA Basic Cobalt Blue / PLA Matte Ice Blue (más claro) |
 | 7 | marino (base del escudo) | #182A4E | Bambu PLA Matte Marine Blue / PLA Basic Navy Blue |
 
-- Las sugerencias son solo eso: hay que confirmarlas con el usuario y con la muestra física.
-- El amarillo del escudo (#F9BB31) y el de la camiseta (#E9B62A) son muy parecidos. Se usa un solo amarillo.
-- **Cada placa usa como máximo 4 filamentos**, así que entra en un AMS:
-  - El cuerpo usa azul + amarillo + blanco + azul claro.
-  - La cara usa piel + blanco + negro.
-  - El escudo usa marino + amarillo.
-  - El resto, uno solo.
-
-## Piezas
-
-| # | Pieza | Colores | Medidas impresas (mm) | Orientación | Soportes | Entra |
-|---|---|---|---|---|---|---|
-| 1 | cuerpo (con el hueco del vaso y el asiento del escudo) | azul + amarillo + blanco + azul claro (pintado) | 121 × 129 × 145 | acostado (+X) | sí (árbol): brazos y bolsillos | es la base |
-| 2 | cara | piel + blanco + negro (ojos y cejas) | 77 × 142 × 82 | dada vuelta (−Z) | mínimos | desde arriba |
-| 3 | pelo | negro | 149 × 223 × 125 | parado | sí (árbol): mechones | desde arriba |
-| 4 | mano izquierda | piel | 25 × 29 × 40 | de costado (−X) | sí (árbol), pocos | desde adelante |
-| 5 | mano derecha | piel | 41 × 35 × 26 | de canto (+Y) | sí (árbol), pocos | desde adelante |
-| 6 | suela derecha | amarillo | 52 × 15 × 66 | de canto (+Y) | mínimos | desde abajo |
-| 7 | suela izquierda | amarillo | 52 × 15 × 65 | de canto (+Y) | mínimos | desde abajo |
-| 8 | escudo (parche) | marino + amarillo (relieve de 0.6 mm) | 29 × 34 × 2.2 | plano, cara arriba | no | se pega en su asiento del pecho |
-
-- La orientación de cada 3MF ya es la de impresión.
-- Todas las piezas entran en la cama de la P2S (256 mm).
-- Las placas 1 y 3 son multicolor: necesitan el AMS y torre de purga.
-- Las otras placas son de un solo filamento.
-- Capa de 0.2 mm. Si querés el escudo y las letras más nítidos, usá 0.12 mm en la placa 1.
-
-## Orden de armado
-
-1. **Cuerpo (1):** es la base.
-2. **Suelas (6 y 7):** de abajo hacia arriba, 2 pernos cada una.
-3. **Manos (2 y 5):** desde adelante, 2 pernos cada una.
-4. **Cara (3):** desde arriba, apoyada en el cuello, 2 pernos.
-5. **Pelo (4):** desde arriba, sobre la cara y el cuerpo, 2 pernos a cada una.
-6. **Escudo (8):** al asiento del pecho izquierdo, con la franja CABJ horizontal. Una gota de CA en el fondo del rebaje.
-
-Detalles del armado:
-- Probá todo en seco.
-- Las uniones se pegan con epoxi de 5 min o con cianoacrilato en gel.
-- Los pernos solo guían la pieza: cada una entra en una sola posición.
-- Antes de usar la choppera, esperá 24 h de curado.
-- El vaso de acero va suelto en el hueco.
-- No es apta para lavavajillas.
-
-## Encastres
-
-- **Pernos:** 14 en total.
-  - Ø3.5 mm y 4 mm de largo, impresos con la pieza.
-  - Agujeros con **0.2 mm de holgura radial**, al menos 1.6 mm de pared alrededor.
-- **Juntas entre piezas:** 0.17 mm de juego de diseño (`HIB_JUEGO`).
-  - Medido, el juego queda en **0.116 mm como mínimo** en todos los pares (`min_gap` de manifold3d, punto por punto).
-  - Ningún punto de ninguna junta queda por debajo de 0.1 mm.
-  - El suavizado del corte no es exacto, por eso el diseño lleva 0.17 para asegurar al menos 0.1.
-  - La pieza que se arma después cede ese espacio.
-  - El pelo y la cara quedan al ras por afuera.
-  - Toda la holgura de cada perno, raíz incluida, está despejada en las otras piezas.
-
-## Validación
-
-- Las 8 piezas son estancas.
-- Juego del escudo en su rebaje: 0.1 mm o más (0.15 mm de lado y 0.1 mm de fondo).
-- No hay interpenetración entre piezas.
-- **Exterior:** las caras paralelas a la superficie original están sobre ella, a menos de 0.01 mm.
-  - Cuerpo: 53 144 mm².
-  - Pelo: 60 614 mm².
-  - Cara: 16 237 mm².
-  - Las manos y las suelas se desvían 0.036 mm como máximo.
-- **Caras a 0.01–1 mm de la superficie original:** cuerpo 215 mm², cara 683 mm², pelo 2155 mm².
-  - Cerca del 98 % está en el hueco del vaso: donde la junta corre casi paralela a la pared, cuerpo 204, cara 670 y pelo 2121 mm². No se ve.
-  - En el exterior visible quedan cuerpo 10, cara 14 y pelo 34 mm².
-    - Son fragmentos menores de 20 mm² sobre las líneas de junta.
-    - Están a menos de 1 mm, que es el filo del juego.
-- Volumen de las piezas: 1320 cm³. Volumen de la figura: 1324 cm³.
-- En los renders se leen nítidos CABJ, BOCA, XENEIZE y 12.
-- **Triángulos degenerados:** los cortes dejan astillas de área casi cero.
-  - Se eliminan sin abrir la malla: `scripts/limpiar_degeneradas.py` (simplify de 0.001 mm, flips y colapsos con condición de enlace).
-- **Formato Bambu Studio 2.x:** el mismo esquema que el 3MF de Meshy, que abre en Bambu.
-  - `3D/Objects/*.model` con `paint_color` 4/8/0C/1C/2C.
-  - `Metadata/model_settings.config` con extrusor por objeto y por parte.
-  - `filament_colour` con 5 colores en `project_settings.config`.
-  - Los 8 archivos pasan un decodificador independiente sin problemas.
-- **Meshy `analyze-printability`** (gratis, 0 créditos), corrido sobre cada pieza tal como se exporta:
-
-| Pieza | Resultado | Errores | Estanca | Aristas no-manifold | Agujeros | Degenerados |
-|---|---|---|---|---|---|---|
-| 01 cuerpo (con asiento del escudo, reanalizado) | healthy | 0 | sí | 0 | 0 | 0 |
-| 02 mano derecha | healthy | 0 | sí | 0 | 0 | 0 |
-| 03 cara | warning | 0 | sí | 0 | 0 | 1 |
-| 04 pelo | warning | 0 | sí | 0 | 0 | 2 |
-| 05 mano izquierda | healthy | 0 | sí | 0 | 0 | 0 |
-| 06 suela derecha | healthy | 0 | sí | 0 | 0 | 0 |
-| 07 suela izquierda | healthy | 0 | sí | 0 | 0 | 0 |
-| 08 escudo (nuevo) | healthy | 0 | sí | 0 | 0 | 0 |
-
-Los 3 warnings son triángulos de área casi cero. El slicer los ignora y no afectan la impresión.
-
 ## Regenerar
 
 ```
-CHOPPERA_DUMP=dump.pkl PC_STAGE=etapa.pkl scripts/regenerar.sh --alto-max 245 --por-color --suavizado 1.0 -o /tmp/por_color.3mf   # solo para la etapa (≈13 min)
-python3 scripts/camiseta.py dump_denso.pkl dump_camiseta.pkl parche.pkl     # pintura de camiseta + escudo vectorial
-HIB_PARCHE=parche.pkl python3 scripts/hibrida.py dump_camiseta.pkl etapa.pkl choppera_goku_boca_hibrida.3mf    # ≈7 min (dump de la malla densa con el pelo doblado: regenerar.sh --caras 0 --doblar-pelo 2 con CHOPPERA_DUMP)
-RENDER_PROD=1 python3 -I scripts/render_color.py choppera_goku_boca_hibrida/armado.pkl renders/hibrida
+# malla densa pintada (dump_camiseta.pkl) y parche del escudo (parche.pkl): ver GUIA_ARMADO_hibrida.md, pasos 1 y 2
+python3 -I scripts/cortes_limpios.py dump_camiseta.pkl parche.pkl choppera_goku_boca_cortes_limpios.3mf   # ≈1 min
+RENDER_PROD=1 python3 -I scripts/render_color.py choppera_goku_boca_cortes_limpios/armado.pkl renders/limpios
 ```
+Variables: `CL_JUEGO` (juego por lado, 0.12), `CL_CUELLO` (altura del plano del cuello), `CL_DEBUG=mapa.png` (mapa de la cara y el pelo).
 
 ## Otras versiones
 
-- `choppera_goku_boca_por_color.3mf`: 35 piezas de un solo color con incrustaciones (guía en `GUIA_ARMADO_por_color.md`). No se recomienda: las incrustaciones salen desflecadas.
-- `choppera_goku_boca_partes.3mf`: 3 piezas multicolor (guía en `GUIA_ARMADO_3_partes.md`).
-- `choppera_goku_boca_vaso-provisorio.3mf`: una sola pieza multicolor.
+- `choppera_goku_boca_hibrida.3mf`: 8 piezas con juntas por vóxeles (guía en `GUIA_ARMADO_hibrida.md`). Reemplazada por esta.
+- `choppera_goku_boca_por_color.3mf`, `choppera_goku_boca_partes.3mf`, `choppera_goku_boca_vaso-provisorio.3mf`: versiones anteriores.

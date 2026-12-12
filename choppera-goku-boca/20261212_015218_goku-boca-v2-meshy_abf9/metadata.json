@@ -4,7 +4,7 @@
   "folder": "20261212_015218_goku-boca-v2-meshy_abf9",
   "root_task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
   "created_at": "2026-12-12T01:52:18.204Z",
-  "updated_at": "2026-12-12T02:00:58.150Z",
+  "updated_at": "2026-12-12T04:37:21.926Z",
   "tasks": [
     {
       "task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
@@ -190,6 +190,128 @@
       "operation_id": null,
       "created_at": "2026-12-12T02:00:54.695Z",
       "updated_at": "2026-12-12T02:00:58.150Z"
+    },
+    {
+      "task_id": "01a26887-2fcd-77d5-ae0e-581104d93501",
+      "task_type": "text-to-3d",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "textured2",
+      "parent_task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
+      "status": null,
+      "files": [],
+      "task_json": null,
+      "operation_id": "fb21195c-375a-4be9-91bb-8b6959009cf0",
+      "created_at": "2026-12-12T04:33:42.054Z",
+      "updated_at": "2026-12-12T04:33:42.054Z"
+    },
+    {
+      "task_id": "01a26887-3c8a-7710-90b5-3c924f515d90",
+      "task_type": "text-to-3d",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "textured2",
+      "parent_task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
+      "status": null,
+      "files": [],
+      "task_json": null,
+      "operation_id": "7f94c1e2-7859-4b2a-8dd4-fe16dfb76c1d",
+      "created_at": "2026-12-12T04:33:45.394Z",
+      "updated_at": "2026-12-12T04:33:45.394Z"
+    },
+    {
+      "task_id": "01a26887-2fcd-77d5-ae0e-581104d93501",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "tex_01a26887-2fcd-77d5-ae0e-581104d93501/model.glb",
+        "tex_01a26887-2fcd-77d5-ae0e-581104d93501.png"
+      ],
+      "task_json": "task_01a26887-2fcd-77d5-ae0e-581104d93501.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T04:34:54.659Z",
+      "updated_at": "2026-12-12T04:35:00.002Z"
+    },
+    {
+      "task_id": "01a26887-3c8a-7710-90b5-3c924f515d90",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "tex_01a26887-3c8a-7710-90b5-3c924f515d90/model.glb",
+        "tex_01a26887-3c8a-7710-90b5-3c924f515d90.png"
+      ],
+      "task_json": "task_01a26887-3c8a-7710-90b5-3c924f515d90.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T04:35:00.929Z",
+      "updated_at": "2026-12-12T04:35:06.209Z"
+    },
+    {
+      "task_id": "01a26889-4ab5-74bf-8b3e-fd42732d298f",
+      "task_type": "print-multi-color",
+      "resource": "multi-color-print",
+      "endpoint": "/openapi/v1/print/multi-color",
+      "stage": "multicolor2",
+      "parent_task_id": "01a26887-2fcd-77d5-ae0e-581104d93501",
+      "status": "SUCCEEDED",
+      "files": [
+        "multicolor2/model.3mf"
+      ],
+      "task_json": null,
+      "operation_id": "276b47d4-f00b-4148-8a3d-15b1b2657ab5",
+      "created_at": "2026-12-12T04:35:57.864Z",
+      "updated_at": "2026-12-12T04:36:42.623Z"
+    },
+    {
+      "task_id": "01a26889-4ab5-74bf-8b3e-fd42732d298f",
+      "task_type": "print-multi-color",
+      "resource": "multi-color-print",
+      "endpoint": "/openapi/v1/print/multi-color",
+      "stage": "multi-color-print",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [],
+      "task_json": "task_01a26889-4ab5-74bf-8b3e-fd42732d298f.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T04:36:40.086Z",
+      "updated_at": "2026-12-12T04:36:40.086Z"
+    },
+    {
+      "task_id": "01a2688a-218a-7503-95c6-f124cb2e501f",
+      "task_type": "print-multi-color",
+      "resource": "multi-color-print",
+      "endpoint": "/openapi/v1/print/multi-color",
+      "stage": "multicolor3",
+      "parent_task_id": "01a26887-2fcd-77d5-ae0e-581104d93501",
+      "status": "SUCCEEDED",
+      "files": [
+        "multicolor3/model.3mf"
+      ],
+      "task_json": null,
+      "operation_id": "e868168b-febf-4f63-87a8-f106621a75a8",
+      "created_at": "2026-12-12T04:36:52.835Z",
+      "updated_at": "2026-12-12T04:37:21.926Z"
+    },
+    {
+      "task_id": "01a2688a-218a-7503-95c6-f124cb2e501f",
+      "task_type": "print-multi-color",
+      "resource": "multi-color-print",
+      "endpoint": "/openapi/v1/print/multi-color",
+      "stage": "multi-color-print",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [],
+      "task_json": "task_01a2688a-218a-7503-95c6-f124cb2e501f.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T04:37:19.443Z",
+      "updated_at": "2026-12-12T04:37:19.443Z"
     }
   ]
 }

@@ -1,0 +1,63 @@
+{
+  "id": "01a26887-2fcd-77d5-ae0e-581104d93501",
+  "type": "text-to-3d-refine",
+  "mode": "refine",
+  "name": "",
+  "model_type": "standard",
+  "seed": 3533710788,
+  "prompt": "Chibi Son Goku tiki mug style figure, the whole figure is one thick upright cylinder like a tumbler cup holder. Big friendly anime face with confident smirk on the front of the cylinder, iconic spiky black hair framing the top edge and sticking out to the sides, flat open circular rim on top. Below the head, short chibi body wearing a blue and gold Boca Juniors football jersey with a horizontal yellow band across the chest, small arms attached to the sides of the cylinder, short legs and blue sneakers merged into a flat round base. Smooth vinyl toy, clean simple shapes, symmetrical, front facing",
+  "texture_prompt": "Boca Juniors kit. Royal blue jersey with one wide golden yellow horizontal band. On the left chest the Boca Juniors crest: navy blue shield with gold outline, a gold horizontal band across the middle with gold letters CABJ. On the BACK of the jersey, big golden yellow block letters GOKU across the shoulders, a large golden yellow number 9 below it, and small golden yellow text LA 12 under the number. Black glossy hair, light peach skin, black eyes and eyebrows, blue shorts, blue sneakers with yellow soles, blue base. Flat clean colors",
+  "texture_image_url": "",
+  "status": "SUCCEEDED",
+  "created_at": 1797050021989,
+  "progress": 100,
+  "started_at": 1797050022002,
+  "finished_at": 1797050086294,
+  "model_urls": {
+    "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/model.glb?Expires=1797309286&Signature=VFJN~1qhPt-MBT1mIAyugL8Ul442HOsMqEb25lAHG2I4uKaQwRyhqmGkaL46qOMKakr4YCHySr1OYG9ufbHskCQgpvRackFIR9lFX2Iu3eFqzxZyV2TwwccwDC7q1dqNkf76oLfz8-Dx4ko9XvNyX-Hx8rQO49SHJrPmyYxB3petLWO3ov3~VYufbEJjPVnvYdteQtLTSodv~7qNJEDryElLc3sP-kec51CsN9YFzvAnwC6TEPTG0AStjs-wVE69HPaAP-hdLUs3tqUMW0k7kP5MCLMYlUEQ~aun2NeYEc8UTr0x7cSXzfOIqQ~b~OxSrI4c6I~OcpcfpCp0IQq29Q__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/preview.png?Expires=1797309286&Signature=T8ikofBpRJOwCuztgff3S1M25fTdIXMQaDlYLAjme3dHwglcwS6tRgio8XsPl3Eb3lGx-LzY-F4cL5ybIRTyoWUZrmbeXlphnzsG4gOAYjmYwriLzYREz7ave3OoVMkSH0gVDt7-TmkUqm2wZkGaoU2on4VvUbS6oKjso0dP59FuBC~hCNq1kQxdD52o~1Q6DaT2BX8rXtH11DnK4CJ0EPoxV4nZixN-wnwSsTlrCKoQnwBpRNoXcJlOmOo9kGZ3PdSSMYxfW7Lsb-UxZn9x7989wM-L9Gjl3y-2NbV5hvAFq-4m6HgWI-pdnti2va3NO6MfbZBk7bmoF~6fQjf5pQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+  "texture_urls": [
+    {
+      "base_color": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/texture_0.png?Expires=1797309286&Signature=JdHPtFUG2kfa5v4gydCCBZtn37leiHbdcyiblKlvLY1oPI5FTfn49oNKwrdQxUaYmz09TF6Gu9WLcJFocIJE36vTitPLOOY9noVEOl6PZZSUHqwVQchm7QM0GtqtWMEZbPjcBtJxQDy8oiiGS8WrOnhzUOvdNuWTBXFfVOhK0cNomUTE5gxS9TvM0xs3xMbEN0c7VwbmEgIwbluMWHpQWHNAtChSn7Z9pXZAe~Wfrz~URzTYXbiVzfXZoeyN4cgW1CrRZcmssZwdb5NtRUAFs3f9AybS9mmLhJ5L0OzEG6WAmzQxR7E7gDlRfLFMwBy6DtM~2ivo38jHxYcPM6ESAg__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "metallic": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/texture_0_metallic.png?Expires=1797309286&Signature=cQFayn06KPbtFNsyg1ZF1k5HY4ory2H67f~URYQ1FuABA30eGRNyr0SA~eQnuvbd5xUxpLxKIFwiI1JCKmF84Ekq4ZtFiLAsgm-jbHOCKRr~T0NTG4cML9xNwklpkldfKGn-UkHoQjS03phF-~yn6wcPTe7C5~M47aZM5HFfLnPBmeL-MBjZlqmJfKejlWO6SjVapFFjlU9p8kI-llGZsjCsaCadswp8dBzPdahtBjthqmDvEua8xF1OFC90dd6smpbgxyP~DxAEjW77LQfcZWzClZ6~7~7oobdCsHoqu0txIlZaHx43Wf60FanBB31kmZk9nmSpqnWlJVB6tuQHew__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "roughness": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/texture_0_roughness.png?Expires=1797309286&Signature=dQsKfYIci0d8gst8dmlKQwRsoNJpQwdeJBvTeKYMEwphjSyBey-OU1oN-NPBMRGu1WqPVcJ5Wqw7U3NjicFBh1KLV2VvOtXtG2cnEE6Vf3XArZ4nyJ6JsVGKZ14ZgvoMvkpACUB6qFbxXou4NSYRhqx8t~N2FS~iuuDqKitIh~f4-6AK11qkQ6orh~TXMy9-3caRXBWHYbvI4RZAeKXZxaFKj782qqRHwTd9m48dfcjA6zbs7ush0b3BUL9KOTT2LWTsF0dNhIhJnZa0fiUcOv1tdt79RqmG6umYJGELmgiO2ymcJle6suVe8NgQ1XXR1gI-AKicR2kxSlxzOpKukg__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "normal": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/texture_0_normal.png?Expires=1797309286&Signature=dl7hKHm0nn3ojCuwZoMzqskYQapnKxMpL5tWhcrao6flePBi~fxo-7z373u~l2RFirhrghpjBeDHmArGj1zHYNMWokGF91b5vsB7sKxVjsvJ2ADM7w8CBpBqMM3L4i4JTzZm76E2rNP0QacGG~Wv3Q2Ua3NdOL6zfyHTVMDs8Y~-f2jGYrBSmuoK2aEj1-sT9A2P2zreOg3GHAUBDp0ECSVDqB8cu-J5ckXPVHbObj5wtVOqEIB-h9vqlS5DorBRZPBDBooPUO9kr9KXD5BLp0-yIUgctPStLRVeoJPaKQewh7YSf2s2gjNGtRdgeSAaBkSEUACDKOEFP2OpJP8qGg__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    }
+  ],
+  "hd_texture": true,
+  "texture_resolution": "4k",
+  "consumed_credits": 10,
+  "task_error": null,
+  "expires_at": 1797309286294,
+  "input": {
+    "enable_pbr": true,
+    "mode": "refine",
+    "preview_task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
+    "remove_lighting": true,
+    "target_formats": [
+      "glb"
+    ],
+    "texture_prompt": "Boca Juniors kit. Royal blue jersey with one wide golden yellow horizontal band. On the left chest the Boca Juniors crest: navy blue shield with gold outline, a gold horizontal band across the middle with gold letters CABJ. On the BACK of the jersey, big golden yellow block letters GOKU across the shoulders, a large golden yellow number 9 below it, and small golden yellow text LA 12 under the number. Black glossy hair, light peach skin, black eyes and eyebrows, blue shorts, blue sneakers with yellow soles, blue base. Flat clean colors",
+    "texture_resolution": "4k"
+  },
+  "output": {
+    "seed": 3533710788,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/model.glb?Expires=1797309286&Signature=VFJN~1qhPt-MBT1mIAyugL8Ul442HOsMqEb25lAHG2I4uKaQwRyhqmGkaL46qOMKakr4YCHySr1OYG9ufbHskCQgpvRackFIR9lFX2Iu3eFqzxZyV2TwwccwDC7q1dqNkf76oLfz8-Dx4ko9XvNyX-Hx8rQO49SHJrPmyYxB3petLWO3ov3~VYufbEJjPVnvYdteQtLTSodv~7qNJEDryElLc3sP-kec51CsN9YFzvAnwC6TEPTG0AStjs-wVE69HPaAP-hdLUs3tqUMW0k7kP5MCLMYlUEQ~aun2NeYEc8UTr0x7cSXzfOIqQ~b~OxSrI4c6I~OcpcfpCp0IQq29Q__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/preview.png?Expires=1797309286&Signature=T8ikofBpRJOwCuztgff3S1M25fTdIXMQaDlYLAjme3dHwglcwS6tRgio8XsPl3Eb3lGx-LzY-F4cL5ybIRTyoWUZrmbeXlphnzsG4gOAYjmYwriLzYREz7ave3OoVMkSH0gVDt7-TmkUqm2wZkGaoU2on4VvUbS6oKjso0dP59FuBC~hCNq1kQxdD52o~1Q6DaT2BX8rXtH11DnK4CJ0EPoxV4nZixN-wnwSsTlrCKoQnwBpRNoXcJlOmOo9kGZ3PdSSMYxfW7Lsb-UxZn9x7989wM-L9Gjl3y-2NbV5hvAFq-4m6HgWI-pdnti2va3NO6MfbZBk7bmoF~6fQjf5pQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "alpha_thumbnail_url": null,
+    "texture_urls": [
+      {
+        "base_color": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/texture_0.png?Expires=1797309286&Signature=JdHPtFUG2kfa5v4gydCCBZtn37leiHbdcyiblKlvLY1oPI5FTfn49oNKwrdQxUaYmz09TF6Gu9WLcJFocIJE36vTitPLOOY9noVEOl6PZZSUHqwVQchm7QM0GtqtWMEZbPjcBtJxQDy8oiiGS8WrOnhzUOvdNuWTBXFfVOhK0cNomUTE5gxS9TvM0xs3xMbEN0c7VwbmEgIwbluMWHpQWHNAtChSn7Z9pXZAe~Wfrz~URzTYXbiVzfXZoeyN4cgW1CrRZcmssZwdb5NtRUAFs3f9AybS9mmLhJ5L0OzEG6WAmzQxR7E7gDlRfLFMwBy6DtM~2ivo38jHxYcPM6ESAg__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "metallic": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/texture_0_metallic.png?Expires=1797309286&Signature=cQFayn06KPbtFNsyg1ZF1k5HY4ory2H67f~URYQ1FuABA30eGRNyr0SA~eQnuvbd5xUxpLxKIFwiI1JCKmF84Ekq4ZtFiLAsgm-jbHOCKRr~T0NTG4cML9xNwklpkldfKGn-UkHoQjS03phF-~yn6wcPTe7C5~M47aZM5HFfLnPBmeL-MBjZlqmJfKejlWO6SjVapFFjlU9p8kI-llGZsjCsaCadswp8dBzPdahtBjthqmDvEua8xF1OFC90dd6smpbgxyP~DxAEjW77LQfcZWzClZ6~7~7oobdCsHoqu0txIlZaHx43Wf60FanBB31kmZk9nmSpqnWlJVB6tuQHew__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "roughness": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/texture_0_roughness.png?Expires=1797309286&Signature=dQsKfYIci0d8gst8dmlKQwRsoNJpQwdeJBvTeKYMEwphjSyBey-OU1oN-NPBMRGu1WqPVcJ5Wqw7U3NjicFBh1KLV2VvOtXtG2cnEE6Vf3XArZ4nyJ6JsVGKZ14ZgvoMvkpACUB6qFbxXou4NSYRhqx8t~N2FS~iuuDqKitIh~f4-6AK11qkQ6orh~TXMy9-3caRXBWHYbvI4RZAeKXZxaFKj782qqRHwTd9m48dfcjA6zbs7ush0b3BUL9KOTT2LWTsF0dNhIhJnZa0fiUcOv1tdt79RqmG6umYJGELmgiO2ymcJle6suVe8NgQ1XXR1gI-AKicR2kxSlxzOpKukg__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "normal": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26887-2fcd-77d5-ae0e-581104d93501/output/texture_0_normal.png?Expires=1797309286&Signature=dl7hKHm0nn3ojCuwZoMzqskYQapnKxMpL5tWhcrao6flePBi~fxo-7z373u~l2RFirhrghpjBeDHmArGj1zHYNMWokGF91b5vsB7sKxVjsvJ2ADM7w8CBpBqMM3L4i4JTzZm76E2rNP0QacGG~Wv3Q2Ua3NdOL6zfyHTVMDs8Y~-f2jGYrBSmuoK2aEj1-sT9A2P2zreOg3GHAUBDp0ECSVDqB8cu-J5ckXPVHbObj5wtVOqEIB-h9vqlS5DorBRZPBDBooPUO9kr9KXD5BLp0-yIUgctPStLRVeoJPaKQewh7YSf2s2gjNGtRdgeSAaBkSEUACDKOEFP2OpJP8qGg__&Key-Pair-Id=K1VGYTHIYLM9UM",
+        "metallic_roughness": null,
+        "emission": null
+      }
+    ],
+    "face_count": 1742446
+  }
+}

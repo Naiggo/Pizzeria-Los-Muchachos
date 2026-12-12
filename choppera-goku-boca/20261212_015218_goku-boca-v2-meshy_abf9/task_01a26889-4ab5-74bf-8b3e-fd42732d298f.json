@@ -1,0 +1,27 @@
+{
+  "id": "01a26889-4ab5-74bf-8b3e-fd42732d298f",
+  "type": "print-multi-color",
+  "name": "",
+  "art_style": "",
+  "object_prompt": "",
+  "style_prompt": "",
+  "negative_prompt": "",
+  "texture_prompt": "",
+  "texture_image_url": "",
+  "text_style_prompt": "",
+  "image_style_url": "",
+  "status": "SUCCEEDED",
+  "created_at": 1797050157801,
+  "progress": 100,
+  "started_at": 1797050157808,
+  "finished_at": 1797050193323,
+  "expires_at": 1797309393323,
+  "task_error": null,
+  "model_url": "",
+  "model_urls": {
+    "3mf": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a26889-4ab5-74bf-8b3e-fd42732d298f/output/model.3mf?Expires=1797309393&Signature=ClXRYC3mist5VmFn5uReeH22Sc0AwW7kymQNi28VqNs2pq6Sg88Y3wJF1HdDLCkBS3epApWvqp~j5SUg6tKpyBRnhN91KP7Rigz4RG0N7DzOtPIiOrrkbqdU3-FYUCAXK7Yu9wiw1U5gQ6UuoeMpxTVQr2-GsxmNFlZHtSjuT33FsMSGmm3AH0hv0pFPp3JXBK3ikoEFmrQLbx4TzybWya2dSb8dFRilM~oq14U1szbV3hfegvXlo5VRiakYoNlFMWcv9Bc4b83hkSR3easuEL9uj7-tSZ-MG~k-O6UugXB0JV~mJc3zVZs5~5cIa57GW7bwWCG4zXCD-aGS-M3XTw__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "",
+  "texture_urls": null,
+  "consumed_credits": 10
+}

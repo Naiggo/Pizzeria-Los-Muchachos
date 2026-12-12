@@ -8,7 +8,7 @@ Que hace (y nada mas):
 4. Los triangulos que no toca el corte conservan su pintura original exacta (mismo orden de vertices);
    los que corta el hueco toman el color dominante del triangulo original; las paredes del hueco van del color de la boca.
 """
-import sys, re, json, zipfile, argparse, io
+import sys, os, re, json, zipfile, argparse, io
 import numpy as np, manifold3d as M, trimesh
 from shapely.geometry import Polygon, Point
 
@@ -21,6 +21,8 @@ ap.add_argument('--holgura', type=float, default=0.75)       # por lado
 ap.add_argument('--asoma', type=float, default=8.0)          # cuanto sobresale el vaso de la boca
 ap.add_argument('--pared', type=float, default=3.2)
 ap.add_argument('--ancho-max', type=float, default=236.0)
+ap.add_argument('--remap', default='', help='estados de Meshy -> filamentos, p.ej. 1:2,2:3,3:1,4:2,5:4')
+ap.add_argument('--pintura', default='', help='script que repinta (recibe V2, F, codes, SIMPLE, dom)')
 ap.add_argument('--colores', default='#284A82,#0B0C0D,#F7C1AE,#E9B62A')
 A = ap.parse_args()
 
@@ -54,6 +56,32 @@ def dom(code):
     if code not in _cache: _cache[code] = dominante(code)
     return _cache[code]
 SIMPLE = {1: '4', 2: '8', 3: '0C', 4: '1C', 5: '2C', 6: '3C', 7: '4C'}
+
+def recodificar(code, mapa):
+    """cambia los estados de un codigo TriangleSelector de Bambu (respeta la subdivision)"""
+    if not code: return SIMPLE[mapa.get(1, 1)]
+    nib = [int(ch, 16) for ch in reversed(code)]; i = 0; out = []
+    def node():
+        nonlocal i
+        n = nib[i]; i += 1; sp = n & 3
+        if sp == 0:
+            st = n >> 2
+            if st == 3: st = nib[i] + 3; i += 1
+            st = mapa.get(st, st)
+            if st < 3: out.append(st << 2)
+            else: out.extend([12, st - 3])
+        else:
+            out.append(n)
+            for _ in range(sp + 1): node()
+    node()
+    return ''.join('%X' % x for x in reversed(out))
+if A.remap:
+    mapa = {int(a_): int(b_) for a_, b_ in (t_.split(':') for t_ in A.remap.split(','))}
+    cache_ = {}
+    for i_, c_ in enumerate(codes):
+        if c_ not in cache_: cache_[c_] = recodificar(c_, mapa)
+        codes[i_] = cache_[c_]
+    print('colores de Meshy reasignados:', mapa, '(%d codigos distintos)' % len(cache_))
 
 # ---- eje y perfil (en unidades de Meshy, Z arriba)
 V[:, 2] -= V[:, 2].min()
@@ -109,6 +137,9 @@ sxy = max(sz, (R_cav + A.pared) / rr)
 print('escala: alto x%.2f, planta x%.2f (%.0f%% mas ancho que la proporcion original)' % (sz, sxy, 100 * (sxy / sz - 1)))
 V2 = np.c_[(V[:, 0] - ax) * sxy, (V[:, 1] - ay) * sxy, V[:, 2] * sz]
 print('medidas: %.1f x %.1f x %.1f mm, boca a z=%.1f, fondo del hueco a z=%.1f' % (*(V2.max(0) - V2.min(0)), z_boca_mm, z_fondo))
+if A.pintura:
+    _cache.clear(); g_ = dict(globals()); g_['__file__'] = os.path.abspath(A.pintura); exec(compile(open(A.pintura).read(), A.pintura, 'exec'), g_); _cache.clear()
+    V2, F, codes = g_['V2'], g_['F'], g_['codes']          # la pintura puede subdividir la malla localmente
 assert z_fondo > 3, 'el hueco atraviesa la base'
 
 # ---- solido de Meshy (face_id = indice del triangulo de Meshy, para conservar su pintura)

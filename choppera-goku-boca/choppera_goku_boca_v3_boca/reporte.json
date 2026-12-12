@@ -1,0 +1,102 @@
+{
+ "piezas": [
+  {
+   "nombre": "choppera",
+   "estanca": true,
+   "volumen_cm3": 2459.7,
+   "medidas_mm": [
+    246.0,
+    168.8,
+    250.0
+   ],
+   "medidas_impresion_mm": [
+    246.0,
+    168.8,
+    250.0
+   ]
+  },
+  {
+   "nombre": "pelo_izq_1",
+   "estanca": true,
+   "volumen_cm3": 9.3,
+   "medidas_mm": [
+    31.7,
+    35.3,
+    28.5
+   ],
+   "medidas_impresion_mm": [
+    28.5,
+    35.3,
+    31.7
+   ]
+  },
+  {
+   "nombre": "pelo_izq_2",
+   "estanca": true,
+   "volumen_cm3": 1.3,
+   "medidas_mm": [
+    15.6,
+    19.0,
+    14.1
+   ],
+   "medidas_impresion_mm": [
+    14.1,
+    19.0,
+    15.6
+   ]
+  },
+  {
+   "nombre": "pelo_izq_3",
+   "estanca": true,
+   "volumen_cm3": 0.1,
+   "medidas_mm": [
+    3.7,
+    8.6,
+    4.8
+   ],
+   "medidas_impresion_mm": [
+    4.8,
+    8.6,
+    3.7
+   ]
+  },
+  {
+   "nombre": "pelo_der_1",
+   "estanca": true,
+   "volumen_cm3": 8.2,
+   "medidas_mm": [
+    31.7,
+    32.7,
+    26.5
+   ],
+   "medidas_impresion_mm": [
+    26.5,
+    32.7,
+    31.7
+   ]
+  },
+  {
+   "nombre": "pelo_der_2",
+   "estanca": true,
+   "volumen_cm3": 4.1,
+   "medidas_mm": [
+    24.9,
+    25.7,
+    20.2
+   ],
+   "medidas_impresion_mm": [
+    20.2,
+    25.7,
+    24.9
+   ]
+  }
+ ],
+ "radio_min_hueco_mm": 50.75,
+ "radio_hueco_mm": 50.75,
+ "boca_z_mm": 234.4,
+ "fondo_hueco_z_mm": 82.4,
+ "escala_alto": 3.333,
+ "escala_planta": 4.252,
+ "pared_min_mm": 3.47,
+ "pared_p5_mm": 6.88
+}

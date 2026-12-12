@@ -47,6 +47,87 @@ def refinar(V, F, codes, zona, L):
             cc = np.array([SIMPLE[dom(codes[i])] for i in t], object); nC.append(np.tile(cc, 2)); nZ.append(np.tile(zona[t], 2))
         F = np.vstack(nF); codes = list(np.concatenate(nC)); zona = np.concatenate(nZ)
     return V, F, codes
+def cortar_z(V, F, codes, z0):
+    """parte todos los triangulos que cruzan el plano z = z0 (corte conforme: sin juntas en T), para que el borde de la franja
+    quede recto sobre el plano y no siga el serrucho de la malla"""
+    d = V[F, 2] - z0
+    d[np.abs(d) < 1e-7] = 1e-7
+    sg = d > 0; cruza = sg.any(1) & ~sg.all(1)
+    t = np.nonzero(cruza)[0]
+    if not len(t): return V, F, codes
+    # vertice solitario (el que queda del otro lado) -> rotar para que quede primero
+    solo = np.where(sg[t].sum(1) == 1, np.argmax(sg[t], 1), np.argmin(sg[t], 1))
+    tri = np.stack([F[t, (solo + k) % 3] for k in range(3)], 1)
+    ed = np.sort(np.r_[tri[:, [0, 1]], tri[:, [0, 2]]], 1)
+    ue, inv = np.unique(ed, axis=0, return_inverse=True); inv = inv.reshape(-1)
+    za, zb = V[ue[:, 0], 2], V[ue[:, 1], 2]; w = (z0 - za) / (zb - za)
+    nv = V[ue[:, 0]] + (V[ue[:, 1]] - V[ue[:, 0]]) * w[:, None]; nv[:, 2] = z0
+    ids = len(V) + np.arange(len(ue)); p_ = ids[inv[:len(t)]]; q_ = ids[inv[len(t):]]
+    a, b, c = tri.T
+    nuevos = np.vstack([np.c_[a, p_, q_], np.c_[p_, b, c], np.c_[p_, c, q_]])
+    cc = np.array([codes[i] if len(codes[i]) <= 2 else SIMPLE[dom(codes[i])] for i in t], object)
+    keep = np.nonzero(~cruza)[0]
+    codes_a = np.array(codes, object)
+    return np.vstack([V, nv]), np.vstack([F[keep], nuevos]), list(np.r_[codes_a[keep], np.tile(cc, 3)])
+
+def geom(V, F):
+    t = trimesh.Trimesh(V, F, process=False); C_ = t.triangles_center; N_ = t.face_normals
+    r_ = np.hypot(C_[:, 0], C_[:, 1]); th_ = np.degrees(np.arctan2(C_[:, 1], C_[:, 0]))
+    af_ = (N_[:, 0] * C_[:, 0] + N_[:, 1] * C_[:, 1]) / np.maximum(r_, 1e-9) > 0.2
+    return t, C_, r_, th_, af_
+_d = lambda a, b: np.abs((a - b + 180) % 360 - 180)
+
+# ---- franja del pecho y la espalda: una sola altura en toda la vuelta, con bordes rectos (como "Height range" del slicer)
+_t, _C, _r, _th, _af = geom(V2, F)
+_e = np.array([dom(c_) for c_ in codes], np.int8)
+_zona_vieja = (_d(_th, 90) < 55) | ((_th > -82) & (_th < -30) & (_C[:, 2] > 96))     # texto y escudo viejos de Meshy
+_am = _af & (_r < 75) & (_e == AMARILLO) & (_C[:, 2] > 76) & (_C[:, 2] < 104) & ~_zona_vieja & (_d(_th, -90) < 19)   # la del centro del frente (Meshy la tuerce en los costados)
+zb0, zb1 = np.percentile(_C[_am, 2], [3, 97])
+print('franja: z %.2f a %.2f (%.1f mm)' % (zb0, zb1, zb1 - zb0))
+for z_ in (zb0, zb1): V2, F, codes = cortar_z(V2, F, codes, z_)
+_t, _C, _r, _th, _af = geom(V2, F)
+_e = np.array([dom(c_) for c_ in codes], np.int8)
+_torso = _af & (_r < 75) & (_C[:, 2] > zb0 - 10) & (_C[:, 2] < zb1 + 5) & np.isin(_e, [AZUL, NEGRO, AMARILLO])
+_dentro = (_C[:, 2] > zb0) & (_C[:, 2] < zb1)
+for i in np.nonzero(_torso & _dentro)[0]: codes[i] = SIMPLE[AMARILLO]
+for i in np.nonzero(_torso & ~_dentro)[0]: codes[i] = SIMPLE[AZUL]
+print('franja repintada: %d triangulos amarillos, %d azules alrededor' % ((_torso & _dentro).sum(), (_torso & ~_dentro).sum()))
+
+# ---- limpieza de puntitos sueltos (como "Gap fill"): islas de color de menos de 2.5 mm2 toman el color que las rodea
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+_e = np.array([dom(c_) for c_ in codes], np.int8)
+_area = _t.area_faces; adj = _t.face_adjacency
+igual = _e[adj[:, 0]] == _e[adj[:, 1]]
+g_ = coo_matrix((np.ones(igual.sum()), (adj[igual, 0], adj[igual, 1])), shape=(len(F), len(F)))
+ncomp, lab = connected_components(g_, directed=False)
+area_c = np.bincount(lab, _area, ncomp)
+chica = area_c[lab] < 2.5
+# color vecino mayoritario de cada isla chica (por area del borde)
+bord = ~igual & (chica[adj[:, 0]] | chica[adj[:, 1]])
+votos = {}
+for a_, b_ in adj[bord]:
+    for x_, y_ in ((a_, b_), (b_, a_)):
+        if chica[x_] and not (chica[y_] and lab[y_] == lab[x_]):
+            k_ = (lab[x_], _e[y_]); votos[k_] = votos.get(k_, 0) + _area[y_]
+mejor = {}
+for (l_, st_), v_ in votos.items():
+    if l_ not in mejor or v_ > mejor[l_][1]: mejor[l_] = (st_, v_)
+n_isla = 0
+for i in np.nonzero(chica)[0]:
+    if lab[i] in mejor: codes[i] = SIMPLE[int(mejor[lab[i]][0])]; n_isla += 1
+print('limpieza: %d islas chicas (%d triangulos) toman el color de alrededor' % (len(mejor), n_isla))
+# triangulos con pintura subdividida rodeados de un solo color: se pintan enteros de ese color (saca puntitos dentro del triangulo)
+_e = np.array([dom(c_) for c_ in codes], np.int8)
+simple_ = np.array([len(c_) <= 2 for c_ in codes])
+otro = np.zeros(len(F), bool)
+dif = _e[adj[:, 0]] != _e[adj[:, 1]]
+otro[adj[dif, 0]] = True; otro[adj[dif, 1]] = True
+mix = np.zeros(len(F), bool); mix[adj[~simple_[adj[:, 1]], 0]] = True; mix[adj[~simple_[adj[:, 0]], 1]] = True
+plano = ~simple_ & ~otro & ~mix
+for i in np.nonzero(plano)[0]: codes[i] = SIMPLE[int(_e[i])]
+print('limpieza: %d triangulos con puntitos internos pasados a un solo color' % plano.sum())
+
 _t = trimesh.Trimesh(V2, F, process=False); _C = _t.triangles_center; _N = _t.face_normals
 _r = np.hypot(_C[:, 0], _C[:, 1]); _th = np.degrees(np.arctan2(_C[:, 1], _C[:, 0]))
 _af = (_N[:, 0] * _C[:, 0] + _N[:, 1] * _C[:, 1]) / np.maximum(_r, 1e-9) > -0.3
@@ -71,9 +152,6 @@ def pintar(sel, s):
 
 # ---- espalda (theta = +90)
 esp = afuera & (dang(th, 90) < 55) & (C[:, 2] > 58) & (C[:, 2] < 124) & (r < 75)
-am = afuera & (r < 75) & (estado == AMARILLO) & (C[:, 2] > 76) & (C[:, 2] < 102) & (dang(th, 90) > 57) & (dang(th, 90) < 75)   # franja, justo afuera de la zona repintada
-zb0, zb1 = np.percentile(C[am, 2], [2, 98])
-print('franja de la espalda: z %.1f a %.1f' % (zb0, zb1))
 franja = (C[:, 2] >= zb0) & (C[:, 2] <= zb1)
 pintar(esp & ~franja, AZUL); pintar(esp & franja, AMARILLO)
 

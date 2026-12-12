@@ -3,14 +3,14 @@
   {
    "nombre": "choppera",
    "estanca": true,
-   "volumen_cm3": 2459.7,
+   "volumen_cm3": 2458.5,
    "medidas_mm": [
-    246.0,
+    236.0,
     168.8,
     250.0
    ],
    "medidas_impresion_mm": [
-    246.0,
+    236.0,
     168.8,
     250.0
    ]
@@ -18,7 +18,7 @@
   {
    "nombre": "pelo_izq_1",
    "estanca": true,
-   "volumen_cm3": 9.3,
+   "volumen_cm3": 9.1,
    "medidas_mm": [
     31.7,
     35.3,
@@ -33,7 +33,7 @@
   {
    "nombre": "pelo_izq_2",
    "estanca": true,
-   "volumen_cm3": 1.3,
+   "volumen_cm3": 1.2,
    "medidas_mm": [
     15.6,
     19.0,
@@ -63,7 +63,7 @@
   {
    "nombre": "pelo_der_1",
    "estanca": true,
-   "volumen_cm3": 8.2,
+   "volumen_cm3": 8.0,
    "medidas_mm": [
     31.7,
     32.7,
@@ -78,7 +78,7 @@
   {
    "nombre": "pelo_der_2",
    "estanca": true,
-   "volumen_cm3": 4.1,
+   "volumen_cm3": 3.8,
    "medidas_mm": [
     24.9,
     25.7,
@@ -88,6 +88,21 @@
     20.2,
     25.7,
     24.9
+   ]
+  },
+  {
+   "nombre": "espigas",
+   "estanca": true,
+   "volumen_cm3": 1.6,
+   "medidas_mm": [
+    13.4,
+    65.0,
+    4.6
+   ],
+   "medidas_impresion_mm": [
+    13.4,
+    65.0,
+    4.6
    ]
   }
  ],

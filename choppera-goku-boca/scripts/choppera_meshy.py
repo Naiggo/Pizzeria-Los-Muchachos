@@ -18,6 +18,7 @@ ap.add_argument('--alto', type=float, default=250.0)
 ap.add_argument('--vaso-diam', type=float, default=100.0)
 ap.add_argument('--vaso-alto', type=float, default=160.0)
 ap.add_argument('--holgura', type=float, default=0.75)       # por lado
+ap.add_argument('--tol-espiga', type=float, default=0.35)  # agujero de la espiga: este valor mas ancho que la espiga (diametro)
 ap.add_argument('--asoma', type=float, default=8.0)          # cuanto sobresale el vaso de la boca
 ap.add_argument('--pared', type=float, default=3.2)
 ap.add_argument('--ancho-max', type=float, default=236.0)
@@ -182,35 +183,61 @@ cuerpo = (fig + relleno if relleno is not None else fig) - cil
 piezas = []
 bb = cuerpo.bounding_box(); x0, x1 = bb[0], bb[3]; cx = (x0 + x1) / 2
 lim = A.ancho_max / 2
-PD, PL, PH = 3.0, 5.0, 0.15
+PL = 7.0            # profundidad de cada agujero (de cada lado de la junta)
+PH = A.tol_espiga / 2   # holgura por lado: el agujero es A.tol_espiga mas ancho que la espiga
 BIG = 1000
+espigas = []        # (diametro, largo) de cada espiga suelta
+def cil_x(largo, rad, x_ini, lado, yv, zv):
+    """cilindro sobre el eje x desde x_ini, hacia afuera (lado=+1) o hacia adentro (lado=-1)"""
+    c = M.Manifold.cylinder(largo, rad, rad, 32).rotate((0, 90, 0))
+    return c.translate((x_ini if lado > 0 else x_ini - largo, yv, zv))
+def adentro(m_, sol):
+    return (m_ - sol).volume() < 0.002 * m_.volume()
 for lado in (-1, 1):
     xc = cx + lado * lim
     if (lado < 0 and x0 >= xc) or (lado > 0 and x1 <= xc): continue
     semi = nuevo(M.Manifold.cube((BIG, BIG, BIG)).translate((xc if lado > 0 else xc - BIG, -BIG / 2, -BIG / 2)))
     punta = cuerpo ^ semi; cuerpo = cuerpo - semi
-    # pernos: uno por mechon cortado, en el punto mas adentro de la seccion; perno en el cuerpo, agujero en la punta
-    sec = punta.slice((0, 0, 0)) if False else None
+    # espigas sueltas: agujero en el cuerpo y en la punta; 2 por seccion si entra (asi la punta entra en una sola posicion)
     tr = trimesh.Trimesh(*[np.asarray(a_) for a_ in (punta.to_mesh().vert_properties, punta.to_mesh().tri_verts)], process=False)
     s = tr.section([1, 0, 0], [xc + lado * 0.01, 0, 0])
     n_p = 0
     if s is not None:
+        from shapely.ops import polylabel
         for e in s.discrete:
             if len(e) < 4: continue
             g = Polygon(e[:, 1:3]).buffer(0)
             if g.is_empty: continue
-            from shapely.ops import polylabel
             g = max([g] if g.geom_type == 'Polygon' else list(g.geoms), key=lambda q: q.area)
-            pc_ = polylabel(g, 0.1); rin = g.exterior.distance(pc_)
-            if rin < PD / 2 + 1.0: continue
-            yv, zv = pc_.x, pc_.y
-            perno = nuevo(M.Manifold.cylinder(PL + 1, PD / 2, PD / 2, 24).rotate((0, 90 * lado, 0)).translate((xc - lado * 1, yv, zv)))
-            aguj = nuevo(M.Manifold.cylinder(PL + 0.5, PD / 2 + PH, PD / 2 + PH, 24).rotate((0, 90 * lado, 0)).translate((xc, yv, zv)))
-            cuerpo = cuerpo + perno; punta = punta - aguj; n_p += 1
+            puestos = []
+            for D_, borde in ((5.0, 3.0), (4.0, 2.5), (3.0, 2.0)):
+                er = g.buffer(-(D_ / 2 + PH + borde))
+                if er.is_empty: continue
+                er = max([er] if er.geom_type == 'Polygon' else list(er.geoms), key=lambda q: q.area)
+                cands = []
+                pts = np.asarray(er.exterior.coords)[:-1]
+                if len(pts) >= 2:                              # dos espigas: el par de puntos mas alejados del area valida
+                    dd = np.linalg.norm(pts[:, None] - pts[None], axis=2); i_, j_ = np.unravel_index(dd.argmax(), dd.shape)
+                    if dd[i_, j_] >= D_ + 2 * PH + 3: cands.append([pts[i_], pts[j_]])
+                pc_ = polylabel(er, 0.1); cands.append([np.array([pc_.x, pc_.y])])
+                for cand in cands:
+                    ok_ = []
+                    for yv, zv in cand:
+                        ag_c = cil_x(PL, D_ / 2 + PH, xc, -lado, yv, zv)      # en el cuerpo
+                        ag_p = cil_x(PL, D_ / 2 + PH, xc, lado, yv, zv)       # en la punta
+                        prof_p = PL
+                        if not adentro(ag_p, punta):
+                            prof_p = 4.0; ag_p = cil_x(prof_p, D_ / 2 + PH, xc, lado, yv, zv)
+                        if adentro(ag_c, cuerpo) and adentro(ag_p, punta): ok_.append((yv, zv, ag_c, ag_p, prof_p))
+                    if len(ok_) == len(cand): puestos = [(D_,) + q for q in ok_]; break
+                if puestos: break
+            for D_, yv, zv, ag_c, ag_p, prof_p in puestos:
+                cuerpo = cuerpo - nuevo(ag_c); punta = punta - nuevo(ag_p); n_p += 1
+                espigas.append((D_, PL + prof_p - 0.6))
     for k_, p_ in enumerate(sorted(punta.decompose(), key=lambda q: -q.volume())):
         if p_.volume() < 50: continue
         piezas.append(('pelo_%s_%d' % ('izq' if lado < 0 else 'der', k_ + 1), p_, lado))
-    print('lado %+d: corte en x=%.1f, %d pernos, %d puntas' % (lado, xc, n_p, sum(1 for q in piezas if q[2] == lado)))
+    print('lado %+d: corte en x=%.1f, %d espigas, %d puntas' % (lado, xc, n_p, sum(1 for q in piezas if q[2] == lado)))
 cuerpo = max(cuerpo.decompose(), key=lambda q: q.volume())
 piezas.insert(0, ('choppera', cuerpo, 0))
 
@@ -245,6 +272,19 @@ salida = []
 for nombre, m, lado in piezas:
     print(nombre, '%.1f cm3' % (m.volume() / 1000))
     VO, Fo, oc = pintar(m); salida.append(dict(nombre=nombre, V=VO, F=Fo, codes=oc, lado=lado, mf=m))
+# espigas sueltas: acostadas (mas fuertes al corte que paradas), con chaflan de 0.5 mm y una cara plana de 0.4 mm para apoyar
+if espigas:
+    tot = None
+    for k_, (D_, L_) in enumerate(espigas):
+        r_ = D_ / 2; ch = 0.5
+        e_ = (M.Manifold.cylinder(ch, r_ - ch, r_, 32) + M.Manifold.cylinder(L_ - 2 * ch, r_, r_, 32).translate((0, 0, ch))
+              + M.Manifold.cylinder(ch, r_, r_ - ch, 32).translate((0, 0, L_ - ch)))
+        e_ = e_.rotate((0, 90, 0)).translate((0, k_ * (D_ + 5), r_))
+        tot = e_ if tot is None else tot + e_
+    tot = tot ^ M.Manifold.cube((1000, 1000, 1000)).translate((-500, -500, 0.4))
+    mg_ = tot.to_mesh(); VO = np.asarray(mg_.vert_properties)[:, :3].astype(np.float64); Fo = np.asarray(mg_.tri_verts).astype(np.int64)
+    salida.append(dict(nombre='espigas', V=VO, F=Fo, codes=np.array([SIMPLE[2]] * len(Fo), object), lado=0, mf=tot))
+    print('espigas: %d (%s)' % (len(espigas), ', '.join('O%.0f x %.1f mm' % e for e in espigas)))
 
 # ---- validacion
 VO, Fo = salida[0]['V'], salida[0]['F']
@@ -313,7 +353,7 @@ import os
 base = A.out.rsplit('.', 1)[0]; os.makedirs(base, exist_ok=True)
 items = []
 for i, p in enumerate(salida, 1):
-    ext = 1 if p['lado'] == 0 else 2
+    ext = 2 if (p['lado'] or p['nombre'] == 'espigas') else 1
     it = ('%d_%s' % (i, p['nombre']), colocar(p), p['F'], p['codes'], ext); items.append(it)
     write_3mf(os.path.join(base, '%02d_%s.3mf' % (i, p['nombre'])), [it])
     val['piezas'][i - 1]['medidas_impresion_mm'] = [round(x, 1) for x in (it[1].max(0) - it[1].min(0))]

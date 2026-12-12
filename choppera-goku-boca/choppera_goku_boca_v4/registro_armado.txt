@@ -1,0 +1,33 @@
+Meshy: 871220 vertices, 1742446 triangulos
+colores de Meshy reasignados: {1: 2, 2: 3, 3: 1, 4: 2, 5: 4} (83831 codigos distintos)
+eje (-0.716, -0.968), boca z=70.318 (93.8% del alto), radio exterior minimo 10.0653
+escala: alto x3.33, planta x4.25 (28% mas ancho que la proporcion original)
+medidas: 299.5 x 168.8 x 250.0 mm, boca a z=234.4, fondo del hueco a z=82.4
+franja: z 85.63 a 95.97 (10.3 mm)
+franja repintada: 25646 triangulos amarillos, 32970 azules alrededor
+limpieza: 8218 islas chicas (29390 triangulos) toman el color de alrededor
+limpieza: 2424 triangulos con puntitos internos pasados a un solo color
+refinado local: 1749430 -> 2419200 triangulos
+espalda: GOKU 25.4 x 9.0 mm, 9 15.3 x 28.0 mm, LA 12 15.7 x 6.0 mm; 31039 triangulos de texto
+escudo: 24.3 x 28.8 mm en u=36.6 z=110.8 (el de Meshy medía 28.3 de alto); 48975 triangulos
+logo: 3054 triangulos repintados de azul
+short: 3640 triangulos repintados de azul
+relleno del hueco de la cabeza: 104 rebanadas, de z=129.4 a 234.4
+lado -1: corte en x=-114.8, 3 espigas, 3 puntas
+lado +1: corte en x=121.2, 4 espigas, 2 puntas
+choppera 2458.5 cm3
+  pintura: 2117437 triangulos intactos (codigo de Meshy), 12503 cortados, 12508 nuevos
+pelo_izq_1 9.1 cm3
+  pintura: 16332 triangulos intactos (codigo de Meshy), 671 cortados, 705 nuevos
+pelo_izq_2 1.2 cm3
+  pintura: 5179 triangulos intactos (codigo de Meshy), 365 cortados, 370 nuevos
+pelo_izq_3 0.1 cm3
+  pintura: 923 triangulos intactos (codigo de Meshy), 192 cortados, 127 nuevos
+pelo_der_1 8.0 cm3
+  pintura: 15086 triangulos intactos (codigo de Meshy), 655 cortados, 685 nuevos
+pelo_der_2 3.8 cm3
+  pintura: 9974 triangulos intactos (codigo de Meshy), 499 cortados, 583 nuevos
+espigas: 7 (O5 x 13.4 mm, O5 x 10.4 mm, O5 x 13.4 mm, O5 x 13.4 mm, O5 x 13.4 mm, O5 x 13.4 mm, O5 x 10.4 mm)
+paredes mas finas (x,y,z,mm): [(np.float64(-50.0), np.float64(8.8), np.float64(86.9), np.float64(3.5)), (np.float64(-48.3), np.float64(-15.7), np.float64(96.9), np.float64(3.5)), (np.float64(-48.8), np.float64(14.0), np.float64(96.9), np.float64(3.6)), (np.float64(-48.8), np.float64(14.0), np.float64(94.4), np.float64(3.7)), (np.float64(-48.8), np.float64(-14.0), np.float64(91.9), np.float64(3.8))]
+validacion {"piezas": [{"nombre": "choppera", "estanca": true, "volumen_cm3": 2458.5, "medidas_mm": [236.0, 168.8, 250.0]}, {"nombre": "pelo_izq_1", "estanca": true, "volumen_cm3": 9.1, "medidas_mm": [31.7, 35.3, 28.5]}, {"nombre": "pelo_izq_2", "estanca": true, "volumen_cm3": 1.2, "medidas_mm": [15.6, 19.0, 14.1]}, {"nombre": "pelo_izq_3", "estanca": true, "volumen_cm3": 0.1, "medidas_mm": [3.7, 8.6, 4.8]}, {"nombre": "pelo_der_1", "estanca": true, "volumen_cm3": 8.0, "medidas_mm": [31.7, 32.7, 26.5]}, {"nombre": "pelo_der_2", "estanca": true, "volumen_cm3": 3.8, "medidas_mm": [24.9, 25.7, 20.2]}, {"nombre": "espigas", "estanca": true, "volumen_cm3": 1.6, "medidas_mm": [13.4, 65.0, 4.6]}], "radio_min_hueco_mm": 50.75, "radio_hueco_mm": 50.75, "boca_z_mm": 234.4, "fondo_hueco_z_mm": 82.4, "escala_alto": 3.333, "escala_planta": 4.252, "pared_min_mm": 3.47, "pared_p5_mm": 6.88}
+listo /tmp/claude-0/s/405334805852/scratchpad/v5/c.3mf

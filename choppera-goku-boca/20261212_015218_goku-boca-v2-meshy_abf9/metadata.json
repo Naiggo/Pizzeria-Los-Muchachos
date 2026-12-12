@@ -1,0 +1,195 @@
+{
+  "schema_version": 2,
+  "project_name": "goku-boca-v2-meshy",
+  "folder": "20261212_015218_goku-boca-v2-meshy_abf9",
+  "root_task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
+  "created_at": "2026-12-12T01:52:18.204Z",
+  "updated_at": "2026-12-12T02:00:58.150Z",
+  "tasks": [
+    {
+      "task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
+      "task_type": "text-to-3d",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview1",
+      "parent_task_id": null,
+      "status": null,
+      "files": [],
+      "task_json": null,
+      "operation_id": "44de03af-dd36-42e9-a429-4ab28bff4a0d",
+      "created_at": "2026-12-12T01:52:21.498Z",
+      "updated_at": "2026-12-12T01:52:21.498Z"
+    },
+    {
+      "task_id": "01a267f3-8564-758c-a007-b253165e9c96",
+      "task_type": "text-to-3d",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview2",
+      "parent_task_id": null,
+      "status": null,
+      "files": [],
+      "task_json": null,
+      "operation_id": "8c20d2c1-5fc1-4df3-9b59-0c283922991b",
+      "created_at": "2026-12-12T01:52:24.882Z",
+      "updated_at": "2026-12-12T01:52:24.882Z"
+    },
+    {
+      "task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "prev_01a267f3-78b8-731c-8172-5ab097b4b851.png",
+        "v1/model.glb"
+      ],
+      "task_json": "task_01a267f3-78b8-731c-8172-5ab097b4b851.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T01:52:55.947Z",
+      "updated_at": "2026-12-12T01:53:09.158Z"
+    },
+    {
+      "task_id": "01a267f3-8564-758c-a007-b253165e9c96",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "prev_01a267f3-8564-758c-a007-b253165e9c96.png",
+        "v2/model.glb"
+      ],
+      "task_json": "task_01a267f3-8564-758c-a007-b253165e9c96.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T01:52:57.840Z",
+      "updated_at": "2026-12-12T01:59:35.301Z"
+    },
+    {
+      "task_id": "01a267f5-c645-724a-b768-74f60630013d",
+      "task_type": "text-to-3d",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "textured",
+      "parent_task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
+      "status": null,
+      "files": [],
+      "task_json": null,
+      "operation_id": "b728597c-3e12-4355-9e84-dfc9ba044b4f",
+      "created_at": "2026-12-12T01:54:52.291Z",
+      "updated_at": "2026-12-12T01:54:52.291Z"
+    },
+    {
+      "task_id": "01a267f5-c645-724a-b768-74f60630013d",
+      "task_type": "text-to-3d-refine",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "refine",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "refine.png",
+        "textured/model.glb"
+      ],
+      "task_json": "task_01a267f5-c645-724a-b768-74f60630013d.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T01:56:35.729Z",
+      "updated_at": "2026-12-12T01:57:21.460Z"
+    },
+    {
+      "task_id": "01a267f7-961a-77ee-aa04-a3a5dcfe48ef",
+      "task_type": "print-multi-color",
+      "resource": "multi-color-print",
+      "endpoint": "/openapi/v1/print/multi-color",
+      "stage": "multicolor",
+      "parent_task_id": "01a267f5-c645-724a-b768-74f60630013d",
+      "status": "SUCCEEDED",
+      "files": [
+        "multicolor/model.3mf"
+      ],
+      "task_json": null,
+      "operation_id": "60d7b27b-69ec-4771-ac55-420c80ddb832",
+      "created_at": "2026-12-12T01:56:48.902Z",
+      "updated_at": "2026-12-12T01:57:17.888Z"
+    },
+    {
+      "task_id": "01a267f7-961a-77ee-aa04-a3a5dcfe48ef",
+      "task_type": "print-multi-color",
+      "resource": "multi-color-print",
+      "endpoint": "/openapi/v1/print/multi-color",
+      "stage": "multi-color-print",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [],
+      "task_json": "task_01a267f7-961a-77ee-aa04-a3a5dcfe48ef.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T01:57:15.464Z",
+      "updated_at": "2026-12-12T01:57:15.464Z"
+    },
+    {
+      "task_id": "01a267fa-a118-76a8-9244-2d02f4c1982f",
+      "task_type": "text-to-3d",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview3",
+      "parent_task_id": null,
+      "status": null,
+      "files": [],
+      "task_json": null,
+      "operation_id": "77e77157-e4cf-467d-89b1-39277c489f66",
+      "created_at": "2026-12-12T02:00:10.244Z",
+      "updated_at": "2026-12-12T02:00:10.244Z"
+    },
+    {
+      "task_id": "01a267fa-ac61-7607-9aca-d7906b422cb9",
+      "task_type": "text-to-3d",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview4",
+      "parent_task_id": null,
+      "status": null,
+      "files": [],
+      "task_json": null,
+      "operation_id": "51cd2f83-ba99-403a-aa5c-86916a6dabe0",
+      "created_at": "2026-12-12T02:00:14.015Z",
+      "updated_at": "2026-12-12T02:00:14.015Z"
+    },
+    {
+      "task_id": "01a267fa-a118-76a8-9244-2d02f4c1982f",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "prev_01a267fa-a118-76a8-9244-2d02f4c1982f.png",
+        "p_01a267fa-a118-76a8-9244-2d02f4c1982f/model.glb"
+      ],
+      "task_json": "task_01a267fa-a118-76a8-9244-2d02f4c1982f.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T02:00:50.094Z",
+      "updated_at": "2026-12-12T02:00:53.808Z"
+    },
+    {
+      "task_id": "01a267fa-ac61-7607-9aca-d7906b422cb9",
+      "task_type": "text-to-3d-preview",
+      "resource": "text-to-3d",
+      "endpoint": "/openapi/v2/text-to-3d",
+      "stage": "preview",
+      "parent_task_id": null,
+      "status": "SUCCEEDED",
+      "files": [
+        "prev_01a267fa-ac61-7607-9aca-d7906b422cb9.png",
+        "p_01a267fa-ac61-7607-9aca-d7906b422cb9/model.glb"
+      ],
+      "task_json": "task_01a267fa-ac61-7607-9aca-d7906b422cb9.json",
+      "operation_id": null,
+      "created_at": "2026-12-12T02:00:54.695Z",
+      "updated_at": "2026-12-12T02:00:58.150Z"
+    }
+  ]
+}

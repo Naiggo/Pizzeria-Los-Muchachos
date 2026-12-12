@@ -1,0 +1,41 @@
+{
+  "id": "01a267fa-ac61-7607-9aca-d7906b422cb9",
+  "type": "text-to-3d-preview",
+  "mode": "preview",
+  "name": "",
+  "model_type": "standard",
+  "seed": 3299439497,
+  "prompt": "Compact cylindrical beer mug holder shaped as chibi Goku from Dragon Ball: a straight sided round cylinder from the flat base to the flat open top rim, the head and body form one continuous wide cylinder. Large anime eyes, stern eyebrows, smirk. Black hair made of short chunky spikes that wrap around the upper cylinder and point upward and backward, hugging the head, no long spikes to the sides. Boca Juniors jersey, arms close to the body, chunky feet at the base. Clean smooth collectible vinyl toy, front view",
+  "texture_prompt": "",
+  "texture_image_url": "",
+  "status": "SUCCEEDED",
+  "created_at": 1797040813947,
+  "progress": 100,
+  "started_at": 1797040813956,
+  "finished_at": 1797040850514,
+  "model_urls": {
+    "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267fa-ac61-7607-9aca-d7906b422cb9/output/model.glb?Expires=1797300050&Signature=OB5n5pmf0m0udmorD9POyD80DU6pNtb5WrN~bGca4Egeo389dswMKUWBmZYbwtIumxnpjzYlvnQYA1GuveNfw4emMz6OY1vu3Ma8ECqntGW4tSht1u1828yM-tUuBnlqgZL7THmobry5weZcC5nxFi0r615WtjGeizLWbNlcxYZhA0xt7lGk7D1FOAMNEiT6Lbg7YfS3Ax--rgzAE5wFyrLd9PPfKBJT~0RDCBWhfBLdTsnXrUeRaLLE1eJ5XZAwstDl5OOJCoV6MWgrhQhKvkUgVH8~hTJnyyXNU~MRrrgWe0WL1dKjBdBMxeJtEtGZQSSO7i3FCvCuOKoO97-rMw__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267fa-ac61-7607-9aca-d7906b422cb9/output/preview.png?Expires=1797300050&Signature=Hq3QT06aITtoJ0Xgno8V0xOt53Yhm2D784BPYcWkwHWuPTuAHv9x6Db81~Q8f3BIsAbs~n7XImi7kqsSqoLEyuM66DCMSsC6ppJq76ME3c648oCd-yGBMAcQwDQvwK9LGgp7oM5h9XP-gvWKZLitYudRxyXrgfJfMyo1u-cUJNrWuuWDuhky7haaUz4J~MWCIxEB-JBgEV5lDO8D9plJZgubyOWfUrJvmLLh6mlGgCFq0tg-1l5CVlDBqMAxh8a4ZIecZPF-senI7IaVvQKxNTJFxSPBZSB18AkemHuuLkmOtRuk6gg7xhKWlKNk2TTHAJKsnuS98EAsw7klpoxJ1w__&Key-Pair-Id=K1VGYTHIYLM9UM",
+  "texture_urls": [],
+  "consumed_credits": 20,
+  "task_error": null,
+  "expires_at": 1797300050514,
+  "input": {
+    "mode": "preview",
+    "prompt": "Compact cylindrical beer mug holder shaped as chibi Goku from Dragon Ball: a straight sided round cylinder from the flat base to the flat open top rim, the head and body form one continuous wide cylinder. Large anime eyes, stern eyebrows, smirk. Black hair made of short chunky spikes that wrap around the upper cylinder and point upward and backward, hugging the head, no long spikes to the sides. Boca Juniors jersey, arms close to the body, chunky feet at the base. Clean smooth collectible vinyl toy, front view",
+    "target_formats": [
+      "glb"
+    ]
+  },
+  "output": {
+    "seed": 3299439497,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267fa-ac61-7607-9aca-d7906b422cb9/output/model.glb?Expires=1797300050&Signature=OB5n5pmf0m0udmorD9POyD80DU6pNtb5WrN~bGca4Egeo389dswMKUWBmZYbwtIumxnpjzYlvnQYA1GuveNfw4emMz6OY1vu3Ma8ECqntGW4tSht1u1828yM-tUuBnlqgZL7THmobry5weZcC5nxFi0r615WtjGeizLWbNlcxYZhA0xt7lGk7D1FOAMNEiT6Lbg7YfS3Ax--rgzAE5wFyrLd9PPfKBJT~0RDCBWhfBLdTsnXrUeRaLLE1eJ5XZAwstDl5OOJCoV6MWgrhQhKvkUgVH8~hTJnyyXNU~MRrrgWe0WL1dKjBdBMxeJtEtGZQSSO7i3FCvCuOKoO97-rMw__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267fa-ac61-7607-9aca-d7906b422cb9/output/preview.png?Expires=1797300050&Signature=Hq3QT06aITtoJ0Xgno8V0xOt53Yhm2D784BPYcWkwHWuPTuAHv9x6Db81~Q8f3BIsAbs~n7XImi7kqsSqoLEyuM66DCMSsC6ppJq76ME3c648oCd-yGBMAcQwDQvwK9LGgp7oM5h9XP-gvWKZLitYudRxyXrgfJfMyo1u-cUJNrWuuWDuhky7haaUz4J~MWCIxEB-JBgEV5lDO8D9plJZgubyOWfUrJvmLLh6mlGgCFq0tg-1l5CVlDBqMAxh8a4ZIecZPF-senI7IaVvQKxNTJFxSPBZSB18AkemHuuLkmOtRuk6gg7xhKWlKNk2TTHAJKsnuS98EAsw7klpoxJ1w__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "alpha_thumbnail_url": null,
+    "texture_urls": [],
+    "face_count": 1729796
+  }
+}

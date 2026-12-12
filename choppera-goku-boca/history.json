@@ -9,6 +9,15 @@
       "created_at": "2026-12-07T20:46:32.318Z",
       "updated_at": "2026-12-09T22:39:00.098Z",
       "task_count": 59
+    },
+    {
+      "folder": "20261212_015218_goku-boca-v2-meshy_abf9",
+      "prompt": "goku-boca-v2-meshy",
+      "task_type": "text-to-3d",
+      "root_task_id": "01a267f3-78b8-731c-8172-5ab097b4b851",
+      "created_at": "2026-12-12T01:52:18.204Z",
+      "updated_at": "2026-12-12T02:00:58.150Z",
+      "task_count": 12
     }
   ]
 }

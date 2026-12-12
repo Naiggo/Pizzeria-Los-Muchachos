@@ -1,0 +1,41 @@
+{
+  "id": "01a267f3-8564-758c-a007-b253165e9c96",
+  "type": "text-to-3d-preview",
+  "mode": "preview",
+  "name": "",
+  "model_type": "standard",
+  "seed": 2391643449,
+  "prompt": "Cute chibi Goku from Dragon Ball as a cylindrical beer mug holder: a stout round barrel-shaped body with straight vertical sides and a perfectly flat open top. Big head with large anime eyes, stern eyebrows and a smirk, classic black spiky hair whose spikes point outward and backward around the top, not over the opening. He wears a Boca Juniors shirt: royal blue with one wide horizontal yellow stripe across the chest. Arms hugging the sides of the barrel, tiny feet at the flat base. Clean smooth collectible toy, thick solid walls, front view",
+  "texture_prompt": "",
+  "texture_image_url": "",
+  "status": "SUCCEEDED",
+  "created_at": 1797040344819,
+  "progress": 100,
+  "started_at": 1797040344826,
+  "finished_at": 1797040371774,
+  "model_urls": {
+    "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267f3-8564-758c-a007-b253165e9c96/output/model.glb?Expires=1797299571&Signature=VIJYbk9rMobmFFcS-wMbVTUTVFeKuAn60SNO0q9jQMDY6hjsxnz4vz-Uei2gd7iY6HJeNIUEFN0iNMvlBw0Mln-Hz~-x3OxcUMdW-wSuDdeaC9ME58~oUlY-BMvs1hV-gAZWF2qbs8nGgXtWKw2nF5UHtd1MQZtEvGa296ulZZNCRDOIu9DVQ9x4SGdwBlj54hPzGmBZ-MvD4kcayAerNTWy2lq7b3BepNocHKYKpARDFvJiQQQWn8a8P-I8KYTuJeefBVv9aKC38qsUU2vJgQZfgiv0qiUnBxitd5abVLY9YJXJr3FmPHZOrARemv-DT3bSxdxo3lOHyoBhndt0Kg__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267f3-8564-758c-a007-b253165e9c96/output/preview.png?Expires=1797299571&Signature=T4Z0SJOunTZQtjD6~GKYrJKo6SJu5nASioTUpJJNQn1cu0ndMpY7Z0lRenFDFxZbWGZNUY44l2BVvj8sJErjyYbfvcvwIvkMUoKv3Ad~ykZv98DkinVV2-Q2~En1iSkbUYMZh1NNknQghlgXKG8v65ynPcbggokk7fvc8KPYbkqaJAb3BLnHSjJwCFRYK6kXYtyuqkEtK~DI9MXPUXk657E30kekxkXGgOQb1icPHc932LQVxJ5XBHtRDpEiUILvFZ-rZJPK3PGffvGsmWFS~vDrIqaVB3iDsQ~k7IvxYyPAxz-~2TBn7hSFSxJsNc6CWT-voK8ZDMzzqRvlGrbASQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+  "texture_urls": [],
+  "consumed_credits": 20,
+  "task_error": null,
+  "expires_at": 1797299571774,
+  "input": {
+    "mode": "preview",
+    "prompt": "Cute chibi Goku from Dragon Ball as a cylindrical beer mug holder: a stout round barrel-shaped body with straight vertical sides and a perfectly flat open top. Big head with large anime eyes, stern eyebrows and a smirk, classic black spiky hair whose spikes point outward and backward around the top, not over the opening. He wears a Boca Juniors shirt: royal blue with one wide horizontal yellow stripe across the chest. Arms hugging the sides of the barrel, tiny feet at the flat base. Clean smooth collectible toy, thick solid walls, front view",
+    "target_formats": [
+      "glb"
+    ]
+  },
+  "output": {
+    "seed": 2391643449,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267f3-8564-758c-a007-b253165e9c96/output/model.glb?Expires=1797299571&Signature=VIJYbk9rMobmFFcS-wMbVTUTVFeKuAn60SNO0q9jQMDY6hjsxnz4vz-Uei2gd7iY6HJeNIUEFN0iNMvlBw0Mln-Hz~-x3OxcUMdW-wSuDdeaC9ME58~oUlY-BMvs1hV-gAZWF2qbs8nGgXtWKw2nF5UHtd1MQZtEvGa296ulZZNCRDOIu9DVQ9x4SGdwBlj54hPzGmBZ-MvD4kcayAerNTWy2lq7b3BepNocHKYKpARDFvJiQQQWn8a8P-I8KYTuJeefBVv9aKC38qsUU2vJgQZfgiv0qiUnBxitd5abVLY9YJXJr3FmPHZOrARemv-DT3bSxdxo3lOHyoBhndt0Kg__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267f3-8564-758c-a007-b253165e9c96/output/preview.png?Expires=1797299571&Signature=T4Z0SJOunTZQtjD6~GKYrJKo6SJu5nASioTUpJJNQn1cu0ndMpY7Z0lRenFDFxZbWGZNUY44l2BVvj8sJErjyYbfvcvwIvkMUoKv3Ad~ykZv98DkinVV2-Q2~En1iSkbUYMZh1NNknQghlgXKG8v65ynPcbggokk7fvc8KPYbkqaJAb3BLnHSjJwCFRYK6kXYtyuqkEtK~DI9MXPUXk657E30kekxkXGgOQb1icPHc932LQVxJ5XBHtRDpEiUILvFZ-rZJPK3PGffvGsmWFS~vDrIqaVB3iDsQ~k7IvxYyPAxz-~2TBn7hSFSxJsNc6CWT-voK8ZDMzzqRvlGrbASQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "alpha_thumbnail_url": null,
+    "texture_urls": [],
+    "face_count": 1373550
+  }
+}

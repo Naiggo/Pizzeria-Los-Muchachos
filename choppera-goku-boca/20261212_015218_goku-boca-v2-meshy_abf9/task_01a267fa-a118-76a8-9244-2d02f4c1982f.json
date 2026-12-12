@@ -1,0 +1,41 @@
+{
+  "id": "01a267fa-a118-76a8-9244-2d02f4c1982f",
+  "type": "text-to-3d-preview",
+  "mode": "preview",
+  "name": "",
+  "model_type": "standard",
+  "seed": 855349769,
+  "prompt": "Chibi Son Goku tiki mug style figure: one thick upright cylinder like a tumbler cup holder, compact silhouette, the whole figure is about as wide as it is deep. Big anime face with confident smirk on the front of the cylinder. Iconic black spiky hair, but the spikes are short, thick and swept backward, staying close to the head, never sticking far out to the sides. Flat open circular rim on top. Wide barrel body as wide as the head, wearing a Boca Juniors football jersey, small arms hugging the sides, short legs and sneakers on a flat round base. Smooth vinyl toy, clean simple shapes, symmetrical, front facing",
+  "texture_prompt": "",
+  "texture_image_url": "",
+  "status": "SUCCEEDED",
+  "created_at": 1797040810176,
+  "progress": 100,
+  "started_at": 1797040810187,
+  "finished_at": 1797040846326,
+  "model_urls": {
+    "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267fa-a118-76a8-9244-2d02f4c1982f/output/model.glb?Expires=1797300046&Signature=n5GxLYMbKaeCyNat0Wq2Z8NWRtIfbAA4p5It4RQKqjbhKwViL3s06MnDBZTUy2-O2RkJJhjUsZ4QAboBhSgVkwfbeJs79jkY6o3Srs-ii7kTJP11GLqBrAGWT9nSSjh3QeZ7SFIa3FqQik4IXHfshKszAzuS32KuzpFNTyCDS81uMAFeX9ZHMUfC8EpNTrOEJ9bDBpgitzy8b8U~AagVA99x8AiYM1AIESydYkF3ecIE0essQVs4xrsG1XG7VpiClMcHvkRjuFDLB8rcbjrhNwXFIIOFO0HPSDydSCPoHzlen9sQnw6ZCpqGFORjZ5dKHa7ys6epw7KGo-J6Bl~JQg__&Key-Pair-Id=K1VGYTHIYLM9UM"
+  },
+  "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267fa-a118-76a8-9244-2d02f4c1982f/output/preview.png?Expires=1797300046&Signature=dFnt91qqiKxNWDIYB1P2FqW13d9lOGCM8DwWaD6EKsMv9K1AfH2~g7wAGhJTbdbc0TB40YPy-4mYtoNo8AZRmRK3nHicoD76kAb6~Dk0ilT9abrimgdFgTYbIvFaOztjg9p~sICHmxn~8dhXeqEt~GE3TTfpCl7p9ar~NAS48xYZE2aEUyHvuq4Gr2rUFnRhA9VHVXcoq1yaC2r6NcZm9ecISJUI0WS0n9f6XNkId6kFsvBkkdtc~X9OYP9v-yVls7bbMhC7FAsElW-Y13jjLOLH0HGCRzEok5qR6oOYnm9j7vDxu~YjRv2x3CI-VKPKFj-ht2AS~bLUASKOrnV0eA__&Key-Pair-Id=K1VGYTHIYLM9UM",
+  "texture_urls": [],
+  "consumed_credits": 20,
+  "task_error": null,
+  "expires_at": 1797300046326,
+  "input": {
+    "mode": "preview",
+    "prompt": "Chibi Son Goku tiki mug style figure: one thick upright cylinder like a tumbler cup holder, compact silhouette, the whole figure is about as wide as it is deep. Big anime face with confident smirk on the front of the cylinder. Iconic black spiky hair, but the spikes are short, thick and swept backward, staying close to the head, never sticking far out to the sides. Flat open circular rim on top. Wide barrel body as wide as the head, wearing a Boca Juniors football jersey, small arms hugging the sides, short legs and sneakers on a flat round base. Smooth vinyl toy, clean simple shapes, symmetrical, front facing",
+    "target_formats": [
+      "glb"
+    ]
+  },
+  "output": {
+    "seed": 855349769,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267fa-a118-76a8-9244-2d02f4c1982f/output/model.glb?Expires=1797300046&Signature=n5GxLYMbKaeCyNat0Wq2Z8NWRtIfbAA4p5It4RQKqjbhKwViL3s06MnDBZTUy2-O2RkJJhjUsZ4QAboBhSgVkwfbeJs79jkY6o3Srs-ii7kTJP11GLqBrAGWT9nSSjh3QeZ7SFIa3FqQik4IXHfshKszAzuS32KuzpFNTyCDS81uMAFeX9ZHMUfC8EpNTrOEJ9bDBpgitzy8b8U~AagVA99x8AiYM1AIESydYkF3ecIE0essQVs4xrsG1XG7VpiClMcHvkRjuFDLB8rcbjrhNwXFIIOFO0HPSDydSCPoHzlen9sQnw6ZCpqGFORjZ5dKHa7ys6epw7KGo-J6Bl~JQg__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "thumbnail_url": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267fa-a118-76a8-9244-2d02f4c1982f/output/preview.png?Expires=1797300046&Signature=dFnt91qqiKxNWDIYB1P2FqW13d9lOGCM8DwWaD6EKsMv9K1AfH2~g7wAGhJTbdbc0TB40YPy-4mYtoNo8AZRmRK3nHicoD76kAb6~Dk0ilT9abrimgdFgTYbIvFaOztjg9p~sICHmxn~8dhXeqEt~GE3TTfpCl7p9ar~NAS48xYZE2aEUyHvuq4Gr2rUFnRhA9VHVXcoq1yaC2r6NcZm9ecISJUI0WS0n9f6XNkId6kFsvBkkdtc~X9OYP9v-yVls7bbMhC7FAsElW-Y13jjLOLH0HGCRzEok5qR6oOYnm9j7vDxu~YjRv2x3CI-VKPKFj-ht2AS~bLUASKOrnV0eA__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "alpha_thumbnail_url": null,
+    "texture_urls": [],
+    "face_count": 1833162
+  }
+}

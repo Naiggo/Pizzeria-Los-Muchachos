@@ -1,0 +1,22 @@
+Meshy: 871220 vertices, 1742446 triangulos
+eje (-0.716, -0.968), boca z=70.318 (93.8% del alto), radio exterior minimo 10.0653
+escala: alto x3.33, planta x4.25 (28% mas ancho que la proporcion original)
+medidas: 299.5 x 168.8 x 250.0 mm, boca a z=234.4, fondo del hueco a z=82.4
+relleno del hueco de la cabeza: 104 rebanadas, de z=129.4 a 234.4
+lado -1: corte en x=-114.8, 2 pernos, 3 puntas
+lado +1: corte en x=121.2, 2 pernos, 2 puntas
+choppera 2459.7 cm3
+  pintura: 1440683 triangulos intactos (codigo de Meshy), 12503 cortados, 11996 nuevos
+pelo_izq_1 9.3 cm3
+  pintura: 16332 triangulos intactos (codigo de Meshy), 671 cortados, 545 nuevos
+pelo_izq_2 1.3 cm3
+  pintura: 5179 triangulos intactos (codigo de Meshy), 365 cortados, 338 nuevos
+pelo_izq_3 0.1 cm3
+  pintura: 923 triangulos intactos (codigo de Meshy), 192 cortados, 127 nuevos
+pelo_der_1 8.2 cm3
+  pintura: 15106 triangulos intactos (codigo de Meshy), 614 cortados, 504 nuevos
+pelo_der_2 4.1 cm3
+  pintura: 9984 triangulos intactos (codigo de Meshy), 477 cortados, 411 nuevos
+paredes mas finas (x,y,z,mm): [(np.float64(-50.0), np.float64(8.8), np.float64(86.9), np.float64(3.5)), (np.float64(-48.3), np.float64(-15.7), np.float64(96.9), np.float64(3.5)), (np.float64(-48.8), np.float64(14.0), np.float64(96.9), np.float64(3.6)), (np.float64(-48.8), np.float64(14.0), np.float64(94.4), np.float64(3.7)), (np.float64(-48.8), np.float64(-14.0), np.float64(91.9), np.float64(3.8))]
+validacion {"piezas": [{"nombre": "choppera", "estanca": true, "volumen_cm3": 2459.7, "medidas_mm": [246.0, 168.8, 250.0]}, {"nombre": "pelo_izq_1", "estanca": true, "volumen_cm3": 9.3, "medidas_mm": [31.7, 35.3, 28.5]}, {"nombre": "pelo_izq_2", "estanca": true, "volumen_cm3": 1.3, "medidas_mm": [15.6, 19.0, 14.1]}, {"nombre": "pelo_izq_3", "estanca": true, "volumen_cm3": 0.1, "medidas_mm": [3.7, 8.6, 4.8]}, {"nombre": "pelo_der_1", "estanca": true, "volumen_cm3": 8.2, "medidas_mm": [31.7, 32.7, 26.5]}, {"nombre": "pelo_der_2", "estanca": true, "volumen_cm3": 4.1, "medidas_mm": [24.9, 25.7, 20.2]}], "radio_min_hueco_mm": 50.75, "radio_hueco_mm": 50.75, "boca_z_mm": 234.4, "fondo_hueco_z_mm": 82.4, "escala_alto": 3.333, "escala_planta": 4.252, "pared_min_mm": 3.47, "pared_p5_mm": 6.88}
+listo /tmp/claude-0/s/405334805852/scratchpad/v2/choppera_goku_boca_v2.3mf

@@ -1,0 +1,61 @@
+{
+  "schema_version": "meshy.cli/v1",
+  "command": "multi-color-print.wait",
+  "ok": true,
+  "result": {
+    "task": {
+      "task_id": "01a267f7-961a-77ee-aa04-a3a5dcfe48ef",
+      "resource": "multi-color-print",
+      "endpoint": "/openapi/v1/print/multi-color",
+      "type": "print-multi-color",
+      "name": "",
+      "status": "SUCCEEDED",
+      "progress": 100,
+      "preceding_tasks": null,
+      "created_at": 1797040608839,
+      "started_at": 1797040608847,
+      "finished_at": 1797040628217,
+      "expires_at": 1797299828217,
+      "face_count": null,
+      "consumed_credits": 10,
+      "model_urls": {
+        "3mf": "https://assets.meshy.ai/25218dc0-c552-447f-a024-e42015e3e31c/tasks/01a267f7-961a-77ee-aa04-a3a5dcfe48ef/output/model.3mf?Expires=1797299828&Signature=RVbnDVqCzaGFPqg5Uw3MZquftgbm9NKeSFBbFUS7qqCarwy-kV7HGPkqSHWJG91M0avh06l0ZpVc-3nq12O2tsf~nRTjdD-i-xJ9dRQe1mrnmYvPCGK0URGXh6N-6GMDM9qWCfujpLsgVjYYsZuwyZFt~aEjieY0dxdqok4OEDLr~a3XkCm05BvX4N5kANaiRqDW8BHXWTb6KvSNRDrHDwIjcn~eUf6VQ-Iu7spD427Va7BJMGOBldKGDGnFc5e~8fjuesw7~b2S66g3gB7z8tzL70PuDKTjdFlSoF8uJYi~ROrV-YsON~EyAKfgwN-ASBUe8iuTZDS3rPWlvqO6qw__&Key-Pair-Id=K1VGYTHIYLM9UM"
+      },
+      "image_urls": [],
+      "texture_urls": [],
+      "thumbnail_url": "",
+      "thumbnail_urls": null,
+      "alpha_thumbnail_url": null,
+      "result": null,
+      "printability": null,
+      "task_error": null
+    },
+    "submission": {
+      "state": "accepted",
+      "operation_id": null
+    },
+    "downloads": {
+      "state": "not_requested",
+      "files": [],
+      "metadata_path": null
+    },
+    "saved_json": null,
+    "wait": {
+      "timed_out": false,
+      "elapsed_seconds": 26.14,
+      "polls": 5
+    },
+    "project": {
+      "project_dir": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261212_015218_goku-boca-v2-meshy_abf9",
+      "snapshot": "/home/user/Pizzeria-Los-Muchachos/choppera-goku-boca/20261212_015218_goku-boca-v2-meshy_abf9/task_01a267f7-961a-77ee-aa04-a3a5dcfe48ef.json",
+      "stage": "multi-color-print",
+      "action": "added",
+      "index": {
+        "updated": true,
+        "error": null
+      }
+    }
+  },
+  "error": null,
+  "warnings": []
+}
